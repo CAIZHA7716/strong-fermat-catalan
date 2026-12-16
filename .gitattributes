@@ -1,0 +1,9 @@
+# Preserve the exact bytes covered by review/SHA256.json, including mixed source line endings.
+review/** -text
+review/upstream/** linguist-vendored
+review/evidence/** linguist-generated
+*.pdf binary
+/.gitattributes text eol=lf
+/.gitignore text eol=lf
+/*.md text eol=lf
+/SHA256SUMS text eol=lf

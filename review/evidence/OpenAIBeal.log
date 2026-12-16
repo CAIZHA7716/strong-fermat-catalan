@@ -1,0 +1,5 @@
+'FC.OpenAIBeal.statement_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FC.OpenAIBeal.adapt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BealConjecture.beal_conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FC.OpenAIBeal.beal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FC.OpenAIBeal.large_exponents' depends on axioms: [propext, Classical.choice, Quot.sound]

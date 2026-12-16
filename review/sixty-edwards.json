@@ -1,0 +1,465 @@
+{
+ "parameters": {
+  "bound": 8192,
+  "bits": 768,
+  "families": 27,
+  "grid": 3623657472,
+  "intervals": 926,
+  "survivors": 413,
+  "squares": 23,
+  "triples": [
+   [
+    3,
+    -2,
+    1
+   ]
+  ]
+ },
+ "sha256": {
+  "sixty-edwards.py": "324ea77400ff61e15f546ef790a8db385d79087f71c4cf20e14d46132e04cc4c",
+  "edwards25.py": "e04580ecdcb16b7b7f4cab7ef6843bfbec1efab0fa95830b150139f9910fb90a",
+  "edwards12.dat": "65e0d53e92113379320afc7eaa48dc4b4f2223a3ae0fb1db8669d0e7dca87699"
+ },
+ "rows": [
+  {
+   "i": 1,
+   "cert": [
+    [
+     8,
+     16
+    ],
+    [
+     3,
+     2
+    ]
+   ],
+   "survived": 24,
+   "squares": 0,
+   "hits": []
+  },
+  {
+   "i": 2,
+   "cert": [
+    [
+     8,
+     16
+    ],
+    [
+     3,
+     2
+    ]
+   ],
+   "survived": 34,
+   "squares": 3,
+   "hits": []
+  },
+  {
+   "i": 3,
+   "cert": [
+    [
+     8,
+     8
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "survived": 7,
+   "squares": 1,
+   "hits": []
+  },
+  {
+   "i": 4,
+   "cert": [
+    [
+     6,
+     4
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "survived": 0,
+   "squares": 0,
+   "hits": []
+  },
+  {
+   "i": 5,
+   "cert": [
+    [
+     8,
+     8
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "survived": 14,
+   "squares": 1,
+   "hits": [
+    [
+     3,
+     -2,
+     1,
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "i": 6,
+   "cert": [
+    [
+     6,
+     4
+    ],
+    [
+     3,
+     2
+    ]
+   ],
+   "survived": 4,
+   "squares": 1,
+   "hits": []
+  },
+  {
+   "i": 7,
+   "cert": [
+    [
+     9,
+     8
+    ],
+    [
+     3,
+     2
+    ]
+   ],
+   "survived": 3,
+   "squares": 1,
+   "hits": []
+  },
+  {
+   "i": 8,
+   "cert": [
+    [
+     11,
+     16
+    ],
+    [
+     5,
+     4
+    ]
+   ],
+   "survived": 15,
+   "squares": 0,
+   "hits": []
+  },
+  {
+   "i": 9,
+   "cert": [
+    [
+     18,
+     64
+    ],
+    [
+     7,
+     8
+    ]
+   ],
+   "survived": 6,
+   "squares": 0,
+   "hits": []
+  },
+  {
+   "i": 10,
+   "cert": [
+    [
+     6,
+     8
+    ],
+    [
+     3,
+     2
+    ]
+   ],
+   "survived": 30,
+   "squares": 3,
+   "hits": []
+  },
+  {
+   "i": 11,
+   "cert": [
+    [
+     41,
+     256
+    ],
+    [
+     18,
+     64
+    ]
+   ],
+   "survived": 5,
+   "squares": 1,
+   "hits": []
+  },
+  {
+   "i": 12,
+   "cert": [
+    [
+     97,
+     512
+    ],
+    [
+     16,
+     32
+    ]
+   ],
+   "survived": 12,
+   "squares": 1,
+   "hits": []
+  },
+  {
+   "i": 13,
+   "cert": [
+    [
+     64,
+     512
+    ],
+    [
+     18,
+     32
+    ]
+   ],
+   "survived": 8,
+   "squares": 1,
+   "hits": []
+  },
+  {
+   "i": 14,
+   "cert": [
+    [
+     19,
+     64
+    ],
+    [
+     8,
+     8
+    ]
+   ],
+   "survived": 37,
+   "squares": 2,
+   "hits": []
+  },
+  {
+   "i": 15,
+   "cert": [
+    [
+     6,
+     4
+    ],
+    [
+     5,
+     4
+    ]
+   ],
+   "survived": 9,
+   "squares": 0,
+   "hits": []
+  },
+  {
+   "i": 16,
+   "cert": [
+    [
+     30,
+     64
+    ],
+    [
+     11,
+     32
+    ]
+   ],
+   "survived": 63,
+   "squares": 2,
+   "hits": []
+  },
+  {
+   "i": 17,
+   "cert": [
+    [
+     6,
+     4
+    ],
+    [
+     4,
+     2
+    ]
+   ],
+   "survived": 3,
+   "squares": 1,
+   "hits": []
+  },
+  {
+   "i": 18,
+   "cert": [
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     2
+    ]
+   ],
+   "survived": 8,
+   "squares": 0,
+   "hits": []
+  },
+  {
+   "i": 19,
+   "cert": [
+    [
+     8,
+     16
+    ],
+    [
+     6,
+     8
+    ]
+   ],
+   "survived": 1,
+   "squares": 0,
+   "hits": []
+  },
+  {
+   "i": 20,
+   "cert": [
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     4
+    ]
+   ],
+   "survived": 23,
+   "squares": 0,
+   "hits": []
+  },
+  {
+   "i": 21,
+   "cert": [
+    [
+     19,
+     64
+    ],
+    [
+     15,
+     32
+    ]
+   ],
+   "survived": 7,
+   "squares": 0,
+   "hits": []
+  },
+  {
+   "i": 22,
+   "cert": [
+    [
+     14,
+     16
+    ],
+    [
+     22,
+     64
+    ]
+   ],
+   "survived": 1,
+   "squares": 0,
+   "hits": []
+  },
+  {
+   "i": 23,
+   "cert": [
+    [
+     4,
+     2
+    ],
+    [
+     5,
+     4
+    ]
+   ],
+   "survived": 6,
+   "squares": 1,
+   "hits": []
+  },
+  {
+   "i": 24,
+   "cert": [
+    [
+     45,
+     256
+    ],
+    [
+     49,
+     256
+    ]
+   ],
+   "survived": 2,
+   "squares": 0,
+   "hits": []
+  },
+  {
+   "i": 25,
+   "cert": [
+    [
+     119,
+     2048
+    ],
+    [
+     95,
+     2048
+    ]
+   ],
+   "survived": 51,
+   "squares": 0,
+   "hits": []
+  },
+  {
+   "i": 26,
+   "cert": [
+    [
+     13,
+     16
+    ],
+    [
+     18,
+     64
+    ]
+   ],
+   "survived": 37,
+   "squares": 3,
+   "hits": []
+  },
+  {
+   "i": 27,
+   "cert": [
+    [
+     7,
+     8
+    ],
+    [
+     7,
+     8
+    ]
+   ],
+   "survived": 3,
+   "squares": 1,
+   "hits": []
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+FCBridge.Dense.mixed {a b d : ℕ} (g : FC.Fibre.ATG.Geometric) (hp : FC.Primitive (a ^ 2) (b ^ 3) (d ^ 5))
+  (hd : FC.Refined.Orders 3 d) : a = 3 ∧ b = 2 ∧ d = 1
+FCBridge.Dense.trichotomy {a b d : ℕ} (g : FC.Fibre.ATG.Geometric) (hp : FC.Primitive (a ^ 2) (b ^ 3) (d ^ 5)) :
+  a = 3 ∧ b = 2 ∧ d = 1 ∨
+    FC.Multiplicity.Thin d ∨
+      FC.Refined.Orders 2 d ∧ (∃ p, Nat.Prime p ∧ d.factorization p = 2) ∧ 2 ^ 288 < max (b ^ 3) (d ^ 5)
+FCBridge.Dense.family {a b c n : ℕ} (g : FC.Fibre.ATG.Geometric) (hn : 0 < n) (hd : 6 ∣ n ∨ 5 ∣ n ∧ 15 ≤ n)
+  (hp : FC.Primitive (a ^ 2) (b ^ 3) (c ^ n)) : a = 3 ∧ b = 2 ∧ c = 1
+'FCBridge.Dense.sixth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FCBridge.Dense.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FCBridge.Dense.trichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FCBridge.Dense.family' depends on axioms: [propext, Classical.choice, Quot.sound]

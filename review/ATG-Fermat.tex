@@ -1,0 +1,2710 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=28mm,top=25mm,bottom=27mm,headheight=14pt,headsep=13pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,enumitem,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{183953}
+\definecolor{link}{HTML}{115877}
+\usepackage[colorlinks,linkcolor=link,citecolor=link,urlcolor=link,pdfdisplaydoctitle=true,
+  pdftitle={A conditional proof of the strong Fermat--Catalan conjecture},pdfauthor={}]{hyperref}
+\usepackage{bookmark}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}The strong Fermat--Catalan conjecture}
+\fancyhead[R]{\small\color{ink}Conditional draft}
+\fancyfoot[C]{\thepage}
+\setlist{leftmargin=*,itemsep=2pt,topsep=4pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\headrulewidth}{0.25pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{hyp}[theorem]{Hypothesis}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\R}{\mathbf R}
+\newcommand{\C}{\mathbf C}
+\newcommand{\G}{\mathcal G}
+\newcommand{\Tr}{\mathcal T}
+\newcommand{\Sm}{\mathcal S}
+\newcommand{\Prim}{\mathcal P}
+\newcommand{\full}[2]{\mathcal F_{#1}(#2)}
+\newcommand{\thinbase}{\mathcal D}
+\newcommand{\file}[1]{\texttt{\small\detokenize{#1}}}
+\newcommand{\entry}[1]{\par\smallskip{\footnotesize\color{link}\noindent\textsc{Lean}\quad\texttt{\detokenize{#1}}.\par}\smallskip}
+\newcommand{\indic}{\mathbf 1}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\link}[2]{\href{#1}{#2}}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\Sfiv}{\mathcal S_5}
+\newcommand{\Edw}{\mathcal E}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\He}{\mathcal H}
+\newcommand{\Fout}[3]{\mathcal F^{(#1)}_{#2}(#3)}
+\setlength{\emergencystretch}{3em}
+\raggedbottom
+\title{\vspace{-2.1em}\bfseries\color{ink}A conditional proof of the strong\\
+Fermat--Catalan conjecture\\[.2em]
+\large Spectral height bounds and finite descent}
+% The author and affiliation will be supplied by those responsible for the final text.
+\author{}
+\date{\small\vspace{-14pt}Research draft 5\enspace$\cdot$\enspace 17 December 2026\\[2pt]
+\footnotesize\link{https://github.com/CAIZHA7716/strong-fermat-catalan/blob/draft-5/README.md}{Source, verification files and project credits}}
+\begin{document}
+\maketitle
+\vspace{-1.7em}
+\begin{abstract}
+We give a conditional proof of the strong Fermat--Catalan conjecture.
+As the integers $i,j,k\ge2$ vary subject to $1/i+1/j+1/k<1$, the
+primitive positive solutions of $x^i+y^j=z^k$ yield precisely the
+ten known triples $(x^i,y^j,z^k)$ up to interchange of the summands.
+Hotta has announced the same classification.
+
+We assume that the local contact data on our covers admit a common
+realization satisfying the spectral height inequality of arithmetic
+tensor geometry. This hypothesis alone yields a uniform bound beyond
+perfect powers. Fix integers $R\ge1$ and $i,j,k\ge2$ with
+$1/i+1/j+1/k<1$. Let $A+B=C$ be a coprime sum of positive integers.
+If every prime $p\nmid6R$ dividing $A$ occurs with multiplicity
+at least $i$, and likewise for $B,C$ with thresholds $j,k$,
+then $C<2^{32768}R^{3072}$.
+
+We prove in Lean that the geometric hypothesis, a modular trace
+condition and seven restricted results for small exponents imply
+the classification. The sieves use compiled evaluation. For
+$x^2+y^3=z^p$ with $|z|>1$ we use a common Frobenius trace sieve
+for all primes $p\ge13$, including $13$, $23$ and $29$, which Hotta
+treats separately. At $p=13$ the bounds $|z|<2^{20}$ and $|y|<2^{96}$
+make the sieve feasible. A second proof replaces the $(2,5,5)$ and
+$(2,3,10)$ inputs by descent, using Edwards's parametrization for
+the latter.
+\end{abstract}
+\begin{center}
+\footnotesize
+\emph{Mathematics Subject Classification (2020).} 11D41, 11D61, 11G50, 11Y50.\\
+\emph{Keywords.} Fermat--Catalan conjecture, arithmetic tensor geometry, heights, Campana points.
+\end{center}
+
+\section{The classification and its hypotheses}\label{sec:intro}
+
+We count triples of \emph{values}. The exponent on a unit base need
+not be unique. A signature $(i,j,k)$ is called hyperbolic if
+$i,j,k\ge2$ and $1/i+1/j+1/k<1$. Unless signs are specified, bases are
+positive integers. Write $\Prim(A,B,C)$ if the three terms are positive,
+pairwise coprime, and one of them is the sum of the other two.
+All logarithms are natural.
+
+\begin{theorem}[Conditional strong Fermat--Catalan]\label{thm:strong}
+Assume Hypotheses~\ref{hyp:g} and~\ref{hyp:trace}, denoted by
+$\G$ and $\Tr$, respectively. Assume also either
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item the seven restricted classifications $\Sm$ of Hypothesis~\ref{hyp:sm}, or
+\item the five restricted classifications $\Sfiv$ of the same hypothesis
+and the parametrization $\Edw$ of Hypothesis~\ref{hyp:ed}.
+\end{enumerate}
+For hyperbolic signatures the primitive solutions of
+\[
+                 x^i+y^j=z^k,\qquad \gcd(x,y,z)=1
+\]
+give, up to exchange of the summands, precisely the following ten triples.
+\begin{center}
+\small
+\begin{tabular}{@{}l@{\qquad}l@{}}
+$1^7+2^3=3^2$ & $33^8+1549034^2=15613^3$\\
+$2^5+7^2=3^4$ & $1414^3+2213459^2=65^7$\\
+$7^3+13^2=2^9$ & $9262^3+15312283^2=113^7$\\
+$2^7+17^3=71^2$ & $17^7+76271^3=21063928^2$\\
+$3^5+11^4=122^2$ & $43^8+96222^3=30042907^2$
+\end{tabular}
+\end{center}
+\end{theorem}
+For the known list see Ratcliffe and Grechuk \cite[Table 1.2]{RG}.
+Here $1^7$ can be represented by $1^m$ for every $m\ge7$.
+The proof is assembled in Section~\ref{sec:strong}. We first record
+which results enter it, since this affects the interpretation of the
+theorem.
+
+\subsection{What is assumed and what is proved}
+
+\begin{center}
+\footnotesize
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}p{24mm}p{51mm}p{69mm}@{}}
+\toprule
+Input & Source and scope & Use in the proof\\
+\midrule
+$\G$ & OpenAI \cite[Thm.\ 3.3]{H}, \cite[Sec.\ 4]{B}
+& A common local realization and a single-mark comparison.
+The precise compatibility required here is an explicit hypothesis.\\
+$\Tr$ & Freitas, Naskr\k{e}cki and Stoll \cite[Lem.\ 2.3, Prop.\ 2.4, Lem.\ 8.1]{FNS}
+& One reference curve and one twist for each solution, for all
+good auxiliary primes. This is the modular input at $p\ge13$.\\
+$\Sfiv$ & \cite{PSS,Br99,Br03,Br09,Jaswal}
+& $(2,3,n)$ for $n=7,8,9,11$ and $(2,4,5)$, restricted as in
+Section~\ref{sec:sm}. At $11$ we use the statement of Jaswal's Theorem A.\\
+Extra rows in (i) & \cite{Brown,Dahmen,Poo}
+& $(2,3,10)$ in the remaining range, and $(2,5,5)$.
+Part (ii) supplies these two rows by descent.\\
+$\Edw$ in (ii) & Edwards \cite{Ed}, in the form of \cite[Thm.\ 2.1, Table 3]{FS}
+& Exhaustion by 27 triples of binary forms for $(2,3,5)$, used
+in the final search at exponent $10$.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In both routes we use the proof of Beal's theorem from \cite{O}
+for signatures without a square. Its proof term is imported in the
+Lean development. The geometry behind $\G$ is a separate issue.
+In particular the formal proof of Beal's theorem alone does not
+supply a proof of Hypothesis~\ref{hyp:g}.
+
+\paragraph{Where arithmetic tensor geometry enters.}
+A radical records the primes dividing a term. For the estimates
+below it matters how the order at each such prime is distributed
+over a fibre. For example, if $p\ge5$ divides $c$ exactly once,
+then $c^{10}$ has order ten. At a pole of index eighteen this gives
+depth $10/18$ and a first-coefficient lower bound $10/18-1<0$.
+The sixty-point construction of Section~\ref{sec:sixty} has pole
+indices six and eight. Even the smaller of its two depths gives
+$10/8-1=1/4>0$. Thus a prime at which the old estimate could
+cost height now admits zero weight without loss. At primes of the
+cubic term we retain six simple directions with positive gain.
+
+The global step is what makes these local choices useful.
+In arithmetic tensor geometry \cite{ATG}, a tensor functional
+assigns a value to a tensor with specified positions for its indices.
+The simultaneous adelic comparison \cite[Theorem 1.3]{Adelic}
+bounds a sum of local deficits in these values by an archimedean
+height. Section~4 of \cite{H} uses this comparison to study
+local measurements of linear forms. We enter the argument at
+the resulting spectral height inequality for nonrational marks
+\cite[Theorem 3.3]{H}, with the two-layer local data of \cite{B}.
+Hypothesis~\ref{hyp:g} specifies the compatibility we need.
+In the application at $13$ it implies that all solutions lie
+in the box in Section~\ref{sec:trace}. The trace sieve by itself
+excludes only nonunit solutions in that box. Conversely the bounded
+descent of Theorem~\ref{thm:short} needs no height comparison.
+
+\paragraph{Comparison with other proofs.}
+Theorem~\ref{thm:strong} has the same conclusion as
+\cite[Theorem 1.4]{Hotta}. We use neither that theorem nor its
+exhaustive search as an input. We share the spectral framework and
+some small-signature results. The use of one curve and one twist
+throughout each trace sieve is common to \cite[Sec.\ 14.1]{Hotta}
+and the present work. In the proof of \cite[Lemma 11.1, p.\ 20]{Hotta},
+the exponents $13,23,29$ use separate results together with a theorem
+on Dedekind zeta functions. Here a single trace implication and
+a height cutoff at $13$ let us use the sieve for all primes
+$p\ge13$. We also treat the exponents $15$ and $25$ by imposing
+local multiplicity conditions on the base of a fifth power. No
+priority claim for the classification is made.
+
+A further proposal \cite{FN} uses a trace sieve from $17$ on,
+a class-number criterion at $13$ and a separate treatment of $25$.
+Its quartic $F(t)=(27t^2-18t-1)^2/(64t)$ satisfies
+$J(1/t)=1-F(t)$ for the $J$ of \eqref{eq:quartic}. The same
+quartic occurs in \cite{Hotta}. The choice of lifts and the local
+bounds on their first coefficients are important in our argument.
+
+Pineda Montoya \cite[Theorem 1.4]{PM3} gives a conditional treatment
+of $(2,3,n)$ for $n\ge14$. Thus the overlap goes beyond the final
+list of values. Our comparison below concerns the inputs to the
+descent, the treatment of $13$, and the scope of the multiplicity
+conditions. The status of the computations is described in
+Section~\ref{sec:verify}.
+
+\subsection{An explicit bound for variable multiplicities}
+
+For a positive integer $R$ write $\Fout{R}{i}{A}$ if
+\[
+ p\nmid6R\quad\Longrightarrow\quad v_p(A)=0\ \text{or}\ v_p(A)\ge i
+ \qquad\text{for every prime }p.
+\]
+With no primes exempted we write $\full{i}{A}$ and call $A$ $i$-full.
+In particular $1$ is $i$-full for every $i$, and $2$-full integers
+are also called powerful. We use $\thinbase(m)$ if $v_p(m)=1$ for
+some prime $p$.
+
+\begin{theorem}[Uniform multiplicity bound]\label{thm:full}
+Assume $\G$. Let $(i,j,k)$ be hyperbolic, $R\ge1$, and let
+$\Prim(A,B,C)$ hold. If $\Fout{R}{i}{A}$, $\Fout{R}{j}{B}$ and
+$\Fout{R}{k}{C}$, then
+\begin{equation}\label{eq:full}
+              M=\max(A,B,C)<2^{32768}R^{3072}.
+\end{equation}
+\end{theorem}
+No trace assumption or integer classification is used for this bound.
+The exponent thresholds are lower bounds on individual valuations.
+For instance
+\[
+               3^4\cdot11^3 + 5^8=706^2
+\]
+has signature $(2,3,7)$ in this sense. The middle term in the order
+$(706^2,3^4\cdot11^3,5^8)$ is not a perfect power, since
+$\gcd(4,3)=1$. The quantitative content of \eqref{eq:full} will
+matter even for exact powers.
+
+\begin{cor}\label{cor:coeff}
+Assume $\G$. Let $a,b,c,x,y,z$ be nonzero integers with
+$\gcd(x,y,z)=1$ and $ax^i+by^j=cz^k$ in the hyperbolic range.
+Put $R=\prod_{p\mid abc,\ p\ge5}p$ and
+$L=\operatorname{lcm}(|a|,|b|,|c|)$. Then
+\[
+            \max(|ax^i|,|by^j|,|cz^k|)< L\,2^{32768}R^{3072}.
+\]
+\end{cor}
+\begin{proof}
+Let $d$ be the gcd of the three terms. At every prime some base is
+a unit, so that $v_p(d)$ is at most the valuation of the corresponding
+coefficient. Thus $d\mid L$. The three absolute values divided by $d$
+are pairwise coprime by the additive relation. At $p\nmid 6R$ the
+orders are unchanged powers of the bases, with multiplicities
+$i,j,k$ respectively. Apply Theorem~\ref{thm:full} and multiply by $d$.
+\end{proof}
+
+Darmon and Granville \cite[Theorem 2]{DG} proved finiteness for
+proper solutions with fixed coefficients and fixed hyperbolic
+signature. For the corresponding Campana points, see Browning
+and Verzobio \cite{BV}. For comparison, under the effective $abc$
+estimate of \cite[Theorem A]{ABC}, one has
+$\rad(ABC)\le 6R M^{41/42}$ in Theorem~\ref{thm:full}. Taking
+$\epsilon=1/42$ in that estimate gives
+\[
+ M\le\max\{\operatorname{tow}_6(43\cdot10^{15}),\,(6R)^{1806}\},
+ \quad \operatorname{tow}_0(t)=t,\quad
+ \operatorname{tow}_{i+1}(t)=2^{\operatorname{tow}_i(t)} .
+\]
+Indeed, if the second term in the maximum in \cite{ABC} applies,
+the exponent of $M$ on the right is
+$(41/42)(43/42)=1-1/1764$. Moving it to the left gives
+$1764\cdot43/42=1806$. The factor $6$ allows for the two exempt primes. The new estimate
+removes the tower at the cost of a larger exponent of $R$.
+It is not optimized for individual signatures. Under their respective
+hypotheses, \cite[Theorem 1.3]{PM4} gives $M<2^{77}R^{15.654}$
+when $i,j,k\ge4$, and \cite[Corollary 9.5]{PM3} gives
+$\log M<2200+216\log(6R)$ at $(2,3,11)$.
+See also \cite[Theorem 9.6]{PM3} for a general $abc$ comparison.
+Our two limiting cases with a square are $(2,3,7)$ and $(2,4,5)$.
+We will use the latter at equal fifth powers.
+
+\subsection{The fifth-power criterion}
+
+\begin{theorem}[Fifth powers with varying multiplicities]\label{thm:main}
+Assume the geometric hypothesis $\G$ of Section~\ref{sec:geom}.
+If $\Prim(a^2,b^3,d^5)$ and $\full{3}{d}$, then
+\[
+                         (a,b,d)=(3,2,1).
+\]
+\end{theorem}
+\entry{FCBridge.Dense.mixed}
+
+The content of the hypothesis on $d$ is local at each prime. For instance,
+$d=2^3\cdot 3^4$ gives $d^5=2^{15}\cdot 3^{20}$. The latter is neither a fifteenth
+nor a twenty-fifth power. The gcd of its two nonzero orders is only $5$.
+A reduction to a common exponent at least $15$ misses this example.
+Theorem~\ref{thm:main} covers it without extracting any further root.
+
+\begin{cor}\label{cor:family}
+Let $n>0$ and $\Prim(a^2,b^3,c^n)$. If $6\mid n$, then $(a,b,c)=(3,2,1)$
+unconditionally. The same conclusion holds under $\G$ if $5\mid n$ and
+$n\ge15$.
+\end{cor}
+\entry{FCBridge.Dense.family}
+
+\begin{proof}
+The first assertion follows from Lemma~\ref{lem:mordell} applied to
+$c^{n/6}$. For the second, take $d=c^{n/5}$, which is $3$-full.
+\end{proof}
+
+Two quantitative statements drive this criterion. Their different
+thresholds explain why exponent $10$ requires a further argument.
+\begin{theorem}[Height bound]\label{thm:box}
+Assume $\G$ and $\Prim(a^2,b^3,N)$ with $\full{13}{N}$. Then
+\begin{equation}\label{eq:box}
+ M=\max(a^2,b^3,N)<2^{288},\qquad N<2^{260},
+\end{equation}
+unless $a^2+N=b^3$ and $N=3u^2$ for some integer $u$.
+Even in this case \eqref{eq:box} holds if $v_p(N)\ge18$ for every
+$p\ne3$ dividing $N$.
+\end{theorem}
+\entry{FC.Thirteen.Dual.Uniform.nonexceptional}
+\entry{FC.Thirteen.Dual.Uniform.away_height}
+
+\begin{theorem}[Bounded descent]\label{thm:short}
+If $\Prim(a^2,b^3,d^5)$, $d>1$ and $\full{2}{d}$, then
+\[
+                         \max(b^3,d^5)>2^{288}.
+\]
+This statement has no geometric or modular hypothesis.
+\end{theorem}
+\entry{FCBridge.Dense.short}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} from these statements]
+Put $N=d^5$. Every positive order of $N$ is at least $15$ and divisible
+by $5$. If $N=3u^2$, then away from $3$ each such order is also even, so
+it is at least $20$. Theorem~\ref{thm:box} always applies. If $d>1$,
+Theorem~\ref{thm:short} now gives a contradiction. For $d=1$ use
+Lemma~\ref{lem:mordell} with last base $1$.
+\end{proof}
+
+For $n=10$ one has $d=c^2$. A prime of order one in $c$ gives order
+$10$ in $N$, below the threshold $13$. The bounded descent still
+applies. Thus a nonunit solution must exceed the bound of
+Theorem~\ref{thm:short}, and under $\G$ it must satisfy $\thinbase(c)$
+since $\full{2}{c}$ would give $\full{4}{d}$. We obtain $\thinbase(b)$
+separately in Section~\ref{sec:sm}. In fact, for any fifth-power
+base $d$ the resulting alternatives are disjoint. Under $\G$ there
+is the unit triple, or $\thinbase(d)$ holds, or the least positive
+order of $d$ is exactly two and $\max(b^3,d^5)>2^{288}$.
+\entry{FCBridge.Dense.trichotomy}
+
+Siksek and Stoll \cite{SS} treated $(2,3,15)$. The point here is
+that the same proof handles $15$, $25$ and the indicated products
+with varying orders. Our bounded descent uses the binary forms of
+Edwards \cite{Ed,FS} and adapts the Lean implementation in \cite{O}.
+We use no assertion about the rational points on the auxiliary
+genus-four curves of \cite{FS}.
+
+\paragraph{Guide to the proof.}
+Sections~\ref{sec:mordell}--\ref{sec:short} give the arithmetic and
+height arguments for the fifth-power criterion. Sections~\ref{sec:sm}
+and~\ref{sec:trace} reduce the classification to small signatures and
+one modular implication. The proof in Section~\ref{sec:strong} can
+then be read with the seven rows. For the second route,
+Section~\ref{sec:general} proves the uniform bound,
+Section~\ref{sec:equal} turns it into the equal-fifth result, and
+Section~\ref{sec:tenth} treats exponent $10$ with a sharper comparison.
+
+\section{The unit case and multiples of six}\label{sec:mordell}
+\begin{lemma}\label{lem:mordell}
+If $\Prim(a^2,b^3,c^6)$, then $(a,b,c)=(3,2,1)$.
+\end{lemma}
+\begin{proof}
+We first show that $v^2=u^3-s$ with $s=\pm1$, $u,v\in\Q$ and
+$uv\ne0$ forces $s=-1$ and $u=2$. Setting $x=u-s$ gives the first of
+the two curves
+\[
+ E_s:\ y^2=x(x^2+3sx+3),\qquad
+ F_s:\ y^2=x(x^2-6sx-3).
+\]
+On $y^2=x(x^2+Ax+B)$ with these coefficients, $x\ne0$ may be
+replaced by $B/x$, with $y$ replaced by $By/x^2$. This preserves
+$x+A+B/x$. Write $x=P/Q$ in lowest terms with $Q>0$. By this
+replacement we can arrange $3\nmid P$, since $B=\pm3$.
+Now
+\[
+             PQ(P^2+APQ+BQ^2)=(Q^2y)^2.
+\]
+The two integer factors $PQ$ and $P^2+APQ+BQ^2$ are coprime. The
+second is $1$ modulo $3$, so it cannot be the negative of a square.
+Both are squares, whence $x=r^2>0$ and $w^2=x^2+Ax+B$ with $w=y/r$.
+
+From a normalized point on $E_s$ take $z=2x+3s+2w$. From a normalized
+point on $F_s$ take $z=(x-3s+w)/2$. Direct substitution gives, respectively,
+\begin{equation}\label{eq:lifts}
+ z^2-6sz-3=4xz,\qquad z^2+3sz+3=xz.
+\end{equation}
+Thus $z\ne0$ yields a point on the other curve with ordinate $2rz$ or
+$rz$. Normalize $z$ there as above. Each identity is preserved because
+we can divide it by $z$ before normalization.
+
+Write the normalized $z=p/q$ in lowest terms. In either identity the
+left side after division by $z$ has reduced denominator $pq$, by the
+same coprimality argument. Hence $pq\mid Q$. In the first step, if
+$q=Q$, we get $p=1$ and $4P=1-6sQ-3Q^2\le4$. Equality requires
+$s=-1$ and $P=Q=1$. Otherwise the second step returns to $E_s$ with
+strictly smaller denominator. Induction on $Q$ gives $s=-1$ and
+return coordinate $1$. Reading \eqref{eq:lifts} backwards forces
+both the intermediate and the original normalized coordinates to be
+$1$. Before normalization $u-s$ is therefore $1$ or $3$.
+The first gives $u=0$, leaving $u=2$.
+
+For $a^2+y^3=c^6$ with $y=\pm b$ use
+$(u,v)=(-y/c^2,a/c^3)$ and $s=-1$. We get $y=-2c^2$, so coprimality
+forces $c=1$. For $a^2+c^6=b^3$ use $(u,v)=(b/c^2,a/c^3)$ and $s=1$,
+which is impossible. These cases exhaust the three orientations.
+\end{proof}
+\entry{FC.Mordell.rational}
+\entry{FC.Multiplicity.six_exact}
+
+\section{The geometric input}\label{sec:geom}
+We specify the conditional boundary because it is easy to mistake a
+verified implication for a construction of the period rings. We use the
+single constant mark specialization of the comparison in
+\cite[Theorem 3.3]{H}, with the positive upper bound for the reflected
+term. The conventions for two layers and for carrying between frequencies
+are those of \cite[Section 4]{B}.
+
+Let $K\subset\C$ be finite Galois over $\Q$. At a finite place $v\mid p$
+normalize $v(p)=1$ and put $n_v=[K_v:\Q_p]/[K:\Q]$. For a row vector
+$X\in K^2\setminus\{0\}$, write
+\[
+ h_L([X])=\frac{1}{[K:\Q]}\sum_{\sigma:K\hookrightarrow\C}
+     \log\|\sigma(X)L\|_2
+      -\sum_p\sum_{v\mid p} n_v\min_i v(X_i)\log p.
+\]
+We use $L=1$ or the determinant-one metric with
+$LL^{\mathsf t}=\frac2{\sqrt3}
+\left(\begin{smallmatrix}1&1/2\\1/2&1\end{smallmatrix}\right)$.
+Choose a nonrational $P=[X]$ and at each $v$ a basis
+$\alpha_v,\beta_v$ of $\Z^2$ of determinant $\pm1$ with $P=[\alpha_v+y_v\beta_v]$, $v(y_v)\ge0$.
+Give it weight $w_v\log p$ with $w_v\ge0$ of finite support. Let $m(z)$
+be a step function with values $0,1,2$ on positive frequencies, given
+by disjoint rational intervals in $[1,5]$. Write $d\mu=dz/z^2$ and
+$R=\int m\,d\mu>0$.
+
+\begin{hyp}[Geometric input $\G$]\label{hyp:g}
+For every such $K$ there is a common family of local column data with
+the following two properties.
+\begin{enumerate}[label=(\roman*)]
+\item At each finite place a compatible valued field lift and a period
+domain realize these data for every integral chart $y$. The first
+coefficients are the image $Y$ of $y$ and $D=Y\mathcal L(y)$, in the
+notation of the lift. Each recorded minimum is the least valuation
+among the admissible columns for which all preceding layers vanish in
+the specified order.
+\item For every supported profile, either metric and every choice of
+mark, flags and weights above, the single-mark comparison holds for
+these same columns. In the normalization used below it reads
+\begin{equation}\label{eq:global}
+ \sum_{p}\sum_{v\mid p} n_v g_v\log p\ \le\ h_L(P)+\Phi_m,\qquad
+ g_v=\frac{D_v^0/\log p-w_v S_v}{R},
+ \qquad S_v=h_L([\alpha_v]).
+\end{equation}
+Here $D_v^0$ is the integrated column minimum of \cite{H} before the
+scalar contact correction. In the flag cost of that comparison
+the maximum with the negative cutoff is redundant, since each
+primitive integer vector has length at least one in both metrics
+and has no finite content. We have moved this correction to $\Phi_m$.
+\end{enumerate}
+\end{hyp}
+For the fields above, \file{SignedApplication.lean} defines $\G$ by
+\[
+ \forall K\ \exists T,\quad
+ \texttt{Local.Presented}\ T\ \land\ \texttt{SingleMark}\ T.
+\]
+For the local predicate see \file{ATGLocalPresentation.lean}.
+The global predicate and the deduction of finite support of the gains
+are in \file{ATGGlobalSupport.lean}. The translation from the geometric constructions of \cite{H,B}
+into this exact local presentation and global inequality remains an
+external obligation. In particular, the local realization in (i) is
+part of the hypothesis. No classification of integers occurs in $\G$.
+
+For precision, the following first-order laws are included in the
+local realization we use. Write $\partial x=x\ell x$ for $x\ne0$
+and $\partial 0=0$. In the field carrying the lift we require
+\[
+ \ell(xy)\equiv\ell x+\ell y,\qquad
+ \partial(u-v)\equiv\partial u-\partial v
+                  \pmod{\mathcal O_v},
+\]
+for nonzero $x,y$ and integral $u,v$, respectively. Here the
+algebraic field is identified with its valued image. These are the
+rules of \cite[Lemma 4.1]{B} used in \file{Jet}. In particular
+$\partial$ on integral elements induces a derivation with values in
+the additive quotient by the valuation ring. For a rational unit
+$\ell$ is integral, and $v(\ell r)\ge-1$ for $r\in\Q^\times$.
+The convention $v(0)=+\infty$ is used throughout.
+
+\paragraph{What the column minima mean.}
+Here is the explicit specialization of (i) used in this paper.
+For a fixed place write $\mathcal A$ for the period domain,
+$\theta:\mathcal A\to\mathcal O_v$ for evaluation, $\mathcal F$
+for Frobenius and $\ker\theta=(\xi)$, with $\xi=p-\pi$. There
+is a multiplicatively closed set of brackets containing $1,\pi$
+and mapping onto $\mathcal O_v$. On brackets $\mathcal F(b)=b^p$,
+and a bracket divides another if the first evaluation has no
+larger valuation than the second. For each rational $t\ge0$ there
+is a shift bracket $[t]$ of order $t$, with $[0]=1$. Fix a bracket
+$s$ over the chart $y$ and let $D=\partial y$. The choices are
+made in the common data of (i), before choosing the weights.
+
+For $1\le z<p$, put $m_k=m(p^kz)$ for $0\le k\le2$.
+There are no other nonzero orders. For rational $x\ge0$ take
+$a,b\in\mathcal A$ with $[x]\mid a$. In slot $k$ put
+$R_k=\mathcal F^k(a)+s\mathcal F^k(b)$. Read the first $m_k$
+entries of
+\[
+        \theta R_k,\qquad
+        \theta(R_k/\xi)+D\,\theta(\mathcal F^k b),
+\]
+in increasing slot order, from left to right in each slot.
+The second entry is evaluated only after the first has vanished.
+For each entry minimize the valuation of its nonzero values over
+columns for which \emph{all} preceding entries vanish. Subtract
+$p^k x/2$ from that minimum. Denote the result by
+$\mu_{k,i}(z,x)$ for $0\le i<m_k$.
+The general rational shifts $(r,t)$ of the local presentation
+impose $[r-\min(r,t)]\mid a$, $[t-\min(r,t)]\mid b$ and add
+$p^k\min(r,t)$ to the valuation. The displayed prescription is
+the case $(r,t)=(x/2,-x/2)$.
+The minima are required for every pattern in $\{0,1,2\}^3$.
+Increasing either shift can only increase a minimum, and adding
+$h$ to both translates it by $p^k h$. Comparison in both directions
+gives a $p^k/2$-Lipschitz extension in $x$. With this extension
+the normalization in \eqref{eq:global} is
+\[
+ \frac{D_v^0}{\log p}=
+    \int_1^p\sum_{k=0}^2p^{-k}\sum_{i=0}^{m_k-1}
+          \mu_{k,i}(z,w_vz)\,\frac{dz}{z^2}.
+\]
+Thus the three slots use one column problem even though their
+frequencies differ. This coupling will matter at two and three.
+
+\subsection{The gain and the fixed constant}
+The first coefficient of a chart is written in the notation of
+\cite{H} as
+$\partial y=\theta((\widetilde y-\langle y\rangle)/\xi)$, measuring
+the difference between the algebraic lift and the lift from a compatible
+root system. If $v(y)\ge c\ge0$, $v(\partial y)\ge e$, $e\le c$, set
+\[
+ I_0(x)=0,\qquad I_1(x)=\min(x/2,c-x/2),\qquad
+ I_2(x)=\min(x,e,2c-x).
+\]
+Deleting the vanishing conditions from other frequencies only enlarges
+the space over which the minimum is taken. The isolated-column estimate
+gives the usable lower bound
+\begin{equation}\label{eq:gain}
+ g_v\ge G_m(c,e,w_v;S_v)
+ =\frac{\int I_{m(z)}(w_vz)\,d\mu-w_v S_v}{R}.
+\end{equation}
+\begin{proof}[Derivation of \eqref{eq:gain}]
+Write $u_+=\max(0,u)$. At one slot set $t=p^k x$, $C=v(y)$, $L=\min(t,C)$.
+Before the shift correction the first minimum is at least $L$.
+For a second entry we have $\theta R_k=0$ and hence
+$v(\theta(\mathcal F^k b))\ge(t-C)_+$. Replace $\mathcal F^k b$
+by a bracket with the same evaluation. The difference is in
+$(\xi)$, so the change to $\theta(R_k/\xi)$ has order at least $C$.
+After replacement both summands of $R_k$ are divisible by the
+shift bracket of order $t$. Indeed $\mathcal F^k(a)$ is divisible
+by $\mathcal F^k([x])$ and the second summand is a bracket of
+order at least $t$. Divisibility by this shift persists on dividing
+the sum by $\xi$, since its evaluation vanishes and the shift has
+nonzero evaluation. Hence $v(\theta(R_k/\xi))\ge L$ before
+replacement as well. For two entries the corrected sum is at least
+\[
+ L+\min\{L,e+(t-C)_+\}-t=\min\{t,2C-t,e\}.
+\]
+For one entry use $L-t/2$. Both inequalities pass to real weights
+by continuity. Now substitute $z'=p^kz$ in each slot and sum.
+The factor $p^{-k}$ is exactly the change in the measure, giving
+\eqref{eq:gain} after subtraction of the flag cost.
+\end{proof}
+
+The second expression $I_2$ already includes the first layer. The
+dependence on $e$ distinguishes charts with the same contact depth $c$.
+For example, for $c=13/6$ and $x=2$ one has $I_1=1$, while $I_2$
+is $7/6$ for $e=7/6$ and $1/6$ for $e=1/6$. In particular a second
+layer can reduce the bound. At $2,3$ the conditions at frequencies
+$z,pz,\ldots$ can improve on the isolated estimate.
+
+Here are finite expressions for all constants of \eqref{eq:global}.
+In the reciprocal coordinate $1/z$ write the intervals as
+$I=(a,b,k)$ and $J=(c,d,h)$, with $k,h$ their orders. Put
+$F(x)=x\log x$ for $x>0$, $F(0)=0$ and $\Gamma=\gamma+\log(2\pi)$.
+Integration in the reciprocal variable gives
+\begin{align*}
+ C={}&\tfrac12\sum_I k^2
+     \big[F(b)-F(a)-F(b-a)-(b-a)\Gamma\big]\\
+ &-\tfrac12\sum_{I,J:\,b\le c} kh
+       \big[F(d-a)-F(c-a)-F(d-b)+F(c-b)\big],\\
+ D_+={}&\tfrac14\sum_{I,J} kh
+       \big[F(b+d)-F(b+c)-F(a+d)+F(a+c)\big],\\
+ C_p^0={}&\log p\sum_{I,J}kh
+       \sum_{j\ge1}\big[\min(b,d/p^j)-\max(a,c/p^j)\big]_+,\\
+ \Phi_m={}&(C+D_++\textstyle\sum_p C_p^0)/(2R).
+\end{align*}
+Only $p^j=2,3,4$ can give a nonzero overlap. In this paper all finite
+decimals in inequalities are rational bounds. For convenience the
+profiles of the height proof are collected here.
+\begin{center}
+\begin{tabular}{@{}llcc@{}}
+\toprule
+ & $m$ & $R$ & upper bound for $\Phi_m$\\
+\midrule
+$m_N$ & $\indic_{[1,4)}+\indic_{[11/10,11/4)}$ & $57/44$ & $-0.382526$\\
+$m_B$ & $\indic_{[1,5)}+\indic_{[22/15,53/15)}$ & $6989/5830$ & $-0.2985$\\
+$m_F$ & $2\indic_{[1,4)}$ & $3/2$ & $-0.31891$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The numerical inequalities are checked by rational bounds for logarithms
+in \file{Costs}, \file{Dual24Cost} and \file{ThirteenCost}. The positive
+reflection convention is uniform in the three rows.
+
+\section{Two maps from one quartic}\label{sec:maps}
+Put $A=a^2$, $B=b^3$, $H=\log M$ and $\lambda=\log N$. Choose
+$t=\pm B$ with $|N-t|=A$ and let $j=t/N$. Then $j\ne0,1$. Form the
+quartic fibre
+\begin{equation}\label{eq:quartic}
+ J(W)=\frac{(W-1)(9-W)^3}{64W^3}=j,\qquad T^2=W.
+\end{equation}
+We use all six lifts of each $W$ in each of two ways,
+\begin{equation}\label{eq:maps}
+ V^3=T,\qquad U^3=X=\frac{T-1}{T+1},\qquad
+ j=\frac{4X(X-2)^3(2X-1)^3}{(1-X)^2(1+X)^6}.
+\end{equation}
+The quartic has four distinct roots since a repeated root would give
+$j=0$ or $1$. None is $0$ or $1$. The two lists therefore each have
+$24$ distinct members. Work in a Galois field containing the relevant
+list and a primitive cube root $\zeta$ of unity. To a root $Z$ attach
+\[
+        P_Z=[1-Z:\zeta-\zeta^2 Z].
+\]
+Use the second metric of Section~\ref{sec:geom}. In these coordinates
+the squared norm of the representative is $\sqrt3(1+|Z|^2)$.
+The directions corresponding to $\omega^3=1$ and $\omega^3=-1$
+are rational. We call them short and long, respectively. Indeed the
+three short lines are generated by $(0,1),(1,0),(1,-1)$, and the
+three long lines by $(2,-1),(1,1),(1,-2)$, in some order.
+Their costs are
+\[
+         S_0=\tfrac12\log2-\tfrac14\log3,\qquad
+         S_1=\tfrac12\log2+\tfrac14\log3.
+\]
+Apply \eqref{eq:global} to individual marks and average over the list.
+No inequality for a moving mark is required.
+
+\begin{lemma}[Rational marks]\label{lem:rat}
+All $P_V$ are nonrational. A rational $P_U$ forces
+$A+N=B$ and $N=3u^2$ for some positive integer $u$.
+\end{lemma}
+\begin{proof}
+Rationality gives $Z=(r\zeta-s)/(r\zeta^2-s)$ for rational $r,s$
+not both zero. Hence $\overline Z=1/Z$, $x=Z+1/Z\in\Q$ and
+$4-x^2=3y^2$ for some $y\in\Q$. If $Z=V$, conjugate
+\eqref{eq:quartic} and eliminate $j$ using $\overline W=1/W$. This gives
+\[
+ (W^2-1)\big(27(W^2+1)-46W\big)\big(27(W^2+1)+10W\big)=0.
+\]
+Since $W\ne1$, the rational square $(x^3-3x)^2=W+1/W+2$ would have
+to be $0,100/27$ or $44/27$. The last two have odd $3$-adic order.
+The first gives $x=0$ or $x^2=3$, both incompatible with the
+rationality conditions.
+
+If $Z=U$, then $T=(1+U^3)/(1-U^3)$ satisfies $\overline T=-T$.
+The identity
+\[
+ \eta=\frac{T^4+18T^2-27}{8T^3},\qquad \eta^2=1-j
+\]
+shows that $\eta$ is a nonzero rational multiple of $\sqrt{-3}$.
+Thus $j>1$ and $a^2/N=j-1$ is three times a rational square.
+Consequently $N$ is three times a rational square, and integrality
+forces the square root of $N/3$ to be integral.
+\end{proof}
+
+\subsection{A local computation at order thirteen}
+Let $p\ge5$ and $v_p(N)=13$. As $p\nmid t$, the poles in
+$J(V^6)$ give $18$ roots with $v(V)=13/18$ and six roots with
+$v(V)=-13/6$. In particular $V=0$ gives $[1:\zeta]$, outside the
+rational directions. The bound from the small-root depth minus one
+is $-5/18$.
+
+In the $U$ coordinate the poles are already on the six rational
+directions. At $X=1$ the numerator and $1+X$ are units, so
+$2v(X-1)=13$. At $X=-1$ we have $6v(X+1)=13$. Taking cube roots
+preserves these depths. Thus six roots give a short flag of depth
+$13/2$ and eighteen a long flag of depth $13/6$. The first-coefficient
+bounds are $11/2$ and $7/6$. One can see the tame loss of at most one
+by dividing $X\mp1$ by $p^{13/2}$ or $p^{13/6}$ first. The resulting
+unit equations have separable reductions of degrees $2$ and $6$.
+Only $p=2,3$ require other arguments. The two lists have the same
+cardinality. What changes is the location and order of the poles.
+
+\section{The height bound}\label{sec:height}
+
+We give the calculations that determine the exponents in
+\eqref{eq:box}. The finite-place inequalities below are computer-assisted
+lemmas. We give the local parameters and their use in the proof, with
+the exact verification of the column inequalities in the accompanying
+Lean files. In particular, inequalities for primes dividing $6$ are
+additional calculations, and do not follow by substituting $2$ or $3$
+in a tame formula.
+
+\subsection{Bounding the denominator}
+Let $s=0.052056$.
+\begin{lemma}\label{lem:n}
+Assume $\G$, $\Prim(a^2,b^3,N)$ and $\full{13}{N}$.
+If all the marks $P_U$ in \eqref{eq:maps} are nonrational, then
+\begin{equation}\label{eq:n}
+       s\lambda\le H/24+0.685+\epsilon,\qquad
+ \epsilon=
+ \begin{cases}
+ 0.007&\text{if } B\ge 50000N,\\
+ 0.337&\text{in general}.
+ \end{cases}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use $m_N$. Put $m=v_p(N)$. Denote the mean of the local lower bounds
+over the $24$ marks, after moving the finite coordinate corrections
+from the right to the left of \eqref{eq:global}, by $\bar g_p$.
+We use the following lower bound at each place above $p$,
+\begin{equation}\label{eq:nlocal}
+ \bar g_p\ge sm-0.3741\indic_{p=2}-0.1696\indic_{p=3}.
+\end{equation}
+The corrections are the common valuation of the marked coordinates
+in excess of $\min(0,v(U))$, and the polynomial content
+$\indic_{p=2,\,2\mid B}/12$. They are counted once.
+
+For $m\ge13$, use the following rows for $(c,e,w)$ at $m=13$.
+The last column gives the extra short-line correction.
+\begin{center}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+$p$ & short, six roots & long, eighteen roots & correction\\
+\midrule
+$\ge5$ & $(13/2,11/2,3.322)$ & $(13/6,7/6,0.625)$ & $0$\\
+$2$ & $(9/2,5/2,1.839)$ & $(13/6,1/6,0.103)$ & $0$\\
+$3$ & $(5,3,2.207)$ & $(8/3,2/3,0.412)$ & $1/2$\\
+\midrule
+per extra order & $(1/2,1/2,0.259)$ & $(1/6,1/6,0.0655)$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The depths follow by reading the two poles in \eqref{eq:maps} in the
+integral flags. The first-coefficient loss from the depth is one away
+from $6$, and two at $2,3$. The ramified chart calculations and their
+multiplicities are in \file{Dual24LocalPoles} and \file{Dual24Tests}.
+With costs $S_0,S_1$, formula \eqref{eq:gain} gives the respective
+pairs of strict lower bounds
+\[
+ (2.049738,0.219065),\qquad (1.1127,0.0327),\qquad (1.30,0.1308).
+\]
+For example the first mean exceeds
+$(2.049738+3\cdot0.219065)/4>13s$. At $3$ add $1/2$ to the short
+entry before averaging. For each extra order, add the last row of
+the table to the parameters of the appropriate line. Each minimum
+in \eqref{eq:gain} is superadditive in its arguments. Thus the extra
+gain per order exceeds $(0.162+3\cdot0.022)/4>s$. This uses one
+combined weight per place and mark.
+
+For $m=0$ take zero weight. At $p\ge5$ the integral charts give a
+nonnegative bound. This includes the branch $p\mid a$, where one uses
+$\eta^2=1-j$ before differentiating the quartic. Put
+$\mu(x,y)=1/x-1/y$, $\ell=11/10$, $k=11/4$. For clarity, the joint
+column calculations at $2,3$ bound the losses by
+\begin{align*}
+ R D_2(h)&=\tfrac{h-1}{2}\mu(1,\ell)
+    +\tfrac{3h-2}{2}\mu(\ell,k/2)+(h-\tfrac12)\mu(k/2,2),\\
+ R D_3&=\tfrac16\mu(\ell,4/3)+\tfrac12\mu(4/3,k).
+\end{align*}
+At $2$ the orders at $z,2z$ are successively $(1,2),(2,2),(2,1)$.
+Take $D_2(3/2)$ when $B$ is odd and $D_2(5/3)-1/12$ otherwise.
+Both are less than $0.3741$, and $D_3<0.1696$.
+These zero-weight bounds are checked in \file{Dual24Zero} and
+\file{Dual24Passive}. This proves \eqref{eq:nlocal}.
+
+After the corrections the height on the right, averaged over the
+marks, is bounded by
+\[
+       \frac{\log B}{24}+\frac{\log3}{4}
+           +\frac1{48}\sum_U\log(1+|U|^2).
+\]
+Indeed the polynomial in $U$ has leading and constant coefficients
+$-t$ and coefficient norm at most $3172M$ in the sum norm.
+Taking the content into account gives the finite contribution, and
+the product bound $\prod_U\max(1,|U|)\le3172M/B$ controls the last
+term by $\log 2/2+\log(3172M/B)/24$. In particular
+$\log(3172)/24<0.337$. When $|j|\ge50000$, \eqref{eq:maps}
+implies $11/13<|U|<13/11$. Then
+$1+|U|^2\le 2(145/143)|U|$ and $\prod_U|U|=1$, giving the smaller
+error $\log(145/143)/2<0.007$. These bounds are proved in
+\file{Dual24Arch} and \file{Dual24Height}. Finally
+\[
+ \tfrac12\log2+\tfrac14\log3-0.382526+
+             0.3741\log2+0.1696\log3<0.685.
+\]
+Sum \eqref{eq:nlocal} with weights $n_v\log p$ to obtain \eqref{eq:n}.
+\end{proof}
+\entry{FC.Thirteen.Dual.Uniform.c_estimate}
+
+\subsection{Bounding the cubic term}
+Set
+\[
+ r=0.048494,\qquad q=r-1/24,\qquad
+ \alpha=\frac{15/22-15/53}{6989/5830}=\frac{2325}{6989},\qquad
+ \rho=\frac{5\alpha}{24\cdot13}=\frac{3875}{726856}.
+\]
+\begin{lemma}\label{lem:b}
+If $\G$, $\Prim(a^2,b^3,N)$, $\full{13}{N}$ and
+$B\ge3\cdot10^{11}N$, then
+\begin{align}
+ q\log B&\le K_B+\rho\lambda,\label{eq:b}\\
+ K_B&=\tfrac14\log6+0.02626-0.2985-0.008\log2+0.245\log3.\notag
+\end{align}
+\end{lemma}
+\begin{proof}
+Use the $V$ list with $m_B$. Let $b_p=v_p(B)$ and $m=v_p(N)$.
+With the corresponding coordinate and content corrections the bound
+at every place above $p$ is
+\begin{equation}\label{eq:blocal}
+      \bar g_p\ge r b_p-\rho m
+                         +0.008\indic_{p=2}-0.245\indic_{p=3}.
+\end{equation}
+Here is the point at which we remove any common-exponent requirement
+on $N$. At $p\ge5$ with $m>0$, the $18$ small roots have depth $m/18$
+and the six large roots are read in the inverse chart. With zero
+weight only the second layer can lose. The fraction of its mass is
+$\alpha$, so the loss is at most
+\[
+             \frac{18}{24}\alpha\max(1-m/18,0)
+          =  \frac{\alpha}{24}(18-m)_+\ \le\ \rho m.
+\]
+The last inequality holds for every $m\ge13$, with equality at $13$.
+This allows all losses to be charged to $\log N$ by the product formula.
+At $2\mid N$ the joint zero-weight loss is at most $0.238$ for first
+coefficient loss $29/18$, offset by a content correction $1/4$.
+At $3\mid N$ the joint bound for a chart of depth at least $1/2$
+and first coefficient of valuation at least $-h$, $h\ge1/2$, is
+$-0.245-\alpha(h-1)$. The resulting pole inequalities are proved in
+\file{Dual24BEvenLocal} and \file{Uniform24Pole}.
+
+At $p\nmid N$ use $3\mid b_p$. For $p\ge5$ and $b_p\ge3$, six
+roots contribute in the directions above $W=1$, three of each type.
+The starting triples are $(3,2,1.209)$ and $(3,2,0.796)$, with
+mean exceeding $0.581928=12r$. Per extra order one adds
+$(1,1,1.209/3)$ and $(1,1,0.796/3)$, with mean exceeding $0.195>4r$.
+The other eighteen roots give a nonnegative contribution. At $3$
+the starting triples are $(3/2,1/2,0.402)$ and $(5/2,3/2,0.629)$.
+At $2$ the cases $b_p=0,3$ use joint columns of weights $3/16,1/4$,
+respectively, giving $0.008,0.188$. At $b_2=6$ all four blocks have
+mean greater than $0.318$ from the two triples $(2,1,0.646)$ and
+$(2,1,0.459)$. For $b_2\ge9$ one block instead uses the ordinary
+starting triples with $b_2-7$ increments. The exact deductions,
+including the zero cases, are in \file{ThirteenRules},
+\file{ThirteenScalar} and \file{Uniform24Pole}. This proves
+\eqref{eq:blocal}.
+
+For the height, the corrected finite contribution is at most
+$\lambda/24$. The archimedean contribution equals
+$\log3/4+\frac18\sum_W\log(1+|W|^{1/3})$.
+On the unit circle the term $64jW^3$ dominates
+$(W-1)(9-W)^3$, so three roots lie inside. Substitution into
+\eqref{eq:quartic} bounds their cube-root moduli by $0.070$.
+The remaining root has modulus between $25000^3$ and $64|j|+29$.
+Indeed expansion of the quartic first bounds $|W+64j|$ by a constant
+on $|W|\ge1$, after which substitution of the lower bound gives $29$.
+Thus the three small roots each cost at most $0.210$ in
+$3\log(1+|W|^{1/3})$ and the remaining one costs at most
+$\log(64|j|)+0.000121$. As $(3\cdot0.210+0.000121)/24<0.02626$,
+the total corrected height is at most
+$\log B/24+\log6/4+0.02626$. Summing \eqref{eq:blocal} and inserting
+the fixed constant for $m_B$ proves \eqref{eq:b}.
+\end{proof}
+\entry{FC.Thirteen.Dual.Uniform.b_estimate}
+
+\subsection{Combining the two estimates}
+\begin{proof}[Proof of Theorem~\ref{thm:box}]
+Suppose first that every $P_U$ is nonrational. Assume
+$H\ge H_0=288\log2$. Since $24s>1$, \eqref{eq:n} implies
+\[
+           H-\lambda\ge H_0-(H_0/24+1.022)/s>20.20.
+\]
+As $M\le B+N$, this forces $B/N>50000$. Using $0.692$ in place of
+$1.022$ now gives $H-\lambda>26.54>\log(3\cdot10^{11}+1)$.
+Hence Lemma~\ref{lem:b} applies, and $H\le\log B+1/50000$.
+Elimination of $\lambda$ yields
+\begin{equation}\label{eq:close}
+ \left(q-\frac{\rho}{24s}\right)H
+     \le K_B+\frac{q}{50000}+\frac{0.692\rho}{s}.
+\end{equation}
+The coefficient is positive and at $H_0$ the left side exceeds the
+right by more than $0.00088$. This contradicts \eqref{eq:close}.
+The coarse bound in \eqref{eq:n} then gives $\lambda<260\log2$.
+
+Otherwise Lemma~\ref{lem:rat} gives $B=A+N$, $N=3u^2$. Assume the
+stated order condition away from $3$. Use only the $V$ comparison, now
+with $m_F$. For $p\ge5$ all pole losses vanish since $m=0$ or
+$m\ge18$. The local bound, with corrections as before, becomes
+\[
+       \bar g_p\ge 0.050048 b_p-\tfrac16\indic_{p=2}
+                                   -\tfrac{37}{72}\indic_{p=3}.
+\]
+This is the calculation of \file{Local24} with the order-only
+hypotheses of \file{Deep24}. The coefficient norm of the quartic
+after clearing denominators is at most $1249B$ in the Euclidean
+norm, since $B\ge N$. The resulting product bound gives
+\begin{align*}
+  (0.050048-1/24)\log B
+ &\le \tfrac{\log1249}{24}+\tfrac{\log2}{2}+\tfrac{\log3}{4}
+      -0.31891+\tfrac{\log2}{6}+\tfrac{37\log3}{72}\\
+ &< 1.27953 < (0.050048-1/24)\,221\log2 .
+\end{align*}
+So $M=B<2^{221}$ in this case.
+\end{proof}
+\entry{FC.Thirteen.Dual.Uniform.fifth_height}
+
+\section{A finite descent for powerful fifth-power bases}\label{sec:short}
+We now dispense with $\G$ entirely. We explain the arithmetic filter,
+the verified search proving Theorem~\ref{thm:short}, and a smaller
+independent check using a published parameter table.
+
+\subsection{A necessary test without factoring large values}
+Every $2$-full integer $d$ has the form $r^2s^3$. Indeed subtract $3$
+from every odd positive order and divide all remaining orders by $2$.
+The range $d^5\le2^{288}$ gives $d<2^{58}<3200^5$. Consequently
+$\min(r,s)\le3200$. The following test avoids $3200$ divisions at
+every leaf of the formal search.
+
+\begin{lemma}\label{lem:test}
+Let $P=\prod_{p\le3200}p$ over primes, $g=\gcd(d,P)$ and
+$t=d/\gcd(d,g^{64})$. If $1\le d<2^{58}$ is powerful, then
+$g^2\mid d$ and, whenever $\gcd(t,P)=1$, $t$ is a square or a cube.
+\end{lemma}
+\begin{proof}
+The first conclusion follows from squarefreeness of $P$. The exponent
+$64$ removes every occurrence of the primes in $g$ since each order
+is less than $58$. Thus $t$ is still powerful. Write $t=r^2s^3$ as
+above. One of $r,s$ is at most $3200$. If this factor exceeded one,
+a prime at most $3200$ would divide $t$, which is impossible.
+\end{proof}
+The implication suffices even if one tests coprimality again.
+The prime product and its coverage are verified in
+\file{PowerfulPrimorial}. The necessary condition is proved in
+\file{PowerfulCofactor}. Integer-root guesses are used for speed.
+A failed power test is accepted only when two consecutive powers
+strictly bracket the candidate.
+
+\subsection{The verified search}
+\begin{proof}[Proof of Theorem~\ref{thm:short}]
+Suppose that $d>1$ is powerful and the asserted lower bound fails.
+For suitable signs $y=\pm b$ and $z=\pm d$ the equation becomes
+\begin{equation}\label{eq:ed}
+                   z^5+y^3+a^2=0,\qquad \gcd(z,y)=1.
+\end{equation}
+In the three orientations $a^2+b^3=d^5$, $a^2+d^5=b^3$ and
+$b^3+d^5=a^2$, the pairs $(z,y)$ are $(-d,b),(d,-b),(-d,-b)$.
+By Lemma~\ref{lem:test} this is a witness of the predicate
+\file{Bad} in \file{OpenAIDenseSpec}.
+
+We use two verified finite statements. The first is the descent
+in \file{OpenAIDenseDescent}. It lifts \eqref{eq:ed} to a real
+point in the binary-form construction of \cite{O}, completes it to
+a basis of determinant $\pm1$ with integral polar coefficients and
+reduces this basis by swaps, sign changes and integral shears.
+The target is retained as a primitive lattice point $R=mP+nQ$.
+The size function dominates $10^{12}\|R\|^{60}$, so the assumed
+bound gives $\|R\|^2\le310$. The reduced frame satisfies
+$\|P\|^2\le1.156$ and $\|Q\|^2\le3.1$. Hence
+$|m|^2=\det(R,Q)^2\le310\cdot3.1<32^2$ and
+$|n|^2=\det(P,R)^2\le310\cdot1.156<19^2$. Use simultaneous sign
+change to take $n\ge0$.
+
+More precisely, the descent produces an integral form with polar
+coefficients $h_i$ and reduced invariants $x_0,y_0,z_0$ satisfying
+\begin{align*}
+ &x_0^2+y_0^3+z_0^5=0,\qquad x_0\ge0,\qquad (y_0,z_0)\ne(0,0),\\
+ &|z_0|\le768,\qquad |y_0|\le90000,\qquad
+ 2|h_1|\le600+|z_0|,\qquad |h_2|\le |h_1|+2|z_0|,\\
+ &y_0=z_0h_2-h_1^2,\quad
+ 2x_0=z_0(z_0h_3-h_1h_2)-2h_1 y_0,\quad
+ z_0h_4-4h_1h_3+3h_2^2=0.
+\end{align*}
+The predicate \file{Obstruction} also records the two chart recovery
+identities and the reduced-basis inequalities. At some coprime
+$(m,n)$ in the indicated range, the recovered form and its Hessian
+must evaluate to a pair satisfying \file{Bad}. The bounds on
+$z_0,y_0$ concern the reduced basis vector.
+
+The second verified statement is that there is no such obstruction.
+When $z_0=0$, $y_0=-h_1^2\ne0$, so $1\le |h_1|\le300$.
+Otherwise enumerate $1\le|z_0|\le768$ with both signs. Sieve $y_0$
+by square residues, recover the integral forms from the two charts,
+and test the bounded primitive pairs. The two Boolean identities
+\file{zero_verified} and \file{nonzero_verified} in
+\file{OpenAIDenseVerify} use reduction in the Lean kernel.
+The theorem \file{Search.impossible} in \file{OpenAIDenseSound}
+proves that these tests eliminate every obstruction. Composing the
+two statements proves the claim.
+\end{proof}
+The adapted modules replace the fourth power in the target of
+\cite{O} by a square, change the height cutoff and test multiplicities
+in the fifth-power base. The proof uses the upstream binary-form
+identities and bounds without assuming the completeness of a list
+of forms.
+
+\subsection{A check using the published forms}
+There is a second way to reproduce the numerical conclusion, assuming
+the classical parametrization in \cite[Theorem 2.1 and Table 3]{FS}.
+For each of the $27$ coefficient rows form
+\[
+ h=\sum_{i=0}^{12}\binom{12}{i}\alpha_i u^i v^{12-i},\qquad
+ g=\frac{h_{uu}h_{vv}-h_{uv}^2}{132^2},\qquad
+ f=\frac{h_u g_v-h_v g_u}{240}.
+\]
+The forms satisfy $f^2+g^3+h^5=0$, checked coefficient by coefficient.
+
+\begin{hyp}[Edwards parametrization $\Edw$]\label{hyp:ed}
+For every nonzero pairwise coprime integer solution of
+$X^2+Y^3+Z^5=0$, there are coprime integers $u,v$ and one of the
+$27$ rows above such that
+$(X,Y,Z)=(\pm f(u,v),g(u,v),h(u,v))$.
+\end{hyp}
+We use this consequence of \cite[Theorem 2.1]{FS} without the
+congruence restrictions on $u,v$. The polynomial identities check
+the forms, whereas coverage is the additional assertion in $\Edw$.
+For Theorem~\ref{thm:short}, the Lean proof above supplies its own
+coverage argument. We describe the second computation because we
+will reuse it with a larger cutoff in Section~\ref{sec:tenth}.
+
+In the charts $(u,1)$ and $(1,v)$ on $[-1,1]$, bisect intervals
+until interval Horner evaluation certifies
+\[
+        32^{60}\max\big(L(g)^3,L(h)^5\big)\ge 2^{289},
+\]
+where $L$ is the distance of the enclosing interval from zero.
+Both powers are homogeneous of degree $60$, so
+$\max(|u|,|v|)\ge32$ is impossible in the required range.
+The certificate has $926$ terminal intervals, with largest endpoint
+denominator $2048$.
+
+Enumerate the remaining coprime pairs up to simultaneous sign and
+retain nonzero primitive values within the bound. The independent
+script \file{check_powerful_fifth.py} tries $1\le m\le3200$ directly,
+testing whether $d/m^2$ is an integral cube or $d/m^3$ an integral
+square. The counts are as follows.
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Quantity & Count\\
+\midrule
+Projective pairs per form & $1\,232$\\
+Evaluations across all forms & $33\,264$\\
+Distinct triples $(|f|,g,-h)$ retained & $2\,807$\\
+Distinct values $|h|>1$ retained & $2\,806$\\
+Powerful values among these & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{proof}[Alternative proof of Theorem~\ref{thm:short} assuming $\Edw$]
+All three orientations have $a^2+y^3+z^5=0$ with $|y|=b$ and
+$|z|=d$. Thus if $\max(b^3,d^5)\le2^{288}$, the table above
+exhausts the possibilities by $\Edw$. For $d>1$ the last line
+excludes $\full{2}{d}$, since in every decomposition $d=r^2s^3$
+one of $r,s$ occurs in the indicated loop. The single unit triple
+in this sign convention is $(3,-2,1)$.
+\end{proof}
+The script checks the small-factor test against direct generation up to
+$10000$. This calculation is a check on the bounded assertion only.
+The formal proof does not use this script or the table in \cite{FS}.
+
+\section{Reducing the small signatures}\label{sec:sm}
+The remaining results use further computations. We separate them
+from the proof of Theorem~\ref{thm:main}. The computer-assisted
+lemmas in this section and the next are part of the proof. The
+source archive, with the instructions in Section~\ref{sec:verify},
+includes their derivations from the stated inputs.
+
+\begin{prop}\label{prop:thin}
+Assume $\G$. If $\Prim(a^2,b^k,c^n)$, then $\thinbase(b)$ holds
+in each of the following ranges,
+\[
+ \begin{array}{ll}
+ 3\le k\le5,& n\ge6,\\
+ 4\le k\le5,& n=5.
+ \end{array}
+\]
+In particular both fifth-power bases for signature $(2,5,5)$ must
+satisfy $\thinbase$.
+\end{prop}
+\begin{proof}
+If $\thinbase(b)$ fails then $\full{2}{b}$. For $n\ge6$, both $b^k$
+and $c^n$ are $6$-full. For $n=5$ and $k\ge4$, $c^5$ is $5$-full
+and $b^k$ is at least $8$-full. The two height lemmas
+\file{bound66} and \file{bound57} in \file{PowerfulHeight} give
+respectively
+\[
+      \max(a^2,b^k,c^n)<2^{56},\qquad
+      \max(a^2,b^k,c^5)<2^{115}.
+\]
+They apply the same single-mark comparison to the twelve roots in
+$X$ of $(X^6-1)^2/(4X^6)=B/C$, with signs chosen so that
+$A=B+C$ and $|A|=a^2$. In the first bound one can always put the
+larger of the two other terms in the numerator. In the second the
+two size orderings must be compared separately.
+
+Put $b=r^2s^3$. For the first bound test all values $r^{2k}s^{3k}$
+below $2^{56}$ against powers of exponent at least six in that range.
+It suffices to take exponents through $56$, since a base exceeding
+one already has $56$th power at least $2^{56}$ and the unit value
+is included. For the second bound enumerate $r^{2k}s^{3k}<2^{115}$
+against $c^5$ with $c<2^{23}$. The fifth-power search splits $c$
+by its residue modulo $8$ and tests square residues for each
+orientation before testing the surviving integers exactly.
+The exhaustive checks in \file{PowerfulRun} and their interpretation in
+\file{PowerfulRead} rule out both lists. Interchanging $b,c$
+gives the last assertion.
+\end{proof}
+\entry{FC.Multiplicity.necessary}
+
+\begin{prop}\label{prop:mixed}
+Under $\G$, $\Prim(a^2,b^p,c^q)$ is impossible for $p\ge4$ and
+$q\ge6$.
+\end{prop}
+\begin{proof}
+The proof consists of the following height comparisons and finite
+eliminations. We spell out the size of every search, since two
+different maxima occur. Throughout this proof a bound of $h$ bits
+means a strict inequality with $2^h$.
+
+\paragraph{The two large exponents.}
+For $p,q\ge6$, use the bound of $56$ bits for the original
+maximum as in Proposition~\ref{prop:thin}. Test all pairs in
+$\{r^i<2^{56}:r\ge1,\ 6\le i\le56\}$ for square sums and
+differences. For $p=5$ and $q\ge7$ the twelve-mark estimates in
+\file{WideHeight} give $115$ bits at $q=7,8$ and $100$ bits at
+$q\ge9$. Thus we need $b<2^{23}$ and $b<2^{20}$ respectively.
+Pair $b^5$ with every admissible $c^q$ below the same bound,
+taking $q\le100$ in the latter case. Larger exponents add only
+the already included unit value. The tests and their coverage
+are \file{checked56}, \file{check115_sound} and \file{WideRun}.
+
+\paragraph{A common factorization.}
+For $|x^2-t^2|=y^n$ with $(x,t)=1$, let
+$g=\gcd(x+t,|x-t|)$, so $g=1$ or $2$. Divide the two factors by
+$g$, obtaining coprime $d,e$ in either order. Then
+\begin{equation}\label{eq:splitpq}
+    g^2d=u^n,\qquad e=v^n,\qquad
+    d\ne e,\qquad \Prim((3-g)t,d,e).
+\end{equation}
+Indeed $g^2de=y^n$. If $g=2$, exactly one quotient is even for
+$n\ge4$, and we call this one $d$. The additive relation follows
+by taking the sum or difference of the two factors before division.
+If $x<t$ we have $d+e=(3-g)t$. This is the content of
+\file{Factor} and \file{Uniform.split_powers}.
+Put $D=\max((3-g)t,d,e)$. The bounds, now for $D$, are
+\begin{center}
+\begin{tabular}{@{}llcrr@{}}
+\toprule
+$t$ & $n$ & extra restriction & $g=1$ & $g=2$\\
+\midrule
+$b^2$ & $6$ & none & $68$ & $68$\\
+$b^2$ & $\ge7$ & none & $54$ & $54$\\
+$c^3$ & $4$ & $x<t$ & $67$ & $51$\\
+$c^3$ & $5$ & none & $73$ & $65$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first two rows use \file{quartic_box} in \file{UniformHeight}
+on $((3-g)t,\max(d,e),\min(d,e))$. The third and fourth rows
+use \file{cube_four} and \file{cube_five}. For clarity, when
+$t=c^3$ and $D\le2(3-g)t$ the comparison used is
+\[
+ .10009\log((3-g)t)
+ \le \frac{\log D}{12}+.368+\frac{\log3}{4}-.31891
+          +\lambda\log2+\frac5{36}\log3 ,
+\]
+where $\lambda=1/3+.10009$ for $g=1$, and $\lambda=1/6,7/24$
+for $g=2$, $n=4,5$ respectively. For $n=4$ use $D=(3-g)t$.
+For $n=5$ and $D>2(3-g)t$ we have $D=\max(d,e)\le2\min(d,e)$.
+The separate dihedral comparison in \file{cube_five} gives
+$D<2^{63}$ in this range.
+
+In the first two rows $n<56$ suffices. Otherwise
+$u^n=g^2d<2^{56}$ and $v^n=e<2^{54}$ force $u=v=1$, impossible
+in \eqref{eq:splitpq}. For a row of $h$ bits scan
+$u<2^{\lceil(h+2)/n\rceil}$ and $v<2^{\lceil h/n\rceil}$,
+testing integrality and coprimality of $d,e$. Test $d+e$ or
+$|d-e|$ for the required multiple of a square or cube, using only
+$d+e$ in the third row. Congruence filters precede exact root
+tests. The verification of this enumeration is \file{DiffCheck}
+and \file{DiffRun}.
+
+\paragraph{The two remaining sums.}
+In $a^2+b^4=c^q$ with $q\ge7$, writing $L=\log(c^q)$, the
+eight-mark estimate of \file{four_sum} in \file{UniformHeight} gives
+\[
+      (.13194-1/8)L\le \tfrac54\log2-.42605 .
+\]
+This gives $92$ bits. Scan $b<2^{23}$ against $c^q<2^{92}$,
+$7\le q\le92$. For $a^2+c^6=b^5$ put $L=\log(b^5)$.
+The Gaussian comparison in \file{gaussian} in the same file gives
+\[
+ (.13092+.05329-1/6)\frac L2\le
+       (1/4+7/78)\log3+(2/3+1/39)\log2-.256040 .
+\]
+This gives $100$ bits. Scan $b<2^{20}$ against $c^6<2^{100}$.
+Both scans split $b$ modulo eight and check square differences,
+as verified in \file{FourSumRun} and \file{GaussianRun}.
+
+For $p=4$, the first two factorization rows handle the differences
+of squares with $t=b^2$. The sum $a^2+b^4=c^6$ uses the third
+row, and $a^2+b^4=c^q$ with $q\ge7$ uses the first remaining sum.
+For $(p,q)=(5,6)$ use the last row with $t=c^3$ or the Gaussian
+sum. This proves the claimed coverage. The geometric constructions
+are supplied by \file{ATGCovers} and \file{ATGSides} via
+\file{ATGAssembly}. The two conclusions with a small exponent
+are \file{Uniform.four_all} and \file{Uniform.five_six}.
+\end{proof}
+\entry{FC.Fibre.ATG.Principle.mixed}
+
+For $(2,4,5)$ this also implies that $c$ cannot equal $w^j$ with
+$j\ge2$, since then $c^5=w^{5j}$. These are necessary restrictions
+on solutions. They do not by themselves classify the following rows.
+
+\begin{hyp}[Restricted small signatures $\Sm$]\label{hyp:sm}
+For each signature in the table, assume that every primitive triple
+of the indicated powers satisfying the additional conditions has
+positive bases $(a,b,c)$ in the stated list. An empty list means no
+such triple. Write $\Sfiv$ for the five rows left on deleting
+$(2,3,10)$ and $(2,5,5)$.
+\end{hyp}
+\begin{center}
+\small
+\begin{tabular}{@{}llp{68mm}@{}}
+\toprule
+Signature & Additional conditions & Allowed triples of bases\\
+\midrule
+$(2,3,7)$ & $c>1,\ \thinbase(b)$ &
+$(71,17,2),\ (2213459,1414,65)$,\newline
+$(15312283,9262,113)$,\newline
+$(21063928,76271,17)$\\
+$(2,3,8)$ & $c>1,\ \thinbase(b)$ &
+$(30042907,96222,43)$,\newline $(1549034,15613,33)$\\
+$(2,3,9)$ & $c>1,\ \thinbase(b)$ & $(13,7,2)$\\
+$(2,3,10)$ & $c>1,\ \thinbase(b),\ \thinbase(c)$ & $\varnothing$ when $\max(b^3,c^{10})>2^{288}$\\
+$(2,3,11)$ & $c>1,\ \thinbase(b)$ & $\varnothing$\\
+$(2,4,5)$ & $\thinbase(b)$, $c$ no perfect power & $(122,11,3),\ (7,3,2)$\\
+$(2,5,5)$ & $\thinbase(b),\ \thinbase(c)$ & $\varnothing$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For exponent $10$ the size condition in the last column is part of
+the premise. For odd $n$, signs on $y,z$ in $a^2+y^3=z^n$ encode all
+three orientations. For even $n$ the orientation $a^2+c^n=b^3$ must be
+checked separately. The signed inputs sufficient for $\Sm$ are
+\cite{PSS} for $7$, \cite{Br99,Br03} for $8$, \cite{Br09} for $9$,
+\cite{Brown,Dahmen} for $10$, and the statement of
+\cite[Theorem A]{Jaswal} at $11$. The last two rows use
+\cite[Theorems 1.1--1.2]{Br03} and Poonen \cite[Theorem 1]{Poo}, respectively.
+Darmon and Merel \cite{DM} treated the prime exponents at least
+seven in the equal-exponent theorem. The name \file{DarmonMerel} in
+the code denotes the required statement at five. The implication from these signed statements to $\Sm$
+is verified in \file{SmallLiterature}. The proofs of the signed
+statements themselves are external.
+\entry{FC.Multiplicity.SignedRows.restrict}
+
+\section{One trace implication for all large primes}\label{sec:trace}
+\begin{hyp}[Trace input $\Tr$]\label{hyp:trace}
+Let $p\ge13$ be prime and let $a>0$, $y,z\in\Z$ with $y\ne0$,
+$|z|\ge2$, $\gcd(y,z)=1$ and $a^2+y^3=z^p$. Put
+\[
+     E_{a,y}:\quad Y^2=X^3+3yX-2a .
+\]
+There is a pair $(E,d)$ with $E$ from the following list of Weierstrass
+coefficient vectors $(a_1,a_2,a_3,a_4,a_6)$ and
+$d\in\{\pm1,\pm2,\pm3,\pm6\}$ such that for every prime
+$\ell\ge5$ with $\ell\nmid pz$,
+\begin{equation}\label{eq:trace}
+ a_\ell(E_{a,y})\equiv \left(\frac d\ell\right)a_\ell(E)\pmod p,
+ \qquad a_\ell(E)=\ell+1-\#E(\mathbf F_\ell).
+\end{equation}
+The seven vectors are
+\[
+ \begin{gathered}
+ (0,0,1,0,-7),\quad (1,-1,0,12,8),\quad (0,1,0,-2,0),\quad (0,0,0,3,0),\\
+ (0,0,0,-3,6),\qquad(0,0,0,-24,48),\qquad(0,0,0,24,-16).
+ \end{gathered}
+\]
+\end{hyp}
+This is the good-prime consequence used from the modular method
+of Freitas, Naskr\k{e}cki and Stoll \cite[Lemma 2.3, Proposition 2.4
+and Lemma 8.1]{FNS}. Indeed the discriminant of $E_{a,y}$ is
+$-12^3 z^p$. At $\ell\nmid 6pz$ all the curves have good reduction.
+The cited irreducibility and comparison with a quadratic twist
+give the congruence by taking Frobenius traces, since the quadratic
+character is its own inverse. In particular the pair $(E,d)$ must
+be fixed before choosing $\ell$. We use the published modular
+implication as an external input. Its formal type is
+\file{FC.Papers.AllTraces}.
+
+\begin{prop}\label{prop:prime}
+Assume $\G$ and $\Tr$. If $\Prim(a^2,b^3,c^n)$, $n>0$, and $n$
+has a prime divisor at least $13$, then $(a,b,c)=(3,2,1)$.
+\end{prop}
+\begin{proof}
+Replace $c$ by $c^{n/p}$ for such a prime $p$. For a nonunit last
+base use signed variables $y,z$ as in Hypothesis~\ref{hyp:trace}.
+At $p=13$ apply Theorem~\ref{thm:box} to $N=|z|^{13}$. In the
+exceptional square class, all positive orders away from $3$ are even
+multiples of $13$ and hence at least $26$. We get
+$|y|<2^{96}$ and $|z|<2^{20}$.
+
+Here are the estimates at $p\ge17$. Write $B=|y|^3$, $C=|z|^p$
+and $M=\max(a^2,B,C)$. If $B\ge C$, the 24-mark comparison
+\file{read24} of \file{Refined23} and its constant bound give
+\[
+ \left(.050048-\tfrac1{24}\right)\log B
+ <1.27953+\tfrac1{48}\sum_{v_\ell(C)=17}\log\ell .
+\]
+The sum is bounded by $(\log B)/17$ for $p=17$ and vanishes
+for $p\ge19$. The resulting bounds on $\log B/\log 2$ are less
+than $258$ and $221$, respectively. For $C>B$ the six-mark
+comparison \file{read6} gives
+$.17730\log C<(\log M)/6+.46645$.
+Since $M\le2C$, this implies $M<2^{88}$. The formal steps are
+\file{largeB} and \file{precise_log} in \file{Precise}, with
+the geometric instantiation in \file{ATGCovers}. In particular
+\[
+ \max(|y|^3,|z|^p)<\begin{cases}
+             2^{258}& p=17,\\
+             2^{221}& p\ge19.
+             \end{cases}
+\]
+In particular $p<221$ for any remaining solution. The actual sieve
+allows larger boxes at $p\ge17$.
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+$p$ & range used for the sieve & maximum $\ell$\\
+\midrule
+$13$ & $|y|<2^{96},\ 2\le |z|<2^{20}$ & $401$\\
+$17$ & $\max(|y|^3,|z|^p)<2^{272}$ & $167$\\
+$19$ & $\max(|y|^3,|z|^p)<2^{232}$ & $137$\\
+$23\le p<232$, prime & $\max(|y|^3,|z|^p)<2^{232}$ & $113$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each of the $56$ choices and each eligible $\ell$, tabulate
+the residues of $y$ compatible with $a^2+y^3=z^p$ and
+\eqref{eq:trace} for some residue $a$. The trace on the left is
+$-\sum_{X\bmod\ell}\big(\frac{X^3+3yX-2a}{\ell}\big)$.
+Allowing $a$ to vary with $\ell$ only enlarges the search. Skip
+$\ell=p$ and all primes dividing $z$. For $p=13$ intersect periodic
+bit sets first on the signed range of $z$.
+
+For fixed $z$ and a fixed choice, combine the remaining residue lists
+by the Chinese remainder theorem. If $|y|\le Y$ and the product $D$
+of the selected moduli exceeds $2Y$, split the CRT sum into two parts
+$u,v\in[0,D)$. Then $y=u+v-jD$ with $j\in\{0,1,2\}$.
+Checking the three corresponding intervals and the remaining columns
+is exhaustive. The formal sieve checks the moduli, coverage of the
+ranges and the final empty result. See \file{Dual24TraceRun},
+\file{Trace17}, \file{Trace19} and \file{Trace23}.
+This excludes the nonunit case. Lemma~\ref{lem:mordell} handles
+the unit case.
+\end{proof}
+\entry{FC.UniformReduction.prime_exact}
+\entry{FC.UniformReduction.criterion}
+
+\section{Proof of the conditional classification}\label{sec:strong}
+\begin{proof}[Proof of Theorem~\ref{thm:strong}]
+In (ii), Theorem~\ref{thm:equal} supplies the row $(2,5,5)$ and
+Theorem~\ref{thm:tenth} supplies the row $(2,3,10)$. Their proofs
+below only use $\G$ and, for the latter, $\Edw$, along with arithmetic
+lemmas and computations independent of the classification. Thus
+either set of hypotheses supplies $\Sm$.
+
+The ten displayed witnesses are checked directly, including
+primitivity, the reciprocal inequality and distinctness of the value
+triples. In the other direction the equation and the gcd condition
+imply pairwise coprimality. If all exponents are at least three, the
+Beal theorem imported from \cite{O} excludes the triple. We use the
+proof term in the ported module \file{OAI.NumberTheory.Beal.GCD}
+through \file{OpenAIBeal}. After sorting the exponents the only
+remaining signatures have the form $(2,p,q)$ with $3\le p\le q$.
+
+For $p\ge4$, Proposition~\ref{prop:mixed} leaves precisely $(2,4,5)$
+and $(2,5,5)$ in the hyperbolic range. Proposition~\ref{prop:thin}
+and the observation following Proposition~\ref{prop:mixed} put these
+in $\Sm$. For $p=3$ we have $q\ge7$. Corollary~\ref{cor:family} and
+Proposition~\ref{prop:prime} apply whenever
+\[
+  6\mid q\quad\text{or}\quad (5\mid q,\ q\ge15)\quad\text{or}\quad
+       \text{some prime }l\ge13\text{ divides }q.
+\]
+Every remaining $q$ is divisible by one of $7,8,9,10,11$.
+Indeed if $7,11$ are absent, only $2,3,5$ can divide $q$.
+A factor $5$ leaves $10$ as the only possibility, and in its absence
+$6\nmid q$ forces a pure power of $2$ or $3$. Replacing the last base
+by the appropriate power preserves the values. The unit case is
+Lemma~\ref{lem:mordell}. In the nonunit case Proposition~\ref{prop:thin}
+applies, and at $10$ the extra restrictions follow from
+Theorems~\ref{thm:main} and~\ref{thm:short}. The five cubic rows of
+$\Sm$ now finish the proof.
+\end{proof}
+\entry{FC.strong_common}
+\entry{FC.strong_literature}
+
+\entry{FC.strong_via_descent}
+
+\section{A uniform estimate for hyperbolic multiplicities}\label{sec:general}
+
+We now prove Theorem~\ref{thm:full}. We give details for the mixed
+signatures because good reduction of a cover alone is insufficient.
+A point over a branch of index $e$ above a prime order $m$ has depth
+$m/e$. The derivative can cost one full unit. If $e>m$, even choosing
+zero weight may leave a negative contribution at every such prime.
+We arrange the ramification before estimating the coefficients.
+
+\subsection{Reduction and choice of direction}
+Sort the three thresholds. A hyperbolic triple dominates one of
+$(2,3,7),(2,4,5),(3,3,4)$ coordinatewise. Indeed with smallest
+entry two the second cannot be two, and a second entry three or
+four forces the last to be at least seven or five. Otherwise the
+last is at least four. This also proves the reciprocal-sum bound
+$41/42$ used in the introduction.
+
+For $(3,3,4)$ let $U,V,W$ be the terms in that order. If $U+V=W$
+put $Z=|U-V|$. Otherwise $W=|U-V|$ and we put $Z=U+V$.
+The case $Z=0$ gives $U=V=1$. In all other cases
+\[
+               Z^2,\qquad 4UV,\qquad W^2
+\]
+satisfy an additive relation. Their common divisor
+$d=\gcd(4UV,W^2)$ divides four. After dividing by $d$ the resulting
+triple is primitive and has thresholds $(2,3,8)$ away from $6R$.
+Applying the $(2,3,7)$ result shows that
+$\max(U,V,W)^2\le\max(Z^2,W^2)<4\cdot2^{32768}R^{3072}$, as required.
+\entry{FC.Campana.Inputs.fold_square}
+
+For the remaining two signatures write $\nu=7,5$ and
+$k_7=3,k_5=4$, so the thresholds on $A,B,C$ are $(2,k_\nu,\nu)$.
+Put
+\[
+  j=\pm B/C,\qquad |1-j|=A/C,\qquad H=h(j)=\log\max(B,C).
+\]
+Here $h$ is the absolute logarithmic height on $\mathbf P^1$ with
+the maximum norm. We have $\log M\le H+\log 2$.
+We estimate the term attaining $H$. A single rational point in an
+auxiliary fibre requires a different argument, given below.
+
+\subsection{Local estimates and numerical conventions}
+Only $m_N$ is used in this section. Write
+\[
+ \Delta=\frac{8}{19},\qquad
+ E=\tfrac12\log2+\tfrac14\log3-0.382526,\qquad
+ G_i(c,d,w)=G_{m_N}(c,d,w;S_i).
+\]
+Here $\Delta$ is the mass of the interval of order two divided by
+$57/44$. At zero weight a derivative bound $-u\le0$ costs at most
+$\Delta u$ by \eqref{eq:gain}. The functions $G_i$ are positively
+homogeneous in $(c,d,w)$ and nondecreasing in the first two variables.
+The following strict lower bounds have $d=c-1$ throughout.
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$c$ & short weight & $G_0$ exceeds & long weight & $G_1$ exceeds\\
+\midrule
+$5/2$ & $1.104$ & $.650$ & $.761$ & $.271$\\
+$3$ & $1.463$ & $.8375$ & $.963$ & $.3458$\\
+$7/2$ & $1.735$ & $1.020$ & $1.163$ & $.417$\\
+$5$ & $2.534$ & $1.543$ & $1.758$ & $.625$\\
+$7$ & $3.583$ & $2.216$ & $2.549$ & $.897$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For a check, write $t=wz$, $x_+=\max(x,0)$. Then
+$I_1=t/2-(t-c)_+$ and
+$I_2=t-(t-d)_+-(t-2c+d)_+$. Integrating each affine piece uses
+only $\log(b/a)$ and $1/a-1/b$ on $[a,b]$. The exact comparisons
+are in \file{SixtyRates}, \file{Campana237Rates},
+\file{Campana245Rates} and \file{campana-check.py}.
+In particular three short and three long marks at depths at least
+$(m,2m/3)$ give a total of at least $\sigma m$, where $\sigma=1.183$.
+
+\begin{lemma}[Degree bound for a first coefficient]\label{lem:jet}
+Let $y\ne0$ lie in a number field of degree at most $d$, with
+ramification index $e$ at the place in question. Under the local
+rules in Section~\ref{sec:geom},
+\[
+ v(\ell y)\ge-1-v_p(e)\ge-K_p(d),\qquad
+                   K_p(d)=1+\lfloor\log_p d\rfloor .
+\]
+The degree here is that of a field containing the coordinate, even
+when the comparison uses a larger Galois field.
+\end{lemma}
+\begin{proof}
+Localize the ring of integers at the prime and call the resulting
+ring $O$. The derivation modulo integral elements has a uniform
+lower bound on $O$. Indeed, first take an integral basis, then
+use the quotient rule for unit denominators. Thus for some $N$
+the first coefficient on $p^NO$ is integral. Each residue class
+has a representative $\theta$ with integral first coefficient.
+Raise a lift to $p^a$, taking $a$ sufficiently large and divisible
+by the residue degree. This fixes the residue and the factor $p^a$
+in the derivative clears the lower bound. Use zero for the zero class.
+
+Choose a uniformizer $\pi$ of valuation $1/e$. By cancelling
+successive residues at orders $j+i/e$, write any element of $O$
+modulo $p^NO$ as $\sum_{i=0}^{e-1} b_i\pi^i$, with $b_i$ sums of
+$p^j\theta_{ij}$. Each nonzero $b_i$ has integral valuation and
+integral first coefficient. Apply the expansion to $\pi^e$ and
+differentiate. Then
+\[
+ \left(e\pi^{e-1}-\sum_{i=1}^{e-1} i b_i\pi^{i-1}\right)\partial\pi
+                                  \equiv0\pmod{\mathcal O_v}.
+\]
+The nonzero summands in parentheses have distinct valuations modulo
+one. Hence its valuation is at most $v_p(e)+(e-1)/e$. The expansion
+now bounds $\partial$ on $O$ below by $-v_p(e)-(e-1)/e$. Write $y$
+as an integral power of $\pi$ times a unit and apply the logarithmic
+product rule. This proves the assertion.
+\end{proof}
+
+\paragraph{Good reduction.}
+At a prime of good reduction for the indicated fibres, let a local
+parameter $b$ on the target have order $m>0$ and
+$v(\ell b)\ge-1$. Above it write $b=y^e U(y)$, where $y$ measures
+distance to a branch centre, $U$ is a rational unit there, and
+$p\nmid e$. The centre and coefficients have integral first
+coefficients, by separability of the reduced centre and the implicit
+equation. Then $v(y)=m/e$ and $v(\ell y)\ge-1$. Indeed if
+$l=v(\ell y)<-1$, differentiation in the integral chart gives
+$v(\ell U(y))\ge\min(0,v(y)+l)>l$, a contradiction.
+Thus a branch with $m\ge e$ allows zero weight without loss.
+At a rational direction the flag coordinate differs from $y$ by a
+unit factor with the same estimate. At a nonbranch value use implicit
+differentiation. This argument also applies to a reciprocal chart.
+There are $e$ points counted with multiplicity in the cluster, by
+factorization over the residue field followed by lifting, or by the
+Newton polygon in that chart.
+
+\paragraph{Height of a fibre.}
+We work over a finite Galois field containing all the coordinates.
+For a list of marks we sum the single-mark comparisons. Repetitions
+are harmless. The two marks used below are $P_z$ from
+Section~\ref{sec:maps} and $[1:-z]$. Each has $h_L$ at most
+$h(z)+\frac12\log2+\frac14\log3$ by the archimedean norm and the
+finite coordinate minimum. For $[1:-z]$ the directions $0,1,\infty$
+are short and $-1$ is long. Thus each mark costs at most $h(z)+E$
+on the right of \eqref{eq:global}.
+
+Suppose $F_0,F_1$ have algebraic integer coefficients and in every
+complex embedding the sum of their coefficient $1$-norms is at most
+$U$. Summing over the finite roots of $F_0(z)-sF_1(z)$ with
+multiplicity gives
+\begin{equation}\label{eq:mahler}
+                 \sum_z h(z)\le h(s)+\log U .
+\end{equation}
+At finite places use multiplicativity of the Gauss norm. At infinity
+bound the Mahler measure by the coefficient $1$-norm times
+$\max(1,|s|)$. The leading coefficient cancels by the product formula.
+The same argument for evaluation of a rational map of degree $d$
+gives $h(F_0(x)/F_1(x))\le d h(x)+\log U$, using homogeneous forms.
+
+\subsection{Two base maps}\label{sec:base}
+The following maps have two simple zeros and one simple pole.
+Use the data in the table and set
+\[
+ J_\nu(X)=\frac{P_\nu(X)Q_\nu(X)^{k_\nu}}{d_\nu X},\qquad
+ R_5=X^3+5X^2+15X-5,\quad
+ R_7=X^4+14X^3+63X^2+70X-7 .
+\]
+\begin{center}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$\nu$ & $P_\nu$ & $Q_\nu$ & $d_\nu$ & $\deg J_\nu$ & poles\\
+\midrule
+$5$ & $X^2+6X+25$ & $X+1$ & $256$ & $6$ & $1,5$\\
+$7$ & $X^2+13X+49$ & $X^2+5X+1$ & $1728$ & $8$ & $1,7$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The map $J_7$ is the classical $X_0(7)$ parameter divided by $1728$.
+We use the following identities, independently checkable by expansion.
+For $F_\nu=P_\nu Q_\nu^{k_\nu}$ one has
+\[
+ F_\nu-d_\nu X=R_\nu^2,\qquad XF_\nu'-F_\nu=\nu Q_\nu^{k_\nu-1}R_\nu .
+\]
+All points over $1$ have index two. Good reduction holds outside
+$\{2,3,\nu\}$ by these identities and the discriminants and
+resultants checked in \file{campana-check.py}. For
+$J_\nu(X_i)=j$ let
+\begin{align*}
+ s_5(X)&=\frac{25P_5(X)}{16X^2},&
+ 1-s_5(X)&=-\frac{(3+25/X)^2}{16},\\
+ s_7(X)&=\frac{196P_7(X)}{27X^2},&
+ 1-s_7(X)&=-\frac{(13+98/X)^2}{27}.
+\end{align*}
+The square factors on the right will control the double branches of a
+second map. In particular this step retains information about the
+order at a point over $1$ even when $s_\nu(X_i)$ is irrational.
+
+\subsection{A degree-ten map and its six lifts}\label{sec:sixty}
+A pole of index eighteen in the $V$-map of \eqref{eq:maps} would
+give a derivative bound $10/18-1<0$ at order ten. This matters
+even at primes of good reduction. To keep six simple directions over
+zero we instead start with a map whose pole indices are $1,1,8$.
+Only the two simple poles ramify in the sixth-root step. The
+degree-ten map occurs, after a coordinate change, in
+\cite[Eq.\ (31)]{Vid}. We record the identities used here. Set
+\begin{align*}
+ P&=x^3+6x^2+15x+12,\qquad Q=3x^2+14x+27,\\
+ D_0&=2x^5+18x^4+72x^3+144x^2+135x+27,\qquad
+ f(x)=-\frac{4xP^3}{27Q}.
+\end{align*}
+Then
+\[
+ 4xP^3+27Q=D_0^2,\qquad (xP^3)'Q-xP^3Q'=12P^2D_0 .
+\]
+Let $\xi^2=-2$, $\alpha=-7+4\xi$, $\beta=-7-4\xi$,
+$r_+=\alpha/3$, $r_-=\beta/3$. The numbers $r_\pm$ are the
+roots of $Q$, and $\alpha\beta=81$. For each of the ten roots of
+$f(x)=s$ take
+\[
+ W=\frac{1-x/r_+}{1-x/r_-},\qquad Z^6=W,\qquad P_Z=[1-Z:\zeta-\zeta^2Z].
+\]
+Substitution of $x=27(1-W)/D(W)$ gives
+\begin{align}
+ D(W)&=\beta-\alpha W,\notag\\
+ H_0(W)&=(-17-56\xi)+(-3213+1080\xi)W\notag\\
+       &\qquad +(3213+1080\xi)W^2+(17-56\xi)W^3,\notag\\
+ s&=\frac{(1-W)H_0(W)^3}{4WD(W)^8}.\label{eq:jten}
+\end{align}
+The poles upstairs have indices six and eight. There are six simple
+points over zero, at $Z^6=1$, and eighteen points of index three.
+There are thirty points of index two over one. These data remain
+valid away from $2,3$, as is checked by the resultants in
+\file{sixty-check.py}. A coefficient bound in \eqref{eq:mahler} is
+\[
+              U=2(2\cdot81+2\cdot3560)^3+4\cdot18^8
+                =816372701840<2^{40}.
+\]
+
+\begin{lemma}\label{lem:irr60}
+The sixty marks are nonrational if $s\in\Q\setminus\{0,1\}$ or if
+$s=s_\nu(X_i)\ne1$ with $J_\nu(X_i)=j$ as above.
+\end{lemma}
+\begin{proof}
+Rationality of a mark gives $Z\in\Q(\zeta)$ and
+$\overline Z=1/Z$. At the unique prime above three, $Z$ is a unit
+and $W=Z^6\equiv1$. Since $s\ne0$ we have $W\ne1$.
+Thus $(W-1)/(W+1)$ is a nonzero rational multiple of $\sqrt{-3}$,
+and $v_3(W-1)$ is a positive nonintegral half-integer. In
+\eqref{eq:jten}, $H_0(1)=2048\xi$ and $D(1)=-8\xi$ are units
+there. It follows that $v_3(s)=v_3(W-1)$, impossible for rational $s$.
+
+For $\nu=5$ or $7$, positivity forces $v_3(X_i)=0$ by the displayed
+formulas for $s_\nu$. In the first case $P_5(X_i)$ reduces to
+$X_i^2+1=0$ and $X_i+1$ is a unit. In the second,
+$v_3(P_7(X_i))=3+v_3(s)$ and $X_i$ reduces to $1$, at which
+$Q_7(1)=7$ is a unit. In both cases $v_3(j)=v_3(s)$, contradicting
+$j\in\Q^\times$.
+\end{proof}
+
+We will also use the following elementary conversion to an integral
+flag. Suppose $v(W-1)=d_0>2v(2)$ and $T^2=W$. There is one sign
+$\epsilon$ for each square root such that
+$v(T-\epsilon)=d_0-v(2)>v(2)$. Each sign gives three roots of
+$Z^3=T$. For $p\ne3$ we have flag depth $d_0-v(2)$ at the
+corresponding sixth root of unity. For $p=3$, $d_0\ge3$ gives depths
+$d_0-3/2$ and $d_0-1/2$ at short and long flags. Indeed, at three
+the two other cube roots are at distance of valuation $1/2$,
+so the nearest root has contact $d_0-1$.
+The determinant of the coordinate change to $P_Z$ has order $1/2$
+and the representative at the nearest root has common order $1/2$
+for the short flags and zero for the long flags. In the determinant
+quotient this common order occurs twice. Equivalently one can
+substitute $Z=\omega+u$ into the two coordinates and divide by a
+unit in the resulting integral basis.
+
+\subsection{The estimate when the second term is larger or equal}\label{sec:largeB}
+Take $s_i=s_\nu(X_i)$ and use all sixty marks for each $i$.
+If $s_i=1$ then $X_i=-25/3$ or $-98/13$. Evaluating $J_\nu$
+gives $H<100\log2$. Otherwise Lemma~\ref{lem:irr60} applies.
+
+\paragraph{Good primes.}
+First let $p\nmid6\nu R$. At $m=v_p(B)>0$ the two simple zeros
+of $P_\nu$ each give $v(s_i)=m$ and $v(\ell s_i)\ge-1$.
+The sixty-point construction gives six simple directions for each.
+As $m\ge3$, the total gain is at least $2\sigma m$.
+All other branches above $s_i=0$ allow zero weight. At a pole of $j$
+of order $n=v_p(C)>0$, the root near $X=0$ gives $v(s_i)=-2n$,
+$v(\ell s_i)\ge-1$. Here $2n\ge10>8$. Near $X=\infty$ the parameter
+$s_i$ is a unit with integral first coefficient, by the reciprocal
+chart. In all these assertions the good reduction rule first applies
+to $X_i$, because the orders of $A,B,C$ meet the indices of $J_\nu$.
+
+We spell out the remaining issue for unit $s_i$. If $v(1-s_i)>0$,
+we have $1-s_i=-q^2/d$ with $q=3+25/X_i$ or $13+98/X_i$ and
+$d=16$ or $27$. Here $X_i^{-1}$ is integral with integral first
+coefficient. To see this, a root near zero would give $v(s_i)<0$,
+and otherwise we use the integral chart for $X_i^{-1}$.
+Consequently $v(\partial q)\ge0$ and
+$D_0(x)^2=-(27/d)Q(x)q^2$. At this point $Q(x),D_0'(x)$ are units.
+If $v(\partial x)<0$, differentiating shows
+\[
+ v(\partial D_0)=v(\partial x),\qquad
+ v(\partial D_0)\ge
+       \min(0,v(\partial q),v(q)+v(\partial x))>v(\partial x),
+\]
+a contradiction. For the second inequality, use the logarithmic
+product rule and multiply back by $D_0$, whose order is $v(q)$.
+The coordinate changes to $W$ and to $Z$ are unramified here.
+All other untreated points are ordinary unit points. This proves
+that no further loss is needed.
+
+\paragraph{The primes $2,3,\nu$.}
+There are $N_\nu=60(\nu+1)$ marks. Each flag coordinate is defined
+over a field of degree at most $4N_\nu$, allowing $\xi$ and $\zeta$.
+First charge $\Delta K_p(4N_\nu)$ at every mark. Write $w_i=v(s_i)$.
+The product of the $X_i$ is $\nu^2$. Evaluating $F_\nu-d_\nu j X$
+at the two zeros of $P_\nu$ gives
+$\prod_iP_\nu(X_i)=\nu^2(d_\nu j)^2$. Hence
+\[
+ \prod_i s_i=\frac{\lambda_\nu^{\nu+1}(d_\nu j)^2}{\nu^2},
+             \qquad \lambda_5=25/16,\quad \lambda_7=196/27.
+\]
+When $m=v_p(B)>0$ the sum of the $w_i$ is at least
+$2m-\delta_p$. The charges and cutoffs in the order $2,3,\nu$ are
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$\nu$ & $K_p(4N_\nu)$ & $\delta_p$ & $b_p$ & $L_{\nu,p}^{B}$\\
+\midrule
+$5$ & $(11,7,5)$ & $(8,0,0)$ & $(24,10,6)$ & $(1848,1133,801)$\\
+$7$ & $(11,7,4)$ & $(0,18,0)$ & $(24,10,5)$ & $(2451,1531,856)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $w_i>b_p$ take the polynomial
+$F=4xP^3+27s_i Q$. Since $F(0)=729s_i$ and
+$F'(0)=4\cdot12^3+378s_i$, the sum of the reciprocal roots gives
+a root with $v(x)$ at least $w_i-8,w_i+3,w_i$, respectively.
+From
+\[
+              W-1=\frac{(r_+-r_-)x}{r_+(r_--x)}
+\]
+the respective bounds for $v(W-1)$ are $w_i-9/2,w_i,w_i$.
+At two use $v(r_+-r_-)=7/2$, and at three the two pole orders
+are $3,-1$. Thus the six flag depths are at least
+$w_i-11/2,w_i-3/2,w_i$, respectively. By Lemma~\ref{lem:jet}
+their derivative bounds are obtained by subtracting $K_p(4N_\nu)$.
+These pairs dominate $(w_i-b_p,2(w_i-b_p)/3)$. The gain is at
+least $\sigma(w_i-b_p)$ for this group. Summing the positive parts
+and retaining the original charge even at these marks, the total
+loss from $2\sigma m$ is bounded by
+\[
+ N_\nu\Delta K_p(4N_\nu)+(\nu+1)\sigma b_p+\sigma\delta_p
+                      <L_{\nu,p}^{B}.
+\]
+When $m=0$ the initial charge alone suffices.
+
+\paragraph{Summation.}
+At a further prime $p\mid R$, $p\nmid6\nu$, the good-prime proof
+applies if $m\ge4$, since $4\ge k_\nu$ and the other two terms
+are units. For $0\le m\le3$ use zero weights and pay at most
+\[
+ 480\Delta K_5(1920)+2\sigma\cdot3
+      =480\Delta\cdot5+6\sigma<1018
+\]
+per such prime before multiplication by $\log p$. In fact,
+$K_p(4N_\nu)\le K_5(1920)$ here. It is essential to include order
+three in this allowance. For instance $(A,B,C)=(342,343,1)$,
+$R=7\cdot19$ meets the $(2,4,5)$ conditions. At seven the branch
+near $X=-1$ in $J_5$ has depth $3/4$, so subtracting one from
+the depth would leave a negative bound. The total cost at these primes is at most
+$1018\log R$. By \eqref{eq:mahler},
+\[
+ \sum_i h(X_i)\le H+u_\nu\log 2,\qquad
+ h(s_i)\le 2h(X_i)+v_\nu\log 2,
+\]
+where $(u_5,v_5)=(10,10)$ and $(u_7,v_7)=(15,14)$.
+For the second inequality bound numerator and denominator separately
+by their larger coefficient norm. Apply \eqref{eq:mahler} again to
+\eqref{eq:jten}. Since $\sum_p v_p(B)\log p=H$, this proves
+\begin{equation}\label{eq:largeB}
+ 2\sigma H-\sum_{p\mid6\nu}L_{\nu,p}^{B}\log p-1018\log R
+ \ \le\ 2H+\big[2u_\nu+(\nu+1)(v_\nu+40)\big]\log2+N_\nu E .
+\end{equation}
+
+\subsection{The estimate when the third term is larger}\label{sec:largeC}
+
+\paragraph{The two covers.}
+Instead of lifting six times over $s_\nu(X)$, open up the simple
+pole $X=0$ in several rational directions. For $\nu=5$ put
+\begin{align*}
+ L_5&=25v(1-v^2),&
+ D_5&=v^4+3v^3-6v^2-3v+1,& G_5&=L_5+D_5 .
+\end{align*}
+Writing $X=L_5/D_5$ gives
+$D_5^2P_5(X)=25(1+v^2)^4$ and
+$L_5'D_5-L_5 D_5'=25(1+v^2)^3$. The equation becomes
+\begin{equation}\label{eq:c5}
+              j=\frac{(1+v^2)^4G_5(v)^4}{256 v(1-v^2)D_5(v)^5}.
+\end{equation}
+Take the $24$ marks $[1:-v]$. For $\nu=7$ put $t=v^2$ and
+\begin{align*}
+ L_7&=49t(t-1),\qquad D_7=t^3-8t^2+5t+1,\\
+ G_7&=t^6+229t^5+270t^4-1695t^3+1430t^2-235t+1 .
+\end{align*}
+Here $X=L_7/D_7$ gives
+$D_7^2 P_7(X)=49(t^2-t+1)^3$, $D_7^2 Q_7(X)=G_7$ and
+$L_7'D_7-L_7D_7'=-49(t^2-t+1)^2$. Thus
+\begin{equation}\label{eq:c7}
+             j=\frac{(t^2-t+1)^3G_7(t)^3}{1728t(t-1)D_7(t)^7}.
+\end{equation}
+Take the $48$ marks $[1:-v]$. The two coefficient sums in the
+variable $v$ are bounded by $392351744<2^{29}$ and
+$2144533492287<2^{42}$ respectively. Here and below the order
+of entries in pairs indexed by $\nu$ is $5,7$.
+Assume first that all marks are nonrational.
+
+\paragraph{Good primes.}
+The discriminants of $D_5$ and $D_7$ are $4\cdot5^6$ and $7^4$.
+The two substitutions ramify over the two simple zeros of $P_\nu$,
+with indices $k_\nu$. The additional squaring in \eqref{eq:c7}
+ramifies at $0,\infty$ over poles. This proves the following
+branch data at $p\nmid6\nu$ by composition with $J_\nu$.
+All indices over zero are $k_\nu$, all those over one are two,
+and the pole indices outside $0,1,-1,\infty$ are $\nu$.
+In \eqref{eq:c5} the four rational poles are simple. In
+\eqref{eq:c7} they are simple at $1,-1$ and double at $0,\infty$.
+
+Let $n=v_p(C)\ge\nu$. A simple pole gives depth $n$ and a double
+pole gives depth $n/2$ at two marks. Each derivative costs at most
+one. Using homogeneity on the rows of the preceding table gives
+the following gains per unit $n$.
+\[
+ \frac{3\cdot1.543+.625}{5}>1.05=\gamma_5,\qquad
+ \frac{4\cdot1.020+2.216+.897}{7}>1.027=\gamma_7 .
+\]
+For example the four contributions at order $7/2$ come from the
+two double poles, both short. This is why we use the squaring only
+in the second map. All unmeasured branches allow zero weight when
+$p\nmid R$.
+
+\paragraph{The primes $2,3,\nu$.}
+Let $(N_5',N_7')=(24,48)$ and $(a_5,a_7)=(24,20)$. Use the
+degree bound $K_p(N_\nu')$, which in order $2,3,\nu$ gives
+$(5,3,2)$ and $(6,4,2)$. Initially charge every mark its zero-weight
+loss. For $n>a_\nu$ we recover at least $\gamma_\nu(n-a_\nu)$.
+
+For \eqref{eq:c5}, solve
+\[
+ v(1-v^2)D_5(v)^5-j^{-1}(1+v^2)^4G_5(v)^4/256=0
+\]
+at $0,1,-1$, and use the polynomial reversed in degree $24$ at
+infinity. At two the orders of the value and derivative at $0$
+and in the reciprocal chart at zero are $n-8,0$. At $1,-1$
+they are $n+4,11$, since $D_5=G_5=-4$ there. Hensel's lemma
+gives contacts $n-8$ and $n-7$ respectively. These neighbourhoods
+are disjoint. At three and five the derivatives are units and the
+contacts are $n$. For \eqref{eq:c7} in $t$ the denominator without
+$1728$ has simple zeros at $0,1,\infty$ and the numerator is a
+unit there. Hensel's lemma gives contacts $n-v_p(1728)$ in the
+three charts. After taking square roots the depths at $0,\infty$
+are at least $(n-6)/2$ and those at $\pm1$ are at least $n-7$.
+In both calculations subtract $K_p(N_\nu')$ for the derivative.
+The results dominate the good-prime tests scaled by
+$(n-a_\nu)/\nu$ from $n=\nu$. For instance at the double poles
+of \eqref{eq:c7}, $(n-6)/2-6\ge (n-20)(5/2)/7$.
+
+Consequently $N_\nu'\Delta K_p(N_\nu')+a_\nu\gamma_\nu$
+is less than the corresponding entry in
+\[
+ (L^C_{5,p})_{p=2,3,5}=(76,56,46),\qquad
+ (L^C_{7,p})_{p=2,3,7}=(142,102,61).
+\]
+For $p\mid R$, $p\nmid6\nu$, with $n<\nu$, use zero weights and
+charge at most $48\Delta\cdot3+6\cdot1.05<67$. At $n\ge\nu$
+the ordinary argument applies. With $(l_5,l_7)=(29,42)$,
+\eqref{eq:mahler} now gives
+\begin{equation}\label{eq:largeC}
+ \gamma_\nu H-\sum_{p\mid6\nu}L_{\nu,p}^C\log p-67\log R
+         \le H+l_\nu\log2+N_\nu'E .
+\end{equation}
+
+\subsection{The rational exception}\label{sec:rational}
+If a mark was rational, write $v=u/d$ in \eqref{eq:c5}, or
+$t=u/d$ in \eqref{eq:c7}, in lowest terms. Using $t$ rather than
+$v$ in the second case restores the simple poles.
+The three nonzero integers $|u|,|d|,|u-d|$ form a primitive sum.
+Outside $6\nu R$ each positive order is at least $\nu$. Indeed, any
+such prime specializes to a simple pole at $0,\infty,1$ respectively,
+where the numerator is a unit. Its contact is exactly $v_p(C)$.
+Let $w$ be the largest term, $z$ the larger summand, $T=\log w$.
+We have $w/2\le z<w$ and
+\[
+ H\le24T+l_\nu\log2
+\]
+by evaluation of the maps of degree $24$ in the relevant variable.
+
+Use the six marks $P_Y$ given by
+\[
+                      \frac zw=\left(\frac{Y^3-1}{Y^3+1}\right)^2 .
+\]
+A rational mark would give $|Y|=1$ and a nonpositive right side.
+At good primes the two measured fibres give three double branches
+each, short at zero and long at infinity. The fibre at one has
+indices three and needs no positive weight. With the test at
+$c=\nu/2$ the short and long gains per order are at least
+\[
+ (\alpha_5,\beta_5)=(.780,.325),\qquad
+ (\alpha_7,\beta_7)=(.874,.357).
+\]
+For instance $6\cdot1.020/7>.874$. Hence the target total is at least
+$\rho_\nu T-\log2$, where $\rho_5=1.105$ and $\rho_7=1.231$.
+
+At $2,3,\nu$ the mark degree is at most $12$ and
+$K_p(12)=(4,3,2)$. If the order $m$ of $z$ or $w$ exceeds $12$,
+taking the square root on the target, or its reciprocal, gives
+$v(Y^3-\epsilon)=m/2+v(2)$ with the appropriate sign.
+Passing to the flag gives depth at least $m/2-3/2$ and derivative
+at least $m/2-3/2-K_p(12)$. These suffice for the test at $\nu/2$
+scaled by $(m-12)/\nu$. Thus
+$6\Delta K_p(12)+12\rho_\nu$ is bounded above by the corresponding
+entry of
+\[
+ (L^D_{5,p})_{p=2,3,5}=(24,21,19),\qquad
+ (L^D_{7,p})_{p=2,3,7}=(25,23,20).
+\]
+For other primes of $R$ the same reasoning as above gives
+$6\Delta\cdot2+6\cdot1.24<13$ if the measured order is below $\nu$.
+The coefficient sum for the new fibre is $8$. We obtain
+\begin{equation}\label{eq:largeD}
+ \rho_\nu T-\log2-\sum_{p\mid6\nu}L_{\nu,p}^D\log p-13\log R
+                             \le T+3\log2+6E .
+\end{equation}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:full}]
+Here is the final arithmetic, with loose upper bounds in bits.
+A column entry $(b,r)$ means $H<b\log 2+r\log R$.
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$\nu$ & \eqref{eq:largeB} & \eqref{eq:largeC} & \eqref{eq:largeD}\\
+\midrule
+$5$ & $(16251,2782)$ & $(6177,1341)$ & $(24593,2972)$\\
+$7$ & $(21607,2782)$ & $(19758,2482)$ & $(12891,1351)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the last column use $H\le24T+l_\nu\log2$.
+The coefficients of $\log R$ before rounding are
+$1018/.366$, $67/(\gamma_\nu-1)$ and $24\cdot13/(\rho_\nu-1)$.
+All cases, including the exceptional value $s_i=1$, give
+$H<32767\log2+3072\log R$. Add $\log2$ to pass to $\log M$ and
+apply the reduction at the beginning of this section.
+\end{proof}
+\entry{FC.Campana.Resolved.height}
+\entry{FC.Campana.Inputs.uniform}
+\entry{FC.Campana.Inputs.signed}
+
+\section{Two fifth powers and a square}\label{sec:equal}
+
+\begin{theorem}\label{thm:equal}
+Assume $\G$. There is no $\Prim(a^2,b^5,c^5)$.
+\end{theorem}
+This is a different proof under a geometric hypothesis of the
+known result in \cite[Theorem 1]{Poo}. The object of this section
+is to explain how the large height bound \eqref{eq:full} can be
+used. We will enumerate possible rational coordinates by reversing
+a height descent. We do not need a rank computation, generators
+of a Mordell--Weil group, or a database of integral points.
+
+\subsection{A common quartic calculation}
+Let $x,y$ be coprime integers and put
+\[
+ s=x-y,\qquad D=x+y,\qquad
+ \phi=x^4+x^3y+x^2y^2+xy^3+y^4 .
+\]
+Then $x^5-y^5=s\phi$ and
+$16\phi=s^4+10s^2D^2+5D^4$. Two cases of the same calculation
+will be useful.
+
+\begin{lemma}\label{lem:twist}
+Let $u\ne0$ and $x^5-y^5=e u^2$ with $e=1$ or $3$.
+Then $5\nmid s$ and $\phi$ is a square. For $e=1$ also $s$
+is a square. For $e=3$ there is no solution.
+\end{lemma}
+\begin{proof}
+We have $s>0$ and $e\mid s$, the latter by reduction modulo three
+when $e=3$. Put $k=s/e$. If $5\nmid s$, then $\phi$ and $s$ are
+coprime by $\phi\equiv5y^4\bmod s$, so $k\phi=u^2$ gives the two
+squares. When $e=3$, reduction of $\phi$ modulo three gives
+$5y^4\equiv2$, a contradiction.
+
+Suppose $5\mid s$. Expansion gives $\phi/5\equiv y^4\bmod s$.
+The factors $5k$ and $\phi/5$ are coprime, so $\phi=5w^2$.
+Here $D\ne0$ by coprimality and $5\mid s$. We exclude this quartic
+by an elementary two-step descent. Put $r=s/D$ and $t=4w/D^2$.
+Then $t^2=1+2r^2+r^4/5$, and $(5r^2,25rt)$ lies on
+\[
+                E_h:\quad Y^2=X(X^2+hX+125),\qquad h=50.
+\]
+We use both $h=50$ and $h=-25$. For $X\ne0$ the substitution
+$(X,Y)\mapsto(125/X,125Y/X^2)$ preserves the curve. Order one at
+five is impossible, since the right side would have order three.
+Applying the same observation after inversion excludes order two.
+Consequently one of these choices has $X=p/q$ in lowest terms,
+$q>0$, with $5\nmid p$.
+
+In this normalization $pq$ and $p^2+hpq+125q^2$ are coprime and
+their product is a square. They cannot both be negative squares.
+For $h=-25$ the second form is positive definite. For $h=50$
+the conditions that $-pq$ and $-(p^2+50pq+125q^2)$ be squares
+modulo $32$ force both $p$ and $q$ even. This last test consists
+of checking $0\le p,q<32$ against the residues
+$0,1,4,9,16,17,25$ and is verified in \file{CycloFiveSigns}.
+Thus $X=R^2>0$ and $V^2=X^2+hX+125$.
+
+From $E_{50}$ take $Y=(X+25+V)/2$. On $E_{-25}$ normalize $Y$
+and write $V_1^2=Y^2-25Y+125$. Take $Z=2Y-25+2V_1$ and
+normalize again on $E_{50}$. Indeed the equations
+\[
+             Y^2-25Y+125=XY,\qquad Z^2+50Z+125=4YZ
+\]
+give the required ordinates by multiplication by $Y$ and $Z$,
+respectively. Inversion in $125$ preserves the relevant equation
+after division by its new coordinate. The reduced denominator of
+$Y-25+125/Y$ is the product of the normalized numerator and
+denominator of $Y$. Likewise for $Z+50+125/Z$. Hence the
+denominators never increase. If neither drops, then $Y=Z=1/q$
+and the second equation gives $1+50q+125q^2=4$, impossible.
+Infinite descent proves the claim.
+\end{proof}
+\entry{FC.CycloFive.quartic}
+\entry{FC.CycloFive.extract}
+\entry{FC.CycloFive.no_twist}
+
+\subsection{Dividing a rational coordinate by two on an elliptic curve}
+
+For a rational number $X=p/q$ in lowest terms write
+$\He(X)=\max(|p|,q)$, $q>0$. Call $X$ admissible if
+\[
+          X>0,\qquad X\in\Q^{\times 2},\qquad X^2+10X+5\in\Q^{\times 2} ,
+\]
+where $\Q^{\times 2}$ in these membership conditions denotes the set of
+nonzero rational squares. These are the positive square abscissae of
+$\mathcal C:\ Y^2=X(X^2+10X+5)$.
+Define
+\[
+ D_2(r)=\frac{(r^2-5)^2}{4r(r^2+10r+5)},\qquad
+ B(r,t)=(r+1)^2t^2+(2r^2+28r+10)t+(r+5)^2 .
+\]
+The expression $B(r,t)$ is symmetric in its arguments. In group
+notation $D_2$ is duplication, and $B=0$ corresponds to addition
+of either sign of $(-1,2)$. We use only the following identities.
+
+\begin{lemma}[Descent with an explicit cutoff]\label{lem:e-step}
+Every admissible $X\ne1$ has an admissible predecessor $t$ such that
+$\He(t)^4\le2^{30}\He(X)$ and $X=D_2(r)$ for some
+\begin{equation}\label{eq:parents}
+ r\in\left\{t,\quad
+     -\left(\frac{w+2u}{t+1}\right)^2,\quad
+     -\left(\frac{w-2u}{t+1}\right)^2\right\},\qquad
+ u^2=t,\quad w^2=t^2+10t+5 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+First choose a rational root $s$ of $s^2-(X+5)s+5=0$.
+Its discriminant is $X^2+10X+5$ and both roots are positive.
+The point $(s,s\sqrt X)$ lies on
+$Y^2=s(s^2-5s+5)$. For either this curve or $\mathcal C$ the two
+choices $z,5/z$ for a nonzero abscissa preserve the curve after
+scaling the ordinate by $5/z^2$. Choose the one whose reduced
+numerator is prime to five. As before, for $z=p/q$ the integers
+$pq$ and $p^2+hpq+5q^2$ are coprime, with $h=-5$ or $10$.
+Their product is a square, so $|z|$ is a rational square.
+We may thus take $s$ to be a square.
+
+Next solve $r^2+(10-4s)r+5=0$. Its discriminant is $16Xs$.
+We have $r(r^2+10r+5)=4sr^2$ and
+\[
+                 D_2(r)=s-5+5/s=X .
+\]
+Normalize $r$ as above. If $r>0$, take $t=r$, which is admissible.
+If $r<0$, write $r=-a^2$ and choose $y$ with
+$y^2=r(r^2+10r+5)$. Neither $r=-1$ nor $r=-5$ occurs since both
+would give $X=1$. For $\epsilon=\pm1$ set
+\[
+ m_\epsilon=\frac{y-2\epsilon}{r+1},\qquad
+ t_\epsilon=m_\epsilon^2-r-9
+      =\left(\frac{y/a-2\epsilon a}{r+1}\right)^2.
+\]
+The line $Y=m_\epsilon(X+1)+2\epsilon$ cuts $\mathcal C$ at
+abscissae $r,-1,t_\epsilon$, by substitution. The two $t_\epsilon$
+are the roots of $B(r,t)=0$. They are nonzero since $r\ne-5$,
+so both are admissible. Solving by symmetry for $r$ gives
+\eqref{eq:parents}.
+
+For the heights, $\He(z)^2\le 5\He(z+5/z)$ since
+$\gcd(p^2+5q^2,pq)$ divides five. Thus
+\[
+         \He(s)^2\le30\He(X),\qquad
+         \He(r)^2\le70\He(s).
+\]
+In the negative case, clear the denominator of $B(r,t)$ by $q^2$
+where $r=p/q$. The three coefficients have absolute values at most
+$40\He(r)^2$. For a quadratic with two positive rational roots,
+the product of their heights is at most the largest absolute
+coefficient. Indeed after taking the primitive part, write the
+polynomial up to sign as $(b_1t-a_1)(b_2t-a_2)$ with coprime
+positive pairs. The mixed products are bounded by the absolute
+middle coefficient. Choose the root $t$ of smaller height.
+In both cases $\He(t)\le8\He(r)$, and
+$8^4\cdot70^2\cdot30<2^{30}$. This proves the bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:equal}]
+By changing signs and exchanging $b,c$, write $x^5-y^5=a^2$ with
+$|xy|=bc$. Lemma~\ref{lem:twist} shows that $s=x-y$ and $\phi$
+are squares. If $x+y=0$, primitivity gives $a^2=2$, impossible.
+Thus $X=((x-y)/(x+y))^2$ is admissible, since
+$X^2+10X+5=16\phi/(x+y)^4$.
+Theorem~\ref{thm:full} for $R=1$ gives $b,c<2^{6554}$ and
+$\He(X)<2^{13112}$. Only the larger-term estimate for $\nu=5$,
+including its rational exception, is needed here, since the two
+fifth powers may be interchanged.
+
+Starting from the exponent $b_0=13112$, replace $b$ by
+$\lceil(b+30)/4\rceil$ until it is at most $11$. By
+Lemma~\ref{lem:e-step} this covers every required predecessor.
+At $11$ test $t=(u/v)^2$ for coprime $1\le u,v\le45$.
+The admissible set is $\{1,1/4,361/9\}$.
+In reverse order, keep $1$, apply \eqref{eq:parents} and $D_2$ to
+the preceding list, discard heights $\ge2^b$, and remove duplicates.
+The complete counts are
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+$b$ & $11$ & $14$ & $23$ & $62$ & $215$ & $829$ & $3286$ & $13112$\\
+Admissible coordinates & 3 & 4 & 5 & 8 & 15 & 31 & 62 & 124\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here is the final test. Write $\sqrt X=u/v$ in lowest positive
+terms. Since $x,y$ are coprime, $x-y=hu$ and $x+y=\pm hv$,
+where $h=1$ if $u,v$ are both odd and $h=2$ otherwise.
+Require $hu$ to be a square and reconstruct $x,y$ for each sign.
+The exact computation in \file{equal-fifths.py} returns just
+$(x,y,a)=(1,0,1),(0,-1,1)$. Neither has $xy\ne0$.
+\end{proof}
+
+For scale, the second coordinate $X=1/4$ gives $u=1,v=2$ and
+$h=2$. It yields $x-y=2$ and fails the square test even though
+$\phi(3,1)=121$. Thus passing to the elliptic curve has lost some
+arithmetic information. The reconstruction step restores precisely
+the factor needed here.
+
+\section{The tenth power}\label{sec:tenth}
+
+\begin{theorem}\label{thm:tenth}
+Assume $\G$ and $\Edw$. If $\Prim(a^2,b^3,c^{10})$, then
+$(a,b,c)=(3,2,1)$.
+\end{theorem}
+For the known classifications see \cite{Brown,Dahmen}. Our aim is
+to use the same single-mark comparison as at exponent thirteen.
+The difficulty is at order ten, even at large primes. We use the
+degree-ten map of Section~\ref{sec:sixty} directly. This also lets
+us give much sharper bounds at two and three than those needed
+in Theorem~\ref{thm:full}.
+
+\subsection{Isolating one sign and one size ordering}
+Write $A=a^2$, $B=b^3$ and $C=c^{10}$. By Lemma~\ref{lem:mordell}
+and Theorem~\ref{thm:short} applied to $d=c^2$, we may suppose
+$c\ge2$ and $\max(B,C)>2^{288}$.
+
+\begin{lemma}\label{lem:tenthcut}
+Under these conditions and $\G$ we have
+\[
+             2\mid b,\qquad (c,6)=1,\qquad C<B,\qquad B+C=A .
+\]
+\end{lemma}
+\begin{proof}
+First consider a factorization
+\begin{equation}\label{eq:split}
+ c^5=tq,\qquad (t,u)=1,\qquad q=t^2+3u^2
+                  \quad\text{or}\quad q=|t^2-3u^2|,
+\end{equation}
+with positive $t,u,q$. If $3\nmid c$, then $(t,q)=1$ and
+$t=d^5$, $q=e^5$. Now $\Prim(3u^2,e^5,d^{10})$ contradicts
+Lemma~\ref{lem:twist}, by giving signs to $e$ and $d^2$.
+If $3\mid c$, we have $3\mid t$ and $v_3(q)=1$. Since no other
+prime divides both factors, $t=3^4d^5$, $q=3e^5$. Division by
+three gives $\Prim(u^2,e^5,3^7d^{10})$. Here the last two terms
+are $5$-full and $7$-full. The estimate \file{bound57} used in
+Proposition~\ref{prop:thin} bounds them by $2^{115}$, giving
+$e<2^{23}$ and $d<1400$. The sieve \file{TenthRun} tests the sum
+and both differences of $e^5$ and $3^7d^{10}$ for square values
+in this range and excludes all primitive possibilities. This
+eliminates \eqref{eq:split}.
+
+If $A+C=B$, the Gaussian integers $c^5\pm ia$ are coprime.
+Indeed their norm is odd, since two odd squares sum to $2$ modulo
+four and an even cube is divisible by eight. Primitivity excludes
+any remaining common prime. Unique factorization and the fact
+that every Gaussian unit is a cube give $c^5+ia=(v+iw)^3$.
+Taking $t=|v|$, $u=|w|$ gives \eqref{eq:split}.
+
+In the other orientations $(a+c^5)|a-c^5|=b^3$. The gcd of the
+factors divides two. If they are coprime they are odd cubes
+$r^3,s^3$ with $r>s$. Then $2c^5=r^3\pm s^3$ and expanding with
+$t=(r\pm s)/2$, $u=(r\mp s)/2$ gives \eqref{eq:split}.
+If the gcd is two, divide each factor by two. The odd part of
+each quotient is a cube and the order in the even quotient is
+$1\bmod 3$. The quotients are $2r^3,s^3$ in some order.
+Thus $b=2rs$ and $\Prim(c^5,2r^3,s^3)$. If $3\mid c$, reducing
+modulo nine would give $\pm2\pm1=0\bmod9$. This proves the
+claims about divisibility and excludes $A+C=B$.
+
+Suppose $B\le C$. In the $U$-map of \eqref{eq:maps} rational
+marks are now impossible by Lemma~\ref{lem:rat}. The only change
+to the proof of Lemma~\ref{lem:n} is for $n=v_p(C)>0$.
+Here $p\ge5$ and $n\ge10$. Use the same six short and eighteen
+long directions. At $n=10$ the two tests are
+\[
+ G_0(5,4,2.534)>1.543,\qquad G_1(5/3,2/3,.412)>.130.
+\]
+For larger $n$ multiply all three arguments by $n/10$. The
+derivative depth $n/2-1$ or $n/6-1$ still suffices. Since
+$6\cdot1.543+18\cdot.130>24\cdot10\cdot.048$, and the primes
+$2,3$ occur only in the zero-order estimate, we obtain
+\[
+             .048\log C\le \tfrac1{24}\log(2C)+.337+.685.
+\]
+This gives $C<2^{288}$, a contradiction. Hence $B>C$ and the
+only remaining orientation is $B+C=A$.
+\end{proof}
+\entry{FC.Tenth.obstruction}
+\entry{FC.Thirteen.Dual.Sixty.restrictions}
+
+\subsection{A bound for the remaining orientation}
+Set $j=-B/C$. We will prove $B<2^{768}$. Two properties that will
+be used at three are
+\[
+            j=(-b)^3/C,\qquad 1-j=(a/c^5)^2 .
+\]
+Use the sixty marks of \eqref{eq:jten} with $s=j$, all nonrational
+by Lemma~\ref{lem:irr60}. In the notation of Section~\ref{sec:sixty},
+\begin{equation}\label{eq:Fx}
+ F(x)=4xP^3+27jQ=D_0^2-27(1-j)Q=0,\qquad F'(x)=48P^2D_0/Q .
+\end{equation}
+The derivative formula holds at the roots. At a finite place put
+$m=v(B)$ and let $g$ be the sum over the sixty marks of the lower
+bounds in \eqref{eq:gain}, using $m_N$. We show that
+\begin{equation}\label{eq:sixty}
+             g\ge\sigma m-16.2\,\indic_{p=2}-39\,\indic_{p=3}.
+\end{equation}
+At $p\ge5$ this follows from good reduction. The positive orders
+over $0,1,\infty$ are at least $3,2,10$, respectively, whereas
+the largest indices there are $3,2,8$. Use the six simple directions
+above zero for the gain $\sigma m$ and zero weights elsewhere.
+
+\paragraph{Local tools.}
+For a polynomial $L(X)=\sum a_i X^i\in\Q[X]$ with $L(z)=0$ and
+$zL'(z)\ne0$, we have
+\begin{equation}\label{eq:logjet}
+  v(\ell z)\ge s_0-1-v(zL'(z)),\qquad
+                  s_0=\min_{a_i\ne0}v(a_i z^i).
+\end{equation}
+Divide the equation by a monomial of minimum order and take first
+coefficients of the resulting integral terms. The contributions
+from rational coefficient ratios have order at least $-1$.
+The coefficient of $\ell z$ is $zL'(z)$ divided by the chosen
+monomial, since the contribution from the denominator is a multiple
+of $L(z)$. This proves \eqref{eq:logjet} even for fractional $s_0$.
+
+We need derivative bounds in the flag conversion of
+Section~\ref{sec:sixty}. If $d_0=v(W-1)>2v(2)$ and
+$v(\ell(W-1))\ge-k$ with $k\ge1$, put $q=T-\epsilon$ for the
+chosen sign of $T=Z^3$. Then $v(\ell q)\ge-k$. Otherwise the
+identity $T+\epsilon=2\epsilon+q$ gives
+\[
+ v(\ell(T+\epsilon))\ge
+       \min\{-1,v(q)-v(2)+v(\ell q)\}>v(\ell q),
+\]
+contrary to $W-1=q(T+\epsilon)$. At $p\ne3$ the resulting flag
+has depths $(d_0-v(2),d_0-v(2)-k)$. Indeed, for the nearest
+$\omega^3=\epsilon$ put $u=Z-\omega$. Then
+$q=u(3\omega^2+3\omega u+u^2)$. If $v(\ell u)<-k$, the unit
+factor has logarithmic coefficient of strictly higher order, again
+impossible. The integral flag coordinate is a unit multiple of
+$u$ with the same estimate on its unit factor.
+
+At three and $d_0\ge3$, $k=1$, the short and long pairs are
+\[
+      (d_0-3/2,d_0-5/2),\qquad(d_0-1/2,d_0-3/2).
+\]
+Indeed $v(u)=d_0-1$ and $\partial\omega$ has valuation at least
+$-1/2$ from the quadratic equation of $\zeta$. In
+$q=3\omega^2u(1+u/\omega+u^2/(3\omega^2))$ both nonconstant
+terms in parentheses have positive order. The same contradiction
+gives $v(\ell u)\ge-1$. In the short flag the relevant linear
+denominator has a constant of order $1/2$ and logarithmic
+coefficient of order at least $-1$. In the long flag it is a unit.
+The numerator multiplier is a unit times $\zeta-\zeta^2$ in
+the long case. These assertions also follow by substituting in
+$P_Z$, as in \file{FlagJet}.
+
+Finally at three, for $v(W)<0$, set $u=1/Z$. An integral chart
+at $[1:1]$ is $y=(\zeta^2-\zeta u)/(1-u)-1$. We have
+\begin{equation}\label{eq:inv}
+ v(\partial y)\ge
+   \min\{-1/2,\,1/2+v(u)+v(\ell W)-1\}.
+\end{equation}
+To see this, write the quotient as
+$\zeta^2+(\zeta^2-\zeta)u/(1-u)$ and use $u^6=W^{-1}$.
+The coefficient $1/2$ in the second entry comes from
+$v(\zeta^2-\zeta)$.
+
+\paragraph{At two.}
+Here $m$ is a positive multiple of three. Dividing $F$ by four
+shows that $x$ is integral and reduces to zero or one.
+Write $p_0=v(P(x))$. We have
+\[
+ v(r_\pm)=0,\qquad v(r_\pm+1)=2,\qquad v(r_+-r_-)=7/2 .
+\]
+The logarithmic coefficients of $r_\pm,r_\pm+1,r_+-r_-$ have
+order at least $-2$, using $\xi^2=-2$ and
+$r_\pm+1=4(-1\pm\xi)/3$.
+
+First let $e=v(x)>0$. Here $Q,D_0$ are units and $m=2+e+3p_0$.
+If $e<2$ then $p_0=e$ and $(m,e)$ is one of
+$(3,1/4),(6,1),(9,7/4)$. In \eqref{eq:logjet} we have
+$s_0=m$ and $v(xF')=4+3e$, hence $v(\ell x)\ge e-3$.
+If $e>2$ then $p_0=2$ and $e=m-8$. Now $s_0=v(xF')=m$,
+so $v(\ell x)\ge-1$. If $e=2$, then $m=4+3p_0\ge10$, hence
+$m\ge12$ and $p_0>2$. Since $P'$ is a unit,
+$l=v(\ell x)<-2$ would imply $v(\partial P)=2+l$.
+But $v(\ell Q)\ge\min(0,2+l)$, so taking logarithmic coefficients
+of $4xP^3=-27jQ$ gives $v(\partial P)\ge p_0+l>2+l$.
+
+Using $W-1=(r_+-r_-)x/(r_+(r_--x))$ gives $d_0=7/2+e$ and
+$v(\ell(W-1))\ge\min(-2,v(\ell x))$. Thus the flag depth is
+$5/2+e$ and the first coefficient is integral in all three cases.
+For $m\ge12$, at least one root has $e=m-8$, by the sum of
+reciprocals $-F'(0)/F(0)$ as in Section~\ref{sec:largeB}. Its six
+marks have depths at least
+$(m-11/2,m-15/2)$, which dominate $(m-9,2(m-9)/3)$.
+
+Now let $Y=x+1$, $t=v(Y)>0$. We have
+\[
+ P=Y^3+3Y^2+6Y+2=(Y+1)(Y^2+2Y+2)+2Y,\quad Q=3Y^2+8Y+16.
+\]
+If $t\ge2$ then $p_0=1$, $v(Q)\ge4$, impossible since
+$m=2+3p_0-v(Q)\ge3$. Thus $v(Q)=2t$, $v(D_0)=t$.
+If $t<1/2$ then $p_0=2t$ and if $t>1/2$ then $p_0=1$.
+The possibilities are therefore
+\[
+ \begin{array}{c|cc}
+        &t&p_0\\ \hline
+   m=3 &1/4\text{ or }1&1/2\text{ or }1\text{ respectively}\\
+   m\ge6&1/2&(m-1)/3 .
+ \end{array}
+\]
+At $m=3$ apply \eqref{eq:logjet} in $Y$.
+Here $s_0\ge 2+3p_0$, $v(YF')=4+2p_0$, giving
+$v(\ell Y)\ge p_0-3$.
+For $m\ge6$ we have $p_0\ge5/3$. The second expression for $P$
+shows $v(P')=v(3(Y^2+2Y+2))=3/2$. If $l=v(\ell Y)<-2$ then
+$v(\partial P)=2+l$. On the other hand
+$v(\ell x)\ge1/2+l$, and the same bound holds for $\ell Q$
+by writing
+$Q=Y^2(3+8/Y+16/Y^2)$. The two nonconstant terms in parentheses
+have orders $5/2$ and $3$, and $v(2\ell Y)=1+l$.
+The equation for $P^3$ now yields
+$v(\partial P)\ge p_0+1/2+l>2+l$, a contradiction.
+
+Since $r_--x=(r_-+1)-Y$, we obtain $d_0=7/2-t$ and
+$v(\ell(W-1))\ge\min(-2,v(\ell Y))$.
+For $t=1/4,1,1/2$ the flag depths are $9/4,3/2,2$ and the
+derivative lower bounds are $-1/4,-1/2,0$, respectively.
+Thus for $m=3$ we may use zero weight everywhere and lose at most
+$60\Delta/2$. For $m=6,9$ there is no loss. For $m\ge12$ we gain
+at least $\sigma(m-9)$. Each gives \eqref{eq:sixty} at two, since
+$3\sigma+30\Delta<16.2$ and $9\sigma<16.2$.
+
+\paragraph{At three.}
+We can take $v(\alpha)=4$ and $v(\beta)=0$, since simultaneous
+inversion of $Z,\zeta$ preserves the mark and exchanges the two
+labellings of the poles. Thus $v(r_+)=3$, $v(r_-)=-1$ and
+$v(\ell r_\pm)\ge-1$ by $\alpha\beta=81$. Reducing $F$ gives
+a multiple of $x^{10}$, hence $e=v(x)>0$. Outside the respective
+ties at $3$ and $1/3$ we have $v(Q)=\min(e,3)$ and
+$p_0=\min(3e,1)$.
+
+Suppose $m\ge3$. From $e+3p_0=3+m+v(Q)$ there are two possibilities.
+If $e=3+m$, then $p_0=1$, $v(D_0)=v(Q)=3$ and
+$s_0=v(xF')=6+m$ in \eqref{eq:logjet}. Thus $v(\ell x)\ge-1$,
+$d_0=v(W-1)=m$ and $v(\ell(W-1))\ge-1$. The six flag pairs
+dominate $(m-3,2(m-3)/3)$. At least one such root occurs by
+$-F'(0)/F(0)$.
+The other possibility is $e=1/3$, $p_0=1+m/3$.
+Here $v(P')=1$. If $l=v(\ell x)<-4/3$ then
+$v(\partial P)=4/3+l$. Since $Q/x=14+3x+27/x$ we get
+$v(\ell(Q/x))\ge4/3+l$. We also have $v(\ell j)\ge0$ since the
+numerator is a cube and the denominator a unit. The coefficient
+of $\ell(27)$ in the logarithmic relation causes no loss since
+$27=3^3$. Hence $v(3\ell P)\ge4/3+l$, contrary to
+$v(3\ell P)=1+4/3+l-p_0<4/3+l$.
+
+Suppose $m=0$. The square condition forces $j\equiv1\bmod 3$.
+Write $v(1-j)=2r$, $r\ge1$. We have
+\[
+  2v(D_0)=3+v(Q)+2r,\qquad v(D_0)=\min(5e,3)
+                                    \quad(e\ne3/5).
+\]
+Comparing gives $e=5/9$ or $1$ when $r=1$ and $e=3/5$ when
+$r\ge2$. In particular $e\ge3$ is impossible. At $r=1$, use
+the second expression for $F$ in \eqref{eq:Fx}.
+Then $s_0\ge5+e$ and $v(xF')=3+(5+e)/2$, giving
+$v(\ell x)\ge-11/9$ or $-1$ respectively.
+For $r\ge2$ we have $v(D_0)=r+9/5>3$. In $D_0/27$ only the
+constant and leading terms are units. If $l=v(\ell x)<-1$,
+differentiating the integral terms gives
+$v(\partial(D_0/27))=l$, since five is a unit.
+Yet $v(\ell Q)\ge l$ and $D_0^2=27(1-j)Q$ imply
+$v(\ell(D_0/27))\ge l$. Multiplication by the positive-order
+factor $D_0/27$ gives a contradiction.
+
+For $e=1/3,5/9,1,3/5$ we have $v(W)=e-3$ and
+\[
+ W^{-1}=(-r_+/x)\frac{1-x/r_-}{1-r_+/x},
+             \qquad v(\ell W)\ge\min(-1,v(\ell x)).
+\]
+Using $v(u)=(3-e)/6$ in \eqref{eq:inv} bounds the first coefficient
+below by $-7/5$ in all four cases. We may charge this loss at all
+sixty marks and add $\sigma(m-3)$ for the distinguished group if
+$m\ge3$. Since $60\Delta(7/5)+3\sigma<39$, this completes
+\eqref{eq:sixty}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:tenth}]
+Summing \eqref{eq:sixty} in \eqref{eq:global} and applying
+\eqref{eq:mahler} with the coefficient bound $U$ of
+Section~\ref{sec:sixty} gives
+\[
+ .183\log B\le 60E+\log U+16.2\log2+39\log3
+                   <96<.183\cdot768\log2 .
+\]
+Thus $C<B<2^{768}$. It remains to exclude this finite range.
+Apply $\Edw$ to $a^2+y^3+(-c^2)^5=0$, where $y=-b$. We can
+allow both signs of $y$. In the two charts of Section~\ref{sec:short}
+the same $926$ terminal intervals certify
+\[
+             8192^{60}\max(L(g)^3,L(h)^5)\ge 2^{768}.
+\]
+Homogeneity gives $\max(|u|,|v|)<8192$. Since the degrees are even
+we may take $v\ge0$. For each $v$ intersect the periodic sets of
+$u$ for which $-h(u,v)$ is a square residue modulo $64$, $9$ and
+each prime from $5$ to $97$. Every genuine solution passes these
+necessary tests. The complete counts in \file{sixty-edwards.py} are
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Pairs with row index, before sieving & $27\cdot16383\cdot8192=3\,623\,657\,472$\\
+Survivors after modular and primitive parameter tests & $413$\\
+Positive exact squares $-h(u,v)$ among these & $23$\\
+Distinct nonzero primitive triples $(|a|,y,c)$ & $(3,-2,1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+This contradicts $c\ge2$. The displayed triple indeed gives a
+solution with $c=1$.
+\end{proof}
+
+\section{Verification and limitations}\label{sec:verify}
+The formalization checks several distinct implications. In particular, \emph{the geometric hypothesis is a
+theorem parameter}. It does not appear in the output of
+\texttt{\#print axioms}. One must inspect the theorem type as well.
+The verification archive has the following entry points.
+\begin{description}[style=nextline]
+\item[\file{bridge/OpenAIFifth.lean}]
+Theorems \file{FCBridge.Dense.mixed}, \file{trichotomy} and
+\file{family} use $\G$ and no arithmetic classification. The bounded
+theorem \file{FCBridge.Dense.short} and the sixth-power lemma have
+no external mathematical input. All these statements use only
+\file{propext}, \file{Classical.choice} and \file{Quot.sound} in
+the axiom report. Their proof tree uses ten upstream modules and
+does not import the Beal theorem.
+\item[\file{bridge/OpenAIUniform.lean}]
+The theorem \file{FC.strong_common} has inputs $\G,\Sm,\Tr$.
+The variant \file{FC.strong_literature} takes the signed statements
+in place of $\Sm$. Both use $27$ native decisions in addition to
+the ordinary Lean foundations. This enlarges the trusted computing
+base to include compiled evaluation. The alternative statement
+\file{FC.strong_restricted} uses a different hypothesis at $13$ and
+one additional native decision.
+\item[\file{bridge/OpenAIReview.lean}]
+The theorem \file{FC.strong_via_descent} takes $\G,\Tr$ and
+\file{FiveRows}, the signed statements sufficient for $\Sfiv$.
+There are four further arguments. The axiom report includes the
+previous $27$ native decisions and the one for \file{FC.Tenth.runs}.
+\end{description}
+The four additional propositions in \file{CampanaRows.lean} specify
+the exact boundary of the second route.
+\begin{description}[leftmargin=34mm,style=multiline,labelwidth=31mm]
+\item[\file{TenthHeight}] After Lemma~\ref{lem:tenthcut}, the strict
+bound $B<2^{768}$ for the remaining large solutions with $c\ge2$.
+\item[\file{TenthFinite}] Exclusion for $B+C=A$, $c\ge2$ and
+$\max(B,C)<2^{768}$, using $\Edw$ in the paper.
+\item[\file{FifthComparison}] For the larger fifth power in the last
+position, one of the numerical inequalities of Section~\ref{sec:general}
+in the form \file{Resolved}, with $R=1$.
+\item[\file{FifthFinite}] Exclusion of a primitive square and two fifth
+powers with maximum below $2^{32768}$.
+\end{description}
+These four steps are argued in Sections~\ref{sec:general}--\ref{sec:tenth}.
+They have not been proved as Lean theorems here.
+For Theorem~\ref{thm:full} and Corollary~\ref{cor:coeff}, the Lean
+statements \file{Inputs.uniform} and \file{Inputs.signed} assume
+the two comparisons \file{Inputs.seven} and \file{Inputs.five}.
+The folding argument, passage to arbitrary thresholds, numerical
+implications and removal of common factors are formalized. The
+construction of those two comparisons from $\G$ is a paper proof.
+In particular the type of \file{FC.strong_via_descent} is stronger
+in its premises than the statement of Theorem~\ref{thm:strong}(ii).
+
+The verification archive contains the three bridge modules,
+their import closure, the port instructions and the computation
+records. From its root the following commands check the source
+inventory, repeat the integer computations, and rebuild the Lean
+proofs from source with a compiled Mathlib installation.
+\begin{quote}\small
+\file{python -B -X utf8 replay_paper.py --calculations}\\
+\file{python -B -X utf8 replay_paper.py --rebuild --packages .lake/packages}
+\end{quote}
+The first command also compares the stored dependency lists. The
+second obtains fresh lists from the compiler. Inspect the types
+in \file{evidence/OpenAIReview.log} together with the dependencies.
+The tooling records exact source revisions, dependency digests,
+theorem statements and axiom reports. The original OpenAI sources
+are pinned to commit \file{d8a83e95} and adapted for Lean $4.36.0$
+with an explicit change manifest. The finite cross-check uses only
+integer and rational arithmetic. It gives no evidence for the
+unbounded height step on its own.
+
+The accompanying \file{review_checks.py} reproduces the finite
+computations of Sections~\ref{sec:short}, \ref{sec:general},
+\ref{sec:equal} and \ref{sec:tenth}. Its small-range test of the
+periodic sieve uses direct enumeration. A second enumeration on
+$\mathcal C$ checks the list of $124$ coordinates by repeated addition.
+Only the descent in Lemma~\ref{lem:e-step} justifies completeness.
+The checks of local constants use rational bounds on logarithms.
+They do not check that the hypotheses of a local estimate hold in
+each fibre.
+
+\paragraph{Limitations.}
+For a fifth-power base $d$ whose least positive prime order is two,
+Section~\ref{sec:tenth} handles the special case in which $d$ is a
+square. In general $1-j$ need not be a square and the argument at
+three, as well as the square test on the Edwards forms, changes.
+No general classification of these mixed bases is asserted.
+
+\paragraph{Preparation and review status.}
+OpenAI Codex was used extensively to develop the proposed arguments,
+write the manuscript, search and compare references, and implement
+the computations and local Lean proofs. The cited inputs, their
+precise applicability, the paper proofs and the verification files
+are supplied for independent human review. This draft does not
+report a completed independent audit or an unconditional formal
+proof of the classification.
+
+\begingroup
+\small
+\begin{thebibliography}{99}
+\setlength{\parsep}{0pt}
+\setlength{\itemsep}{1.65pt}
+\bibitem{BV} T.~Browning and M.~Verzobio,
+\link{https://arxiv.org/abs/2608.24512v1}{Sums of three powerful numbers},
+arXiv:2608.24512v1, 2026.
+\bibitem{Br99} N.~Bruin,
+\link{https://www.cambridge.org/core/services/aop-cambridge-core/content/view/A1F11FEADBCFE720756819531A5E9CAE/S0010437X99000573a.pdf/the-diophantine-equations-x2-y4-z6-and-x2-y8-z3.pdf}{The Diophantine equations
+$x^2\pm y^4=\pm z^6$ and $x^2+y^8=z^3$},
+Compositio Math. \textbf{118} (1999), 305--321.
+\bibitem{Br03} N.~Bruin,
+\link{https://www.cecm.sfu.ca/~nbruin/bruin_crelle.pdf}{Chabauty methods
+using elliptic curves}, J. Reine Angew. Math. \textbf{562} (2003), 27--49.
+\bibitem{Br09} N.~Bruin,
+\link{https://arxiv.org/abs/math/0311002}{The primitive solutions to
+$x^3+y^9=z^2$}, arXiv:math/0311002.
+\bibitem{Brown} D.~Brown,
+\link{https://arxiv.org/abs/0911.2932}{Primitive integral solutions to
+$x^2+y^3=z^{10}$}, arXiv:0911.2932.
+\bibitem{Dahmen} S.~R. Dahmen,
+\link{https://arxiv.org/abs/1002.0020}{A refined modular approach to
+the Diophantine equation $x^2+y^{2n}=z^3$}, arXiv:1002.0020.
+\bibitem{DG} H.~Darmon and A.~Granville,
+\link{https://www.math.mcgill.ca/darmon/pub/Articles/Research/12.Granville/pub12.pdf}
+{On the equations $z^m=F(x,y)$ and $Ax^p+By^q=Cz^r$},
+Bull. London Math. Soc. \textbf{27} (1995), 513--543.
+\bibitem{DM} H.~Darmon and L.~Merel,
+\link{https://doi.org/10.1515/crll.1997.490.81}{Winding quotients and some
+variants of Fermat's Last Theorem}, J. Reine Angew. Math. \textbf{490}
+(1997), 81--100.
+\bibitem{Ed} J.~Edwards,
+\link{https://doi.org/10.1515/crll.2004.043}{A complete solution to
+$X^2+Y^3+Z^5=0$}, J. Reine Angew. Math. \textbf{571} (2004), 213--236.
+\bibitem{FN} FN1717,
+\link{https://github.com/FN1717/fermat-catalan-height-bounds/blob/5121372cae12b9a506caa906cb571f1e233bc63a/MANUSCRIPT.zh.md}
+{Explicit height bounds for Fermat--Catalan triples}, Chinese draft,
+v0.1, December 2026, GitHub revision \file{5121372c}.
+\bibitem{FNS} N.~Freitas, B.~Naskr\k{e}cki and M.~Stoll,
+\link{https://arxiv.org/abs/1703.05058}{The generalized Fermat equation
+with exponents $2,3,n$}, Compos. Math. \textbf{156} (2020), 77--113,
+\link{https://doi.org/10.1112/S0010437X19007693}{doi:10.1112/S0010437X19007693}.
+\bibitem{FS} N.~Freitas and M.~Stoll,
+\link{https://arxiv.org/abs/2506.10667}{The generalized Fermat equation
+$x^2+y^3=z^{25}$}, arXiv:2506.10667.
+\bibitem{Hotta} K.~Z.-U. Hotta,
+\link{https://hexagonmath.org/2612.02415v1}{Beal's conjecture, Pillai's
+equation and the strong Fermat--Catalan conjecture}, Hexagon
+2612.02415v1, 15 December 2026.
+\bibitem{Jaswal} M.~Jaswal,
+\link{https://manvirjaswal.github.io/papers/x2-y3-zn/jaswal-generalized-fermat-2-3-n.pdf}
+{New exponents for the generalized Fermat equation $x^2+y^3=z^n$},
+preprint, Theorem A at $11$. See also the
+\link{https://doi.org/10.5281/zenodo.23088537}{associated programs and data}.
+\bibitem{ATG} OpenAI,
+\link{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex\#L108-L130}
+{Arithmetic tensor geometry}, manuscript, December 2026.
+\bibitem{Adelic} OpenAI,
+\link{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex\#L174-L235}
+{Simultaneous adelic comparison and arithmetic tensor geometry},
+manuscript, 14 December 2026, Definition 1.2 and Theorem 1.3.
+\bibitem{H} OpenAI,
+\link{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/build/main.tex\#L1580-L1595}
+{Absolute spectral height inequalities on the projective line},
+manuscript, 14 December 2026, Theorem 3.3. See also
+\link{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/build/main.tex\#L1991-L2072}
+{Section 4 on tensor functionals}.
+\bibitem{B} OpenAI,
+\link{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/build/main.tex\#L1235-L1274}
+{Beal's conjecture and primes of order three},
+manuscript, 14 December 2026, Section 4.
+\bibitem{O} OpenAI,
+\link{https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Beal}
+{Lean sources for Beal's conjecture}, \file{openai/math},
+revision \file{d8a83e95}, especially the \file{Edwards} directory
+and \file{GCD.lean}.
+\bibitem{ABC} OpenAI,
+\link{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-abc-conjecture-December-11-2026/build/main.tex\#L123-L132}
+{The $abc$ conjecture}, manuscript, 11 December 2026, Theorem A.
+\bibitem{PM3} S.~Pineda Montoya,
+\link{https://hexagonmath.org/2612.02710v1}{Three covers and a finite
+descent for the generalized Fermat equation of signature $(2,3,n)$},
+Hexagon 2612.02710v1, December 2026.
+\bibitem{PM4} S.~Pineda Montoya,
+\link{https://hexagonmath.org/2612.02697v1}{Primitive sums and arithmetic
+progressions of integers fourth-full away from two and three},
+Hexagon 2612.02697v1, December 2026.
+\bibitem{Poo} B.~Poonen,
+\link{https://doi.org/10.4064/aa-86-3-193-205}{Some Diophantine equations of the
+form $x^n+y^n=z^m$}, Acta Arith. \textbf{86} (1998), 193--205.
+\bibitem{PSS} B.~Poonen, E.~F. Schaefer and M.~Stoll,
+\link{https://math.mit.edu/~poonen/papers/pss.pdf}{Twists of $X(7)$
+and primitive solutions to $x^2+y^3=z^7$}, Theorem 1.1.
+\bibitem{RG} A.~Ratcliffe and B.~Grechuk,
+\link{https://arxiv.org/abs/2412.11933v2}{Generalised Fermat equation:
+a survey of solved cases}, arXiv:2412.11933v2, 2025.
+\bibitem{SS} S.~Siksek and M.~Stoll,
+\link{https://arxiv.org/abs/1309.4421}{The generalised Fermat equation
+$x^2+y^3=z^{15}$}, arXiv:1309.4421.
+\bibitem{Vid} R.~Vid\=unas,
+\link{https://arxiv.org/abs/math/0310436v2}{Transformations of some Gauss
+hypergeometric functions}, J. Comput. Appl. Math. \textbf{178} (2005),
+473--487. Formula numbers refer to arXiv:math/0310436v2.
+\end{thebibliography}
+\endgroup
+\end{document}

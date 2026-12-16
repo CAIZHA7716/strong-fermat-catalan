@@ -1,0 +1,290 @@
+{
+  "OpenAIBeal": {
+    "BealConjecture.beal_conjecture": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FC.OpenAIBeal.adapt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FC.OpenAIBeal.beal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FC.OpenAIBeal.large_exponents": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FC.OpenAIBeal.statement_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "OpenAIDenseFinal": {
+    "FCBridge.Dense.by_five": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FCBridge.Dense.full_fifth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FCBridge.Dense.short": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FCBridge.Dense.tenth_large": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FCBridge.Dense.tenth_thin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "OpenAIFifth": {
+    "FCBridge.Dense.family": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FCBridge.Dense.mixed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FCBridge.Dense.sixth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FCBridge.Dense.trichotomy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "OpenAIReview": {
+    "FC.Campana.Inputs.signed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FC.Campana.Inputs.uniform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FC.strong_via_descent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "FC.checked56._native.native_decide.ax_1_1",
+      "FC.gaussian_checked._native.native_decide.ax_1_1",
+      "FC.Diff.four_checked._native.native_decide.ax_1_1",
+      "FC.Diff.six4_checked._native.native_decide.ax_1_1",
+      "FC.Diff.six5_checked._native.native_decide.ax_1_1",
+      "FC.Fifth.block0._native.native_decide.ax_1_1",
+      "FC.Fifth.block1._native.native_decide.ax_1_1",
+      "FC.Fifth.block2._native.native_decide.ax_1_1",
+      "FC.Fifth.block3._native.native_decide.ax_1_1",
+      "FC.Fifth.block4._native.native_decide.ax_1_1",
+      "FC.Fifth.block5._native.native_decide.ax_1_1",
+      "FC.Fifth.block6._native.native_decide.ax_1_1",
+      "FC.Fifth.block7._native.native_decide.ax_1_1",
+      "FC.Fifth.wide0._native.native_decide.ax_1_1",
+      "FC.Fifth.wide1._native.native_decide.ax_1_1",
+      "FC.Fifth.wide2._native.native_decide.ax_1_1",
+      "FC.Fifth.wide3._native.native_decide.ax_1_1",
+      "FC.Fifth.wide4._native.native_decide.ax_1_1",
+      "FC.Fifth.wide5._native.native_decide.ax_1_1",
+      "FC.Fifth.wide6._native.native_decide.ax_1_1",
+      "FC.Fifth.wide7._native.native_decide.ax_1_1",
+      "FC.Four.sum_checked._native.native_decide.ax_1_1",
+      "FC.Multiplicity.scanned._native.native_decide.ax_1_1",
+      "FC.Tenth.runs._native.native_decide.ax_1_1",
+      "FC.Trace.pass17._native.native_decide.ax_1_1",
+      "FC.Trace.pass19._native.native_decide.ax_1_1",
+      "FC.Trace.pass23._native.native_decide.ax_1_1",
+      "FC.Thirteen.Dual.complete._native.native_decide.ax_1_1"
+    ]
+  },
+  "OpenAIUniform": {
+    "FC.UniformReduction.criterion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "FC.Trace.pass17._native.native_decide.ax_1_1",
+      "FC.Trace.pass19._native.native_decide.ax_1_1",
+      "FC.Trace.pass23._native.native_decide.ax_1_1",
+      "FC.Thirteen.Dual.complete._native.native_decide.ax_1_1"
+    ],
+    "FC.UniformReduction.family": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FC.UniformReduction.mixed_fifth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FC.UniformReduction.prime_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "FC.Trace.pass17._native.native_decide.ax_1_1",
+      "FC.Trace.pass19._native.native_decide.ax_1_1",
+      "FC.Trace.pass23._native.native_decide.ax_1_1",
+      "FC.Thirteen.Dual.complete._native.native_decide.ax_1_1"
+    ],
+    "FC.UniformReduction.thirteen": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "FC.Thirteen.Dual.complete._native.native_decide.ax_1_1",
+      "FC.Thirteen.Red.complete._native.native_decide.ax_1_1"
+    ],
+    "FC.strong_common": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "FC.checked56._native.native_decide.ax_1_1",
+      "FC.gaussian_checked._native.native_decide.ax_1_1",
+      "FC.Diff.four_checked._native.native_decide.ax_1_1",
+      "FC.Diff.six4_checked._native.native_decide.ax_1_1",
+      "FC.Diff.six5_checked._native.native_decide.ax_1_1",
+      "FC.Fifth.block0._native.native_decide.ax_1_1",
+      "FC.Fifth.block1._native.native_decide.ax_1_1",
+      "FC.Fifth.block2._native.native_decide.ax_1_1",
+      "FC.Fifth.block3._native.native_decide.ax_1_1",
+      "FC.Fifth.block4._native.native_decide.ax_1_1",
+      "FC.Fifth.block5._native.native_decide.ax_1_1",
+      "FC.Fifth.block6._native.native_decide.ax_1_1",
+      "FC.Fifth.block7._native.native_decide.ax_1_1",
+      "FC.Fifth.wide0._native.native_decide.ax_1_1",
+      "FC.Fifth.wide1._native.native_decide.ax_1_1",
+      "FC.Fifth.wide2._native.native_decide.ax_1_1",
+      "FC.Fifth.wide3._native.native_decide.ax_1_1",
+      "FC.Fifth.wide4._native.native_decide.ax_1_1",
+      "FC.Fifth.wide5._native.native_decide.ax_1_1",
+      "FC.Fifth.wide6._native.native_decide.ax_1_1",
+      "FC.Fifth.wide7._native.native_decide.ax_1_1",
+      "FC.Four.sum_checked._native.native_decide.ax_1_1",
+      "FC.Multiplicity.scanned._native.native_decide.ax_1_1",
+      "FC.Trace.pass17._native.native_decide.ax_1_1",
+      "FC.Trace.pass19._native.native_decide.ax_1_1",
+      "FC.Trace.pass23._native.native_decide.ax_1_1",
+      "FC.Thirteen.Dual.complete._native.native_decide.ax_1_1"
+    ],
+    "FC.strong_literature": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "FC.checked56._native.native_decide.ax_1_1",
+      "FC.gaussian_checked._native.native_decide.ax_1_1",
+      "FC.Diff.four_checked._native.native_decide.ax_1_1",
+      "FC.Diff.six4_checked._native.native_decide.ax_1_1",
+      "FC.Diff.six5_checked._native.native_decide.ax_1_1",
+      "FC.Fifth.block0._native.native_decide.ax_1_1",
+      "FC.Fifth.block1._native.native_decide.ax_1_1",
+      "FC.Fifth.block2._native.native_decide.ax_1_1",
+      "FC.Fifth.block3._native.native_decide.ax_1_1",
+      "FC.Fifth.block4._native.native_decide.ax_1_1",
+      "FC.Fifth.block5._native.native_decide.ax_1_1",
+      "FC.Fifth.block6._native.native_decide.ax_1_1",
+      "FC.Fifth.block7._native.native_decide.ax_1_1",
+      "FC.Fifth.wide0._native.native_decide.ax_1_1",
+      "FC.Fifth.wide1._native.native_decide.ax_1_1",
+      "FC.Fifth.wide2._native.native_decide.ax_1_1",
+      "FC.Fifth.wide3._native.native_decide.ax_1_1",
+      "FC.Fifth.wide4._native.native_decide.ax_1_1",
+      "FC.Fifth.wide5._native.native_decide.ax_1_1",
+      "FC.Fifth.wide6._native.native_decide.ax_1_1",
+      "FC.Fifth.wide7._native.native_decide.ax_1_1",
+      "FC.Four.sum_checked._native.native_decide.ax_1_1",
+      "FC.Multiplicity.scanned._native.native_decide.ax_1_1",
+      "FC.Trace.pass17._native.native_decide.ax_1_1",
+      "FC.Trace.pass19._native.native_decide.ax_1_1",
+      "FC.Trace.pass23._native.native_decide.ax_1_1",
+      "FC.Thirteen.Dual.complete._native.native_decide.ax_1_1"
+    ],
+    "FC.strong_restricted": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "FC.checked56._native.native_decide.ax_1_1",
+      "FC.gaussian_checked._native.native_decide.ax_1_1",
+      "FC.Diff.four_checked._native.native_decide.ax_1_1",
+      "FC.Diff.six4_checked._native.native_decide.ax_1_1",
+      "FC.Diff.six5_checked._native.native_decide.ax_1_1",
+      "FC.Fifth.block0._native.native_decide.ax_1_1",
+      "FC.Fifth.block1._native.native_decide.ax_1_1",
+      "FC.Fifth.block2._native.native_decide.ax_1_1",
+      "FC.Fifth.block3._native.native_decide.ax_1_1",
+      "FC.Fifth.block4._native.native_decide.ax_1_1",
+      "FC.Fifth.block5._native.native_decide.ax_1_1",
+      "FC.Fifth.block6._native.native_decide.ax_1_1",
+      "FC.Fifth.block7._native.native_decide.ax_1_1",
+      "FC.Fifth.wide0._native.native_decide.ax_1_1",
+      "FC.Fifth.wide1._native.native_decide.ax_1_1",
+      "FC.Fifth.wide2._native.native_decide.ax_1_1",
+      "FC.Fifth.wide3._native.native_decide.ax_1_1",
+      "FC.Fifth.wide4._native.native_decide.ax_1_1",
+      "FC.Fifth.wide5._native.native_decide.ax_1_1",
+      "FC.Fifth.wide6._native.native_decide.ax_1_1",
+      "FC.Fifth.wide7._native.native_decide.ax_1_1",
+      "FC.Four.sum_checked._native.native_decide.ax_1_1",
+      "FC.Multiplicity.scanned._native.native_decide.ax_1_1",
+      "FC.Trace.pass17._native.native_decide.ax_1_1",
+      "FC.Trace.pass19._native.native_decide.ax_1_1",
+      "FC.Trace.pass23._native.native_decide.ax_1_1",
+      "FC.Thirteen.Dual.complete._native.native_decide.ax_1_1",
+      "FC.Thirteen.Red.complete._native.native_decide.ax_1_1"
+    ],
+    "FC.strong_signed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound",
+      "FC.checked56._native.native_decide.ax_1_1",
+      "FC.gaussian_checked._native.native_decide.ax_1_1",
+      "FC.Diff.four_checked._native.native_decide.ax_1_1",
+      "FC.Diff.six4_checked._native.native_decide.ax_1_1",
+      "FC.Diff.six5_checked._native.native_decide.ax_1_1",
+      "FC.Fifth.block0._native.native_decide.ax_1_1",
+      "FC.Fifth.block1._native.native_decide.ax_1_1",
+      "FC.Fifth.block2._native.native_decide.ax_1_1",
+      "FC.Fifth.block3._native.native_decide.ax_1_1",
+      "FC.Fifth.block4._native.native_decide.ax_1_1",
+      "FC.Fifth.block5._native.native_decide.ax_1_1",
+      "FC.Fifth.block6._native.native_decide.ax_1_1",
+      "FC.Fifth.block7._native.native_decide.ax_1_1",
+      "FC.Fifth.wide0._native.native_decide.ax_1_1",
+      "FC.Fifth.wide1._native.native_decide.ax_1_1",
+      "FC.Fifth.wide2._native.native_decide.ax_1_1",
+      "FC.Fifth.wide3._native.native_decide.ax_1_1",
+      "FC.Fifth.wide4._native.native_decide.ax_1_1",
+      "FC.Fifth.wide5._native.native_decide.ax_1_1",
+      "FC.Fifth.wide6._native.native_decide.ax_1_1",
+      "FC.Fifth.wide7._native.native_decide.ax_1_1",
+      "FC.Four.sum_checked._native.native_decide.ax_1_1",
+      "FC.Multiplicity.scanned._native.native_decide.ax_1_1",
+      "FC.Trace.pass17._native.native_decide.ax_1_1",
+      "FC.Trace.pass19._native.native_decide.ax_1_1",
+      "FC.Trace.pass23._native.native_decide.ax_1_1",
+      "FC.Thirteen.Dual.complete._native.native_decide.ax_1_1",
+      "FC.Thirteen.Red.complete._native.native_decide.ax_1_1"
+    ]
+  }
+}

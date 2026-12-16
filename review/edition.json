@@ -1,0 +1,13 @@
+{
+  "counts": [
+    632,
+    924,
+    10
+  ],
+  "name": "release",
+  "targets": [
+    "OpenAIFifth",
+    "OpenAIUniform",
+    "OpenAIReview"
+  ]
+}

@@ -1,0 +1,124 @@
+FC.strong_via_descent (g : FC.Fibre.ATG.Geometric) (fr : FC.Papers.AllTraces) (s : FC.Campana.FiveRows)
+  (t : FC.Campana.TenthHeight) (tf : FC.Campana.TenthFinite) (h : FC.Campana.FifthComparison)
+  (f : FC.Campana.FifthFinite) : FC.Strong
+'FC.strong_via_descent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ FC.checked56._native.native_decide.ax_1_1,
+ FC.gaussian_checked._native.native_decide.ax_1_1,
+ FC.Diff.four_checked._native.native_decide.ax_1_1,
+ FC.Diff.six4_checked._native.native_decide.ax_1_1,
+ FC.Diff.six5_checked._native.native_decide.ax_1_1,
+ FC.Fifth.block0._native.native_decide.ax_1_1,
+ FC.Fifth.block1._native.native_decide.ax_1_1,
+ FC.Fifth.block2._native.native_decide.ax_1_1,
+ FC.Fifth.block3._native.native_decide.ax_1_1,
+ FC.Fifth.block4._native.native_decide.ax_1_1,
+ FC.Fifth.block5._native.native_decide.ax_1_1,
+ FC.Fifth.block6._native.native_decide.ax_1_1,
+ FC.Fifth.block7._native.native_decide.ax_1_1,
+ FC.Fifth.wide0._native.native_decide.ax_1_1,
+ FC.Fifth.wide1._native.native_decide.ax_1_1,
+ FC.Fifth.wide2._native.native_decide.ax_1_1,
+ FC.Fifth.wide3._native.native_decide.ax_1_1,
+ FC.Fifth.wide4._native.native_decide.ax_1_1,
+ FC.Fifth.wide5._native.native_decide.ax_1_1,
+ FC.Fifth.wide6._native.native_decide.ax_1_1,
+ FC.Fifth.wide7._native.native_decide.ax_1_1,
+ FC.Four.sum_checked._native.native_decide.ax_1_1,
+ FC.Multiplicity.scanned._native.native_decide.ax_1_1,
+ FC.Tenth.runs._native.native_decide.ax_1_1,
+ FC.Trace.pass17._native.native_decide.ax_1_1,
+ FC.Trace.pass19._native.native_decide.ax_1_1,
+ FC.Trace.pass23._native.native_decide.ax_1_1,
+ FC.Thirteen.Dual.complete._native.native_decide.ax_1_1]
+FC.Campana.Inputs.uniform {R i j k : ℕ} (x : FC.Campana.Inputs) (hr : 0 < R) (hi : 2 ≤ i) (hj : 2 ≤ j) (hk : 2 ≤ k)
+  (hh : FC.Hyper i j k) : FC.Campana.Bounded R i j k
+'FC.Campana.Inputs.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+FC.Campana.Inputs.signed {i j k : ℕ} (s : FC.Campana.Inputs) {a b c x y z : ℤ} (ha : a ≠ 0) (hb : b ≠ 0) (hc : c ≠ 0)
+  (hx : x ≠ 0) (hy : y ≠ 0) (hz : z ≠ 0) (hg : (x.natAbs.gcd y.natAbs).gcd z.natAbs = 1) (hi : 2 ≤ i) (hj : 2 ≤ j)
+  (hk : 2 ≤ k) (hh : FC.Hyper i j k) (he : a * x ^ i + b * y ^ j = c * z ^ k) :
+  FC.mx (a * x ^ i).natAbs (b * y ^ j).natAbs (c * z ^ k).natAbs <
+    FC.Campana.common a.natAbs b.natAbs c.natAbs * FC.Campana.cap (FC.Campana.radical (a * b * c).natAbs)
+'FC.Campana.Inputs.signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure FC.Campana.Inputs : Prop
+number of parameters: 0
+fields:
+  FC.Campana.Inputs.seven : ∀ {R A B C : ℕ},
+      0 < R →
+        FC.Primitive A B C →
+          FC.Campana.Full R 2 A →
+            FC.Campana.Full R 3 B → FC.Campana.Full R 7 C → FC.Campana.Resolved (FC.lg (max B C)) (FC.lg R)
+  FC.Campana.Inputs.five : ∀ {R A B C : ℕ},
+      0 < R →
+        FC.Primitive A B C →
+          FC.Campana.Full R 2 A →
+            FC.Campana.Full R 4 B → FC.Campana.Full R 5 C → FC.Campana.Resolved (FC.lg (max B C)) (FC.lg R)
+constructor:
+  FC.Campana.Inputs.mk
+    (seven :
+      ∀ {R A B C : ℕ},
+        0 < R →
+          FC.Primitive A B C →
+            FC.Campana.Full R 2 A →
+              FC.Campana.Full R 3 B → FC.Campana.Full R 7 C → FC.Campana.Resolved (FC.lg (max B C)) (FC.lg R))
+    (five :
+      ∀ {R A B C : ℕ},
+        0 < R →
+          FC.Primitive A B C →
+            FC.Campana.Full R 2 A →
+              FC.Campana.Full R 4 B → FC.Campana.Full R 5 C → FC.Campana.Resolved (FC.lg (max B C)) (FC.lg R)) :
+    FC.Campana.Inputs
+inductive FC.Campana.Resolved : ℝ → ℝ → Prop
+number of parameters: 2
+constructors:
+FC.Campana.Resolved.tiny : ∀ {h s : ℝ}, h ≤ 100 * Real.log 2 → FC.Campana.Resolved h s
+FC.Campana.Resolved.b7 : ∀ {h s : ℝ},
+  2 * 1.183 * h - 2451 * Real.log 2 - 1531 * Real.log 3 - 856 * Real.log 7 - 1018 * s ≤
+      2 * (h + 15 * Real.log 2) + 8 * (14 * Real.log 2 + 40 * Real.log 2) + FC.Thirteen.Dual.Seven.overhead 480 →
+    FC.Campana.Resolved h s
+FC.Campana.Resolved.c7 : ∀ {h s : ℝ},
+  1.027 * h - 142 * Real.log 2 - 102 * Real.log 3 - 61 * Real.log 7 - 67 * s ≤
+      h + 42 * Real.log 2 + FC.Thirteen.Dual.Seven.overhead 48 →
+    FC.Campana.Resolved h s
+FC.Campana.Resolved.d7 : ∀ {h s : ℝ} (t : ℝ),
+  1.231 * t - Real.log 2 - 25 * Real.log 2 - 23 * Real.log 3 - 20 * Real.log 7 - 13 * s ≤
+      t + 3 * Real.log 2 + FC.Thirteen.Dual.Seven.overhead 6 →
+    h ≤ 24 * t + 42 * Real.log 2 → FC.Campana.Resolved h s
+FC.Campana.Resolved.b5 : ∀ {h s : ℝ},
+  2 * 1.183 * h - 1848 * Real.log 2 - 1133 * Real.log 3 - 801 * Real.log 5 - 1018 * s ≤
+      2 * h + 320 * Real.log 2 + FC.Thirteen.Dual.Seven.overhead 360 →
+    FC.Campana.Resolved h s
+FC.Campana.Resolved.c5 : ∀ {h s : ℝ},
+  1.05 * h - 76 * Real.log 2 - 56 * Real.log 3 - 46 * Real.log 5 - 67 * s ≤
+      h + 29 * Real.log 2 + FC.Thirteen.Dual.Seven.overhead 24 →
+    FC.Campana.Resolved h s
+FC.Campana.Resolved.d5 : ∀ {h s : ℝ} (t : ℝ),
+  1.105 * t - Real.log 2 - 24 * Real.log 2 - 21 * Real.log 3 - 19 * Real.log 5 - 13 * s ≤
+      t + 3 * Real.log 2 + FC.Thirteen.Dual.Seven.overhead 6 →
+    h ≤ 24 * t + 29 * Real.log 2 → FC.Campana.Resolved h s
+structure FC.Campana.FiveRows : Prop
+number of parameters: 0
+fields:
+  FC.Campana.FiveRows.bruin : FC.Papers.Bruin
+  FC.Campana.FiveRows.pss : FC.Papers.Direct 7 FC.Papers.seven
+  FC.Campana.FiveRows.bruin8 : FC.Papers.Direct 8 FC.Papers.eight
+  FC.Campana.FiveRows.reverse8 : FC.Papers.Reverse 8 FC.Papers.revEight
+  FC.Campana.FiveRows.bruin9 : FC.Papers.Direct 9 FC.Papers.nine
+  FC.Campana.FiveRows.eleven : FC.Papers.AtEleven
+constructor:
+  FC.Campana.FiveRows.mk (bruin : FC.Papers.Bruin) (pss : FC.Papers.Direct 7 FC.Papers.seven)
+    (bruin8 : FC.Papers.Direct 8 FC.Papers.eight) (reverse8 : FC.Papers.Reverse 8 FC.Papers.revEight)
+    (bruin9 : FC.Papers.Direct 9 FC.Papers.nine) (eleven : FC.Papers.AtEleven) : FC.Campana.FiveRows
+def FC.Campana.TenthHeight : Prop :=
+∀ (a b c : ℕ),
+  FC.Primitive (a ^ 2) (b ^ 3) (c ^ 10) →
+    2 ≤ c → 2 ∣ b → ¬2 ∣ c → ¬3 ∣ c → c ^ 10 < b ^ 3 → b ^ 3 + c ^ 10 = a ^ 2 → 2 ^ 288 < b ^ 3 → b ^ 3 < 2 ^ 768
+def FC.Campana.TenthFinite : Prop :=
+∀ (a b c : ℕ),
+  FC.Primitive (a ^ 2) (b ^ 3) (c ^ 10) → 2 ≤ c → b ^ 3 + c ^ 10 = a ^ 2 → max (b ^ 3) (c ^ 10) < 2 ^ 768 → False
+def FC.Campana.FifthComparison : Prop :=
+∀ (a b c : ℕ),
+  FC.Primitive (a ^ 2) (b ^ 5) (c ^ 5) → b ^ 5 ≤ c ^ 5 → FC.Campana.Resolved (FC.lg (max (b ^ 5) (c ^ 5))) (FC.lg 1)
+def FC.Campana.FifthFinite : Prop :=
+∀ (a b c : ℕ), FC.Primitive (a ^ 2) (b ^ 5) (c ^ 5) → FC.mx (a ^ 2) (b ^ 5) (c ^ 5) < 2 ^ 32768 → False

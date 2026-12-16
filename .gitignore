@@ -1,0 +1,30 @@
+# Local compiler output and caches
+.lake/
+*.olean
+*.olean.*
+*.ilean
+*.olean.private
+*.olean.server
+*.ir
+*.trace
+__pycache__/
+*.pyc
+/review/lake-manifest.json
+/review/replay/
+/replay/
+/dist/
+
+# Keep the saved theorem logs in review/evidence
+/review/ATG-Fermat.aux
+/review/ATG-Fermat.out
+/review/ATG-Fermat.log
+/review/ATG-Fermat.synctex.gz
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+.env
+.env.*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

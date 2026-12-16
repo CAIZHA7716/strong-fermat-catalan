@@ -1,0 +1,428 @@
+{
+  "method": "27 models, exact interval Horner and square-times-cube test",
+  "inputs": {
+    "edwards12.dat": "65e0d53e92113379320afc7eaa48dc4b4f2223a3ae0fb1db8669d0e7dca87699",
+    "edwards25.py": "e04580ecdcb16b7b7f4cab7ef6843bfbec1efab0fa95830b150139f9910fb90a",
+    "check_powerful_fifth.py": "35513be94ed6419dcb1645670d452f600a12fafb445a7c525e81f7312c5fc6d5"
+  },
+  "summary": {
+    "cutoff_bits": 288,
+    "grid_radius_exclusive": 32,
+    "models": 27,
+    "projective_pairs_per_model": 1232,
+    "total_tests": 33264,
+    "leaves": 926,
+    "largest_denominator": 2048,
+    "distinct_solutions_including_units": 2807,
+    "distinct_nonunit_pairs": 2806,
+    "distinct_nonunit_last_bases": 2806,
+    "surviving_powerful_bases": []
+  },
+  "rows": [
+    {
+      "index": 1,
+      "cert": [
+        [
+          8,
+          16
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "tested": 1232,
+      "admissible": 114
+    },
+    {
+      "index": 2,
+      "cert": [
+        [
+          8,
+          16
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "tested": 1232,
+      "admissible": 114
+    },
+    {
+      "index": 3,
+      "cert": [
+        [
+          8,
+          8
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "tested": 1232,
+      "admissible": 110
+    },
+    {
+      "index": 4,
+      "cert": [
+        [
+          6,
+          4
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "tested": 1232,
+      "admissible": 110
+    },
+    {
+      "index": 5,
+      "cert": [
+        [
+          8,
+          8
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "tested": 1232,
+      "admissible": 114
+    },
+    {
+      "index": 6,
+      "cert": [
+        [
+          6,
+          4
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "tested": 1232,
+      "admissible": 116
+    },
+    {
+      "index": 7,
+      "cert": [
+        [
+          9,
+          8
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "tested": 1232,
+      "admissible": 115
+    },
+    {
+      "index": 8,
+      "cert": [
+        [
+          11,
+          16
+        ],
+        [
+          5,
+          4
+        ]
+      ],
+      "tested": 1232,
+      "admissible": 117
+    },
+    {
+      "index": 9,
+      "cert": [
+        [
+          18,
+          64
+        ],
+        [
+          7,
+          8
+        ]
+      ],
+      "tested": 1232,
+      "admissible": 113
+    },
+    {
+      "index": 10,
+      "cert": [
+        [
+          6,
+          8
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "tested": 1232,
+      "admissible": 121
+    },
+    {
+      "index": 11,
+      "cert": [
+        [
+          41,
+          256
+        ],
+        [
+          18,
+          64
+        ]
+      ],
+      "tested": 1232,
+      "admissible": 117
+    },
+    {
+      "index": 12,
+      "cert": [
+        [
+          97,
+          512
+        ],
+        [
+          16,
+          32
+        ]
+      ],
+      "tested": 1232,
+      "admissible": 116
+    },
+    {
+      "index": 13,
+      "cert": [
+        [
+          64,
+          512
+        ],
+        [
+          18,
+          32
+        ]
+      ],
+      "tested": 1232,
+      "admissible": 117
+    },
+    {
+      "index": 14,
+      "cert": [
+        [
+          19,
+          64
+        ],
+        [
+          8,
+          8
+        ]
+      ],
+      "tested": 1232,
+      "admissible": 116
+    },
+    {
+      "index": 15,
+      "cert": [
+        [
+          6,
+          4
+        ],
+        [
+          5,
+          4
+        ]
+      ],
+      "tested": 1232,
+      "admissible": 119
+    },
+    {
+      "index": 16,
+      "cert": [
+        [
+          30,
+          64
+        ],
+        [
+          11,
+          32
+        ]
+      ],
+      "tested": 1232,
+      "admissible": 115
+    },
+    {
+      "index": 17,
+      "cert": [
+        [
+          6,
+          4
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "tested": 1232,
+      "admissible": 120
+    },
+    {
+      "index": 18,
+      "cert": [
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "tested": 1232,
+      "admissible": 118
+    },
+    {
+      "index": 19,
+      "cert": [
+        [
+          8,
+          16
+        ],
+        [
+          6,
+          8
+        ]
+      ],
+      "tested": 1232,
+      "admissible": 119
+    },
+    {
+      "index": 20,
+      "cert": [
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "tested": 1232,
+      "admissible": 118
+    },
+    {
+      "index": 21,
+      "cert": [
+        [
+          19,
+          64
+        ],
+        [
+          15,
+          32
+        ]
+      ],
+      "tested": 1232,
+      "admissible": 117
+    },
+    {
+      "index": 22,
+      "cert": [
+        [
+          14,
+          16
+        ],
+        [
+          22,
+          64
+        ]
+      ],
+      "tested": 1232,
+      "admissible": 121
+    },
+    {
+      "index": 23,
+      "cert": [
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          4
+        ]
+      ],
+      "tested": 1232,
+      "admissible": 117
+    },
+    {
+      "index": 24,
+      "cert": [
+        [
+          45,
+          256
+        ],
+        [
+          49,
+          256
+        ]
+      ],
+      "tested": 1232,
+      "admissible": 123
+    },
+    {
+      "index": 25,
+      "cert": [
+        [
+          119,
+          2048
+        ],
+        [
+          95,
+          2048
+        ]
+      ],
+      "tested": 1232,
+      "admissible": 120
+    },
+    {
+      "index": 26,
+      "cert": [
+        [
+          13,
+          16
+        ],
+        [
+          18,
+          64
+        ]
+      ],
+      "tested": 1232,
+      "admissible": 119
+    },
+    {
+      "index": 27,
+      "cert": [
+        [
+          7,
+          8
+        ],
+        [
+          7,
+          8
+        ]
+      ],
+      "tested": 1232,
+      "admissible": 116
+    }
+  ]
+}

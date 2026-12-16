@@ -1,0 +1,57 @@
+{
+  "bound": 13112,
+  "stages": [
+    {
+      "bits": 11,
+      "count": 3,
+      "max_bits": 9
+    },
+    {
+      "bits": 14,
+      "count": 4,
+      "max_bits": 13
+    },
+    {
+      "bits": 23,
+      "count": 5,
+      "max_bits": 21
+    },
+    {
+      "bits": 62,
+      "count": 8,
+      "max_bits": 53
+    },
+    {
+      "bits": 215,
+      "count": 15,
+      "max_bits": 191
+    },
+    {
+      "bits": 829,
+      "count": 31,
+      "max_bits": 813
+    },
+    {
+      "bits": 3286,
+      "count": 62,
+      "max_bits": 3253
+    },
+    {
+      "bits": 13112,
+      "count": 124,
+      "max_bits": 13009
+    }
+  ],
+  "primitive": [
+    [
+      0,
+      -1,
+      1
+    ],
+    [
+      1,
+      0,
+      1
+    ]
+  ]
+}
