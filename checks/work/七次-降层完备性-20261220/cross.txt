@@ -1,0 +1,10 @@
+PASS 22 distinct newforms, short equations, conductor exponents, a5 and a7
+level 3 dimension 0
+level 6 dimension 0
+level 9 dimension 0
+level 18 dimension 0
+level 27 dimension 1
+level 54 dimension 2
+level 96 dimension 2
+level 288 dimension 5
+level 864 dimension 16

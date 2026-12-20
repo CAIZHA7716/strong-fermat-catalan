@@ -1,0 +1,23 @@
+def SFC12.Denom.SixLoss : Prop :=
+∀ (A B C R U : ℕ),
+  FC.Primitive A B C →
+    0 < R →
+      0 < U →
+        SFC12.Denom.Outside 2 R A →
+          SFC12.Denom.Outside 3 R B →
+            SFC12.Denom.Outside 6 R C →
+              SFC12.Denom.Outside 12 (R * U) C →
+                max A (max B C) < 2 ^ 2230 * R ^ 106 * U ^ 25 ∧ C ^ 2 < 2 ^ 4460 * R ^ 210 * U ^ 45
+SFC12.Denom.reduce (loss : SFC12.Denom.SixLoss) {X Y D Z R U : ℕ} (hx : 0 < X) (hy : 0 < Y) (hd : 0 < D) (hz : 0 < Z)
+  (hXZ : X.Coprime Z) (he : SFC12.Denom.Relation (Y ^ 2) (X ^ 3) (D * Z ^ 6)) (hR : 0 < R) (hU : 0 < U)
+  (hm : SFC12.Denom.Missing D Z R) (hu : SFC12.Denom.Singles Z U) :
+  X ^ 3 < (Y ^ 2).gcd (X ^ 3) * (2 ^ 2230 * R ^ 106 * U ^ 25) ∧ Z ^ 12 < 2 ^ 4460 * R ^ 210 * U ^ 45
+'SFC12.Denom.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+SFC12.Denom.mordell_bound (loss : SFC12.Denom.SixLoss) {D X Y : ℤ} {Z : ℕ} (hD : D ≠ 0) (hZ : 0 < Z)
+  (hc : X.natAbs.Coprime Z) (eq : Y ^ 2 = X ^ 3 + D * ↑Z ^ 6) :
+  Z ^ 4 < 2 ^ 1500 * SFC12.Denom.missed D.natAbs Z ^ 70 * SFC12.Denom.singles Z ^ 15
+SFC12.Denom.exponent_bound (loss : SFC12.Denom.SixLoss) {D X Y : ℤ} {z k : ℕ} (hD : D ≠ 0) (hz : 2 ≤ z) (hk : 2 ≤ k)
+  (hc : X.natAbs.Coprime (z ^ k)) (eq : Y ^ 2 = X ^ 3 + D * ↑(z ^ k) ^ 6) :
+  2 ^ (4 * k) < 2 ^ 1500 * SFC12.Denom.radical D.natAbs ^ 70
+'SFC12.Denom.mordell_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC12.Denom.exponent_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

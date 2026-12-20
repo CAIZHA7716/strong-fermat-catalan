@@ -1,0 +1,4 @@
+11, one per saved block {'at3': 652, 'choices0': 71, 'choices1': 10221, 'choices3': 34, 'even': 2176, 'inputs': 10326, 'lead0': 0, 'neg': 2509, 'rows': 10323}
+11, shear and zero-leading tests {'at3': 1400, 'choices1': 3656, 'choices3': 456, 'even': 2040, 'inputs': 4112, 'lead0': 1028, 'neg': 2056, 'rows': 5024}
+mixed, local tests {'at2': 360, 'at3': 182, 'inputs': 856, 'lead0': 312, 'maxrows': 27, 'ramified5+': 66, 'rows': 1240, 'unramified5+': 245}
+PASS every tested kernel in both directions. No solution search.

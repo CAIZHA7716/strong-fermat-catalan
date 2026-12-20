@@ -1,0 +1,7 @@
+lead counts 416 admitted, reduced, failed, tapered, large, other, saved 2588643386 2401178722 217144456 2153992377 29421615 620274 30041889
+stored per-block logs {'farey': 19232519, 'forms': 30041889, 'fractions': 117043512, 'lattices': 29996565, 'matches': 2, 'maxX': 16, 'nonzero': 19232519, 'small': 57}
+independent row multiplicities {'div3': 2066956, 'exceptional3': 350712, 'miss_both': 0, 'none3': 248916, 'none_elsewhere': 0, 'rows0': 248916, 'rows1': 29691177, 'rows2': 0, 'rows3': 101796, 'rows4': 0}
+3-adic count: coefficient rule and four directions agree on all multiples of 3
+archive SHA-256 ef3345104fa3e085b19f16f18163df9914f752f6620be970a4da0c80d2ed20ac
+PASS 10326 blocks: order, caps, algebra, residue IDs, file hashes, predicted lattice counts and logged hits
+No fresh enumeration of discarded forms, lifted rows, bases or Farey paths.

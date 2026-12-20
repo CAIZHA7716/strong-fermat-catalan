@@ -1,0 +1,144 @@
+Lean exit code 0
+structure SFC3.UnitCase.Triple : Type
+number of parameters: 0
+fields:
+  SFC3.UnitCase.Triple.a : ℤ
+  SFC3.UnitCase.Triple.b : ℤ
+  SFC3.UnitCase.Triple.c : ℤ
+constructor:
+  SFC3.UnitCase.Triple.mk (a b c : ℤ) : Triple
+def SFC3.UnitCase.Triple.prod : Triple → Triple → Triple :=
+fun x y =>
+  { a := x.a * y.a + 2 * (x.b * y.c + x.c * y.b), b := x.a * y.b + x.b * y.a + 2 * x.c * y.c,
+    c := x.a * y.c + x.b * y.b + x.c * y.a }
+def SFC3.UnitCase.Triple.norm : Triple → ℤ :=
+fun z => z.a ^ 3 + 2 * z.b ^ 3 + 4 * z.c ^ 3 - 6 * z.a * z.b * z.c
+def SFC3.UnitCase.Triple.val : ℝ → Triple → ℝ :=
+fun r z => ↑z.a + ↑z.b * r + ↑z.c * r ^ 2
+structure SFC3.UnitCase.Triple.Root (r : ℝ) : Prop
+number of parameters: 1
+fields:
+  SFC3.UnitCase.Triple.Root.cube : r ^ 3 = 2
+  SFC3.UnitCase.Triple.Root.low : 1 < r
+  SFC3.UnitCase.Triple.Root.high : r < 63 / 50
+constructor:
+  SFC3.UnitCase.Triple.Root.mk {r : ℝ} (cube : r ^ 3 = 2) (low : 1 < r) (high : r < 63 / 50) : Triple.Root r
+def SFC3.UnitCase.Triple.u : Triple :=
+{ a := -1, b := 1, c := 0 }
+def SFC3.UnitCase.Triple.v : Triple :=
+{ a := 1, b := 1, c := 1 }
+def SFC3.UnitCase.Triple.Shape : Triple → Prop :=
+fun z => ∃ p b c, 0 < p ∧ 3 ∣ p ∧ z.b = p * b ∧ z.c = p * c ∧ c % 3 ≠ 0 ∧ (b - c) % 3 ≠ 0
+def SFC3.UnitCase.SixForms : ℤ → Cubic ℤ → Prop :=
+fun d G =>
+  G = { A := 0, B := 1, C := 0, D := d } ∨
+    G = { A := 1, B := 0, C := d, D := 0 } ∨
+      d = 1 ∧ (G = { A := 1, B := 0, C := 0, D := 2 } ∨ G = { A := 1, B := 0, C := 0, D := -2 })
+SFC3.integer_representative {a b d m : ℤ} (hm : 0 < m) (hd : d ≠ 0) (eq : a ^ 2 + b ^ 3 = d * m ^ 2)
+  (cop : b.gcd m = 1) : ∃ G, Representative a b d m G
+SFC3.UnitCase.Triple.mul_def (x y : Triple) : x * y = x.prod y
+SFC3.UnitCase.Triple.one_def : 1 = { a := 1, b := 0, c := 0 }
+SFC3.UnitCase.Triple.uv : Triple.u * Triple.v = 1
+SFC3.UnitCase.Triple.cancel (n : ℕ) : Triple.u ^ n * Triple.v ^ n = 1
+SFC3.UnitCase.Triple.norm_mul_u (z : Triple) : (z * Triple.u).norm = z.norm
+SFC3.UnitCase.Triple.norm_mul_v (z : Triple) : (z * Triple.v).norm = z.norm
+SFC3.UnitCase.Triple.norm_pow_u (z : Triple) (n : ℕ) : (z * Triple.u ^ n).norm = z.norm
+SFC3.UnitCase.Triple.norm_pow_v (z : Triple) (n : ℕ) : (z * Triple.v ^ n).norm = z.norm
+SFC3.UnitCase.Triple.root_exists : ∃ r, Triple.Root r
+SFC3.UnitCase.Triple.val_mul {r : ℝ} (h : Triple.Root r) (x y : Triple) :
+  Triple.val r (x * y) = Triple.val r x * Triple.val r y
+SFC3.UnitCase.Triple.val_one (r : ℝ) : Triple.val r 1 = 1
+SFC3.UnitCase.Triple.val_pow {r : ℝ} (h : Triple.Root r) (x : Triple) (n : ℕ) :
+  Triple.val r (x ^ n) = Triple.val r x ^ n
+SFC3.UnitCase.Triple.val_v {r : ℝ} (h : Triple.Root r) : 1 < Triple.val r Triple.v ∧ Triple.val r Triple.v < 4
+SFC3.UnitCase.Triple.val_u_pos {r : ℝ} (h : Triple.Root r) : 0 < Triple.val r Triple.u
+SFC3.UnitCase.Triple.norm_formula {r : ℝ} (h : Triple.Root r) (z : Triple) :
+  Triple.val r z * Triple.cof (↑z.a) (↑z.b * r) (↑z.c * r ^ 2) = ↑z.norm
+SFC3.UnitCase.Triple.cof_nonneg (a b c : ℝ) : 0 ≤ Triple.cof a b c
+SFC3.UnitCase.Triple.val_pos {r : ℝ} {z : Triple} (h : Triple.Root r) (hz : z.norm = 1) : 0 < Triple.val r z
+SFC3.UnitCase.Triple.range_bound {a b c : ℝ} (hl : 1 ≤ a + b + c) (hu : a + b + c < 4)
+  (he : (a + b + c) * Triple.cof a b c = 1) : -1 ≤ 3 * a ∧ 3 * a < 6
+SFC3.UnitCase.Triple.bit {a : ℤ} {w : ℝ} (hw : 1 ≤ w) (ha : -1 ≤ 3 * (↑a * w) ∧ 3 * (↑a * w) < 6) : a = 0 ∨ a = 1
+SFC3.UnitCase.Triple.binary_box {r : ℝ} {z : Triple} (h : Triple.Root r) (hz : z.norm = 1) (hl : 1 ≤ Triple.val r z)
+  (hu : Triple.val r z < 4) : (z.a = 0 ∨ z.a = 1) ∧ (z.b = 0 ∨ z.b = 1) ∧ (z.c = 0 ∨ z.c = 1)
+SFC3.UnitCase.Triple.reduced_one {r : ℝ} {z : Triple} (h : Triple.Root r) (hz : z.norm = 1) (hl : 1 ≤ Triple.val r z)
+  (hu : Triple.val r z < Triple.val r Triple.v) : z = 1
+SFC3.UnitCase.Triple.ge_one_power {r : ℝ} {z : Triple} (h : Triple.Root r) (hz : z.norm = 1) (hl : 1 ≤ Triple.val r z) :
+  ∃ n, z = Triple.v ^ n
+SFC3.UnitCase.Triple.unit_powers {r : ℝ} {z : Triple} (h : Triple.Root r) (hz : z.norm = 1) :
+  (∃ n, z = Triple.u ^ n) ∨ ∃ n, z = Triple.v ^ n
+SFC3.UnitCase.Triple.u_two : Triple.u ^ 2 = { a := 1, b := -2, c := 1 }
+SFC3.UnitCase.Triple.u_three : Triple.u ^ 3 = { a := 1, b := 3, c := -3 }
+SFC3.UnitCase.Triple.residue (n : ℕ) :
+  (Triple.u ^ (3 * n)).a % 9 = 1 ∧ (Triple.u ^ (3 * n)).b % 9 = 3 * ↑n % 9 ∧ (Triple.u ^ (3 * n)).c % 9 = -3 * ↑n % 9
+SFC3.UnitCase.Triple.base_shape {n : ℕ} (hn : ¬3 ∣ n) : (Triple.u ^ (3 * n)).Shape
+SFC3.UnitCase.Triple.cube_bc (z : Triple) :
+  (z ^ 3).b = 3 * (z.a ^ 2 * z.b + 2 * z.b ^ 2 * z.c + 2 * z.a * z.c ^ 2) ∧
+    (z ^ 3).c = 3 * (z.a ^ 2 * z.c + 2 * z.b * z.c ^ 2 + z.a * z.b ^ 2)
+SFC3.UnitCase.Triple.Shape.cube {z : Triple} (h : z.Shape) (ha : z.a % 3 = 1) : (z ^ 3).Shape
+SFC3.UnitCase.Triple.shape (n : ℕ) (hn : 0 < n) : (Triple.u ^ (3 * n)).Shape
+SFC3.UnitCase.Triple.Shape.nonzero {z : Triple} (h : z.Shape) : z.c ≠ 0 ∧ (z * Triple.u).c ≠ 0
+SFC3.UnitCase.Triple.third_case (n : ℕ) : (Triple.u ^ (3 * n + 2)).c ≠ 0
+SFC3.UnitCase.Triple.power_u {n : ℕ} (hc : (Triple.u ^ n).c = 0) : n = 0 ∨ n = 1
+SFC3.UnitCase.Triple.power_v_pos (n : ℕ) :
+  0 < (Triple.v ^ (n + 1)).a ∧ 0 < (Triple.v ^ (n + 1)).b ∧ 0 < (Triple.v ^ (n + 1)).c
+SFC3.UnitCase.unit_linear {z : Triple} (hn : z.norm = 1) (hc : z.c = 0) : z = 1 ∨ z = Triple.u
+SFC3.UnitCase.binary_unit {x y : ℤ} : x ^ 3 + 2 * y ^ 3 = 1 ↔ x = 1 ∧ y = 0 ∨ x = -1 ∧ y = 1
+SFC3.UnitCase.small_square {z : ℤ} (h : 3 * z ^ 2 ≤ 4) : -1 ≤ z ∧ z ≤ 1
+SFC3.UnitCase.last_coefficients {d z w : ℤ} (hd : d = 1 ∨ d = -1) (hz : -1 ≤ z ∧ z ≤ 1)
+  (he : w ^ 2 + 4 * z ^ 3 = 4 * d) : z = d ∧ w = 0 ∨ d = 1 ∧ z = 0 ∧ (w = 2 ∨ w = -2)
+SFC3.UnitCase.six_forms {a b d : ℤ} {G : Cubic ℤ} (hd : d = 1 ∨ d = -1) (h : Representative a b d 1 G) : SixForms d G
+SFC3.UnitCase.factor_y {d x y : ℤ} (hd : d = 1 ∨ d = -1) (he : 3 * x ^ 2 * y + d * y ^ 3 = 1) : x ^ 2 - d * y ^ 2 = -d
+SFC3.UnitCase.factor_x {d x y : ℤ} (hd : d = 1 ∨ d = -1) (he : x ^ 3 + 3 * d * x * y ^ 2 = 1) :
+  -d * x ^ 2 + d ^ 2 * y ^ 2 = -d
+SFC3.UnitCase.unit_H {d x y : ℤ} {G : Cubic ℤ} (hd : d = 1 ∨ d = -1) (hf : SixForms d G) (he : G.eval x y = 1) :
+  G.H x y = -d ∨ G.H x y = 0 ∨ d = 1 ∧ G.H x y = 2
+SFC3.UnitCase.unit_case {a b d : ℤ} (ha : 0 < a) (hb : b ≠ 0) (hd : d = 1 ∨ d = -1) (eq : a ^ 2 + b ^ 3 = d) :
+  a = 3 ∧ b = -2 ∧ d = 1
+SFC3.UnitCase.abs_one {a b d : ℤ} (ha : 0 < a) (hb : b ≠ 0) (hd : |d| = 1) (eq : a ^ 2 + b ^ 3 = d) :
+  a = 3 ∧ b = -2 ∧ d = 1
+'SFC3.integer_representative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.UnitCase.Triple.mul_def' depends on axioms: [propext]
+'SFC3.UnitCase.Triple.one_def' depends on axioms: [propext]
+'SFC3.UnitCase.Triple.uv' depends on axioms: [propext]
+'SFC3.UnitCase.Triple.cancel' depends on axioms: [propext]
+'SFC3.UnitCase.Triple.norm_mul_u' depends on axioms: [propext, Quot.sound]
+'SFC3.UnitCase.Triple.norm_mul_v' depends on axioms: [propext]
+'SFC3.UnitCase.Triple.norm_pow_u' depends on axioms: [propext, Quot.sound]
+'SFC3.UnitCase.Triple.norm_pow_v' depends on axioms: [propext]
+'SFC3.UnitCase.Triple.root_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.UnitCase.Triple.val_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.UnitCase.Triple.val_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.UnitCase.Triple.val_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.UnitCase.Triple.val_v' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.UnitCase.Triple.val_u_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.UnitCase.Triple.norm_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.UnitCase.Triple.cof_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.UnitCase.Triple.val_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.UnitCase.Triple.range_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.UnitCase.Triple.bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.UnitCase.Triple.binary_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.UnitCase.Triple.reduced_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.UnitCase.Triple.ge_one_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.UnitCase.Triple.unit_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.UnitCase.Triple.u_two' depends on axioms: [propext, Quot.sound]
+'SFC3.UnitCase.Triple.u_three' depends on axioms: [propext, Quot.sound]
+'SFC3.UnitCase.Triple.residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.UnitCase.Triple.base_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.UnitCase.Triple.cube_bc' depends on axioms: [propext]
+'SFC3.UnitCase.Triple.Shape.cube' depends on axioms: [propext, Quot.sound]
+'SFC3.UnitCase.Triple.shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.UnitCase.Triple.Shape.nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.UnitCase.Triple.third_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.UnitCase.Triple.power_u' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.UnitCase.Triple.power_v_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.UnitCase.unit_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.UnitCase.binary_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.UnitCase.small_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.UnitCase.last_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.UnitCase.six_forms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.UnitCase.factor_y' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.UnitCase.factor_x' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.UnitCase.unit_H' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.UnitCase.unit_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.UnitCase.abs_one' depends on axioms: [propext, Classical.choice, Quot.sound]

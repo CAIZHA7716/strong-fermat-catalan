@@ -1,0 +1,157 @@
+Lean exit code 0
+SFC3.ArcBound.norm_nonneg (l : List ℤ) : 0 ≤ SFC3.ArcBound.norm l
+SFC3.ArcBound.basis_step (θ : ℝ) (i : ℕ) :
+  SFC3.ArcBound.basis θ (i + 1) + SFC3.ArcBound.basis θ (SFC3.ArcBound.lower i) =
+    2 * Real.cos θ * SFC3.ArcBound.basis θ i
+SFC3.ArcBound.series_put (θ : ℝ) (i n : ℕ) (a : ℤ) (l : List ℤ) :
+  SFC3.ArcBound.series θ i (SFC3.ArcBound.put n a l) = ↑a * SFC3.ArcBound.basis θ (i + n) + SFC3.ArcBound.series θ i l
+SFC3.ArcBound.series_sweep (θ : ℝ) (i : ℕ) (l : List ℤ) :
+  SFC3.ArcBound.series θ 0 (SFC3.ArcBound.sweep i l) = 2 * Real.cos θ * SFC3.ArcBound.series θ i l
+SFC3.ArcBound.series_bound (θ : ℝ) (i : ℕ) (l : List ℤ) : |SFC3.ArcBound.series θ i l| ≤ ↑(SFC3.ArcBound.norm l)
+SFC3.ArcBound.val_bound {t : ℝ} (ht : |t| ≤ 1) (l : List ℤ) : |SFC3.ArcBound.val t l| ≤ ↑(SFC3.ArcBound.norm l)
+SFC3.ArcBound.val_split (t : ℝ) (n : ℕ) (l : List ℤ) :
+  SFC3.ArcBound.val t l = SFC3.ArcBound.part t n l + t ^ (n + 1) * SFC3.ArcBound.val t (List.drop (n + 1) l)
+SFC3.ArcBound.cheb_identity (θ : ℝ) (n : ℕ) (l : List ℤ) :
+  SFC3.ArcBound.series θ 0 (SFC3.ArcBound.cheb n l) = 2 ^ n * SFC3.ArcBound.part (Real.cos θ) n l
+SFC3.ArcBound.bound_spec {t : ℝ} (ht : |t| ≤ 1) (n : ℕ) (l : List ℤ) :
+  2 ^ n * |SFC3.ArcBound.val t l| ≤ ↑(SFC3.ArcBound.bound n l)
+SFC3.ArcBound.sup12_spec {t : ℝ} (ht : |t| ≤ 1) (l : List ℤ) : 4096 * |SFC3.ArcBound.val t l| ≤ ↑(SFC3.ArcBound.sup12 l)
+SFC3.ArcBound.ev_cons.{u_1} {n : ℕ} {R : Type u_1} [CommRing R] (a : SFC3.ArcBound.Term n) (F : SFC3.ArcBound.Form n)
+  (x y z : R) : SFC3.ArcBound.ev (a :: F) x y z = a.atXYZ x y z + SFC3.ArcBound.ev F x y z
+SFC3.ArcBound.ev_cast {n : ℕ} (F : SFC3.ArcBound.Form n) (x y z : ℤ) :
+  SFC3.ArcBound.ev F ↑x ↑y ↑z = ↑(SFC3.ArcBound.ev F x y z)
+SFC3.ArcBound.scale.{u_1} {n : ℕ} {R : Type u_1} [CommRing R] (F : SFC3.ArcBound.Form n) (r x y z : R) :
+  SFC3.ArcBound.ev F (r * x) (r * y) (r * z) = r ^ n * SFC3.ArcBound.ev F x y z
+SFC3.ArcBound.cleared_eval.{u_1} {n : ℕ} {R : Type u_1} [CommRing R] (F : SFC3.ArcBound.Form n) (U D X W : R) :
+  SFC3.ArcBound.cleared F U D (U * X) W = U ^ n * SFC3.ArcBound.ev F D (D * X) W
+SFC3.ArcBound.cleared_diag {n : ℕ} (F : SFC3.ArcBound.Form n) {S : ℝ} (hs : 0 < S) (a W : ℝ) :
+  SFC3.ArcBound.cleared F S S a W = S ^ n * SFC3.ArcBound.ev F S a W
+SFC3.ArcBound.pow_error {x y M ε : ℝ} (hx : |x| ≤ M) (hy : |y| ≤ M) (he : |x - y| ≤ ε) (k : ℕ) :
+  |x ^ k - y ^ k| ≤ ↑k * M ^ (k - 1) * ε
+SFC3.ArcBound.Term.error {n : ℕ} {x y z w ε : ℝ} {d m : ℤ} (a : SFC3.ArcBound.Term n) (hx : |x| ≤ ↑d) (hy : |y| ≤ ↑d)
+  (hz : |z| ≤ ↑m) (hw : |w| ≤ ↑m) (he : |z - w| ≤ ε) : |a.atXYZ x y z - a.atXYZ x y w| ≤ ↑(a.weight d m) * ε
+SFC3.ArcBound.form_error {n : ℕ} {x y z w ε : ℝ} {d m : ℤ} (F : SFC3.ArcBound.Form n) (hx : |x| ≤ ↑d) (hy : |y| ≤ ↑d)
+  (hz : |z| ≤ ↑m) (hw : |w| ≤ ↑m) (he : |z - w| ≤ ε) :
+  |SFC3.ArcBound.ev F x y z - SFC3.ArcBound.ev F x y w| ≤ ↑(SFC3.ArcBound.weight F d m) * ε
+SFC3.ArcBound.weight_diag {n : ℕ} (F : SFC3.ArcBound.Form n) (M : ℤ) :
+  SFC3.ArcBound.weight F M M = SFC3.ArcBound.mass F * M ^ (n - 1)
+SFC3.ArcBound.cubic_error {S U E : ℤ} {a z w : ℝ} (G : SFC3.ArcBound.Form 3) (hs : 0 < S) (ha : |a| ≤ ↑S)
+  (hz : |z| ≤ ↑S) (he : |z - w| ≤ ↑U * ↑E) :
+  |SFC3.ArcBound.ev G (↑S) a z - SFC3.ArcBound.ev G (↑S) a w| ≤ ↑(SFC3.ArcBound.extra G S U E)
+SFC3.ArcBound.scaled_error {G : SFC3.ArcBound.Form 3} {S U E : ℤ} {L : List ℤ} {t a z w : ℝ} (hs : 0 < S) (ht : |t| ≤ 1)
+  (ha : |a| ≤ ↑S) (hz : |z| ≤ ↑S) (he : |z - w| ≤ ↑U * ↑E)
+  (hl : SFC3.ArcBound.val t L = SFC3.ArcBound.cleared G (↑S) (↑S) a w) :
+  4096 * ↑S ^ 3 * |SFC3.ArcBound.ev G (↑S) a z| ≤ ↑(SFC3.ArcBound.cost G S U E L)
+SFC3.ArcBound.point_scale {S q u v : ℤ} {a z : ℝ} (G : SFC3.ArcBound.Form 3) (hx : ↑q * a = ↑S * ↑u)
+  (hy : ↑q * z = ↑S * ↑v) : ↑S ^ 3 * ↑(SFC3.ArcBound.ev G q u v) = ↑q ^ 3 * SFC3.ArcBound.ev G (↑S) a z
+SFC3.ArcBound.small_value {G : SFC3.ArcBound.Form 3} {S U E Q T q u v : ℤ} {L : List ℤ} {a z : ℝ} (hs : 0 < S)
+  (hq : 0 < q) (hq' : q ≤ Q) (hx : ↑q * a = ↑S * ↑u) (hy : ↑q * z = ↑S * ↑v)
+  (hc : 4096 * ↑S ^ 3 * |SFC3.ArcBound.ev G (↑S) a z| ≤ ↑(SFC3.ArcBound.cost G S U E L))
+  (check : SFC3.ArcBound.Test G S U E Q T L) : |SFC3.ArcBound.ev G q u v| < T
+SFC3.ArcBound.dvd_zero_of_small {T x : ℤ} (hd : T ∣ x) (hs : |x| < T) : x = 0
+SFC3.ArcBound.ceiling_bound (a b : ℤ) (hb : 0 < b) : a ≤ b * -(-a / b)
+SFC3.ArcBound.quartic_eval (F : SFC3.ArcBound.Form 4) (c : ℤ) (x y z : ℝ) :
+  SFC3.ArcBound.ev (SFC3.ArcBound.quartic c F) x y z = ↑c * x ^ 3 * z + SFC3.ArcBound.ev F x y z
+SFC3.ArcBound.residual_lower {F : SFC3.ArcBound.Form 4} {c D : ℤ} {V : List ℤ} {X Y t : ℝ} (hd : 0 < D) (ht : |t| ≤ 1)
+  (hx : |X| ≤ 1) (hy : |Y| ≤ 1) (root : SFC3.ArcBound.ev (SFC3.ArcBound.quartic c F) 1 X Y = 0) :
+  ↑(SFC3.ArcBound.margin F c D V) * |↑D * Y - SFC3.ArcBound.val t V| ≤
+    |SFC3.ArcBound.ev (SFC3.ArcBound.quartic c F) (↑D) (↑D * X) (SFC3.ArcBound.val t V)|
+SFC3.ArcBound.residual_spec {F : SFC3.ArcBound.Form 4} {c D U : ℤ} {V R : List ℤ} {X Y t : ℝ} (hd : 0 < D) (hu : 0 < U)
+  (ht : |t| ≤ 1) (hx : |X| ≤ 1) (hy : |Y| ≤ 1) (root : SFC3.ArcBound.ev (SFC3.ArcBound.quartic c F) 1 X Y = 0)
+  (hm : 0 < SFC3.ArcBound.margin F c D V)
+  (hr :
+    SFC3.ArcBound.val t R =
+      SFC3.ArcBound.cleared (SFC3.ArcBound.quartic c F) (↑U) (↑D) (↑U * X) (SFC3.ArcBound.val t V)) :
+  |↑D * Y - SFC3.ArcBound.val t V| ≤ ↑(SFC3.ArcBound.residual F c D U V R)
+SFC3.ArcBound.realize_C (t : ℝ) (a : ℤ) : (SFC3.ArcBound.realize t) (Polynomial.C a) = ↑a
+SFC3.ArcBound.realize_X (t : ℝ) : (SFC3.ArcBound.realize t) Polynomial.X = t
+SFC3.ArcBound.realize_poly (t : ℝ) (l : List ℤ) :
+  (SFC3.ArcBound.realize t) (SFC3.ArcBound.poly l) = SFC3.ArcBound.val t l
+SFC3.ArcBound.cleared_map {n : ℕ} (F : SFC3.ArcBound.Form n) (t : ℝ) (U D a W : Polynomial ℤ) :
+  (SFC3.ArcBound.realize t) (SFC3.ArcBound.cleared F U D a W) =
+    SFC3.ArcBound.cleared F ((SFC3.ArcBound.realize t) U) ((SFC3.ArcBound.realize t) D) ((SFC3.ArcBound.realize t) a)
+      ((SFC3.ArcBound.realize t) W)
+SFC3.ArcBound.Eval2.spec {n : ℕ} {F : SFC3.ArcBound.Form n} {U D a b : ℤ} {Z : Polynomial ℤ} {L : List ℤ}
+  (h : SFC3.ArcBound.Eval2 F U D a b Z L) (t : ℝ) :
+  SFC3.ArcBound.val t L = SFC3.ArcBound.cleared F (↑U) (↑D) (↑a + ↑b * t) ((SFC3.ArcBound.realize t) Z)
+SFC3.ArcBound.graph_spec (U y D : ℤ) (V : List ℤ) (t : ℝ) :
+  (SFC3.ArcBound.realize t) (SFC3.ArcBound.graph U y D V) = ↑U * (↑y * ↑D + SFC3.ArcBound.val t V)
+SFC3.ArcBound.scaled_zero {G : SFC3.ArcBound.Form 3} {U q u v Q T S E : ℤ} {t a z W : ℝ} {L : List ℤ} (hs : 0 < S)
+  (hq : 0 < q) (hq' : q ≤ Q) (hu : |u| ≤ q) (hv : |v| ≤ q) (ht : |t| ≤ 1) (hx : ↑q * a = ↑S * ↑u)
+  (hy : ↑q * z = ↑S * ↑v) (he : |z - W| ≤ ↑U * ↑E) (hl : SFC3.ArcBound.val t L = SFC3.ArcBound.cleared G (↑S) (↑S) a W)
+  (check : SFC3.ArcBound.Test G S U E Q T L) (dvd : T ∣ SFC3.ArcBound.ev G q u v) : SFC3.ArcBound.ev G q u v = 0
+SFC3.ArcBound.Chart.horizontal {w U b r x y q u v : ℤ} {t X Y : ℝ} (h : SFC3.ArcBound.Chart w U b r x y q u v t X Y) :
+  |X| ≤ 1
+SFC3.ArcBound.real_zero {G : SFC3.ArcBound.Form 3} {w U D b r x y q u v Q T E : ℤ} {t X Y : ℝ} {L V : List ℤ}
+  (h : SFC3.ArcBound.Chart w U b r x y q u v t X Y) (hd : 0 < D) (hq : 0 < q) (hq' : q ≤ Q) (hu : |u| ≤ q)
+  (hv : |v| ≤ q) (err : |↑D * Y - SFC3.ArcBound.val t V| ≤ ↑E)
+  (out : SFC3.ArcBound.Eval2 G (w * D * U) (w * D * U) (D * (x * U + b)) (D * r) (SFC3.ArcBound.graph U y D V) L)
+  (check : SFC3.ArcBound.Test G (w * D * U) U E Q T L) (dvd : T ∣ SFC3.ArcBound.ev G q u v) :
+  SFC3.ArcBound.ev G q u v = 0
+SFC3.ArcBound.arc_zero {F : SFC3.ArcBound.Form 4} {G : SFC3.ArcBound.Form 3} {c w U D b r x y q u v Q T : ℤ} {t X Y : ℝ}
+  {L V R : List ℤ} (h : SFC3.ArcBound.Chart w U b r x y q u v t X Y) (hd : 0 < D) (hq : 0 < q) (hq' : q ≤ Q)
+  (hu : |u| ≤ q) (hv : |v| ≤ q) (root : SFC3.ArcBound.ev (SFC3.ArcBound.quartic c F) 1 X Y = 0)
+  (hm : 0 < SFC3.ArcBound.margin F c D V)
+  (res : SFC3.ArcBound.Eval2 (SFC3.ArcBound.quartic c F) U D b r (SFC3.ArcBound.poly V) R)
+  (out : SFC3.ArcBound.Eval2 G (w * D * U) (w * D * U) (D * (x * U + b)) (D * r) (SFC3.ArcBound.graph U y D V) L)
+  (check : SFC3.ArcBound.Test G (w * D * U) U (SFC3.ArcBound.residual F c D U V R) Q T L)
+  (dvd : T ∣ SFC3.ArcBound.ev G q u v) : SFC3.ArcBound.ev G q u v = 0
+SFC3.ArcBound.integer_chart {F : SFC3.ArcBound.Form 4} {c w U b r x y q u v : ℤ} (hw : 0 < w) (hU : 0 < U) (hr : 0 < r)
+  (inside : |b| + r ≤ U) (hq : 0 < q) (band : |U * SFC3.ArcBound.localNum w u q x - b * q| ≤ r * q)
+  (vert : |SFC3.ArcBound.localNum w v q y| ≤ q)
+  (root :
+    SFC3.ArcBound.ev (SFC3.ArcBound.quartic c F) q (SFC3.ArcBound.localNum w u q x) (SFC3.ArcBound.localNum w v q y) =
+      0) :
+  ∃ t X Y, SFC3.ArcBound.Chart w U b r x y q u v t X Y ∧ SFC3.ArcBound.ev (SFC3.ArcBound.quartic c F) 1 X Y = 0
+SFC3.ArcBound.integer_zero {F : SFC3.ArcBound.Form 4} {G : SFC3.ArcBound.Form 3} {c w U D b r x y q u v Q T : ℤ}
+  {L V R : List ℤ} (hw : 0 < w) (hU : 0 < U) (hr : 0 < r) (inside : |b| + r ≤ U) (hd : 0 < D) (hq : 0 < q) (hq' : q ≤ Q)
+  (hu : |u| ≤ q) (hv : |v| ≤ q) (band : |U * SFC3.ArcBound.localNum w u q x - b * q| ≤ r * q)
+  (vert : |SFC3.ArcBound.localNum w v q y| ≤ q)
+  (root :
+    SFC3.ArcBound.ev (SFC3.ArcBound.quartic c F) q (SFC3.ArcBound.localNum w u q x) (SFC3.ArcBound.localNum w v q y) =
+      0)
+  (hm : 0 < SFC3.ArcBound.margin F c D V)
+  (res : SFC3.ArcBound.Eval2 (SFC3.ArcBound.quartic c F) U D b r (SFC3.ArcBound.poly V) R)
+  (out : SFC3.ArcBound.Eval2 G (w * D * U) (w * D * U) (D * (x * U + b)) (D * r) (SFC3.ArcBound.graph U y D V) L)
+  (check : SFC3.ArcBound.Test G (w * D * U) U (SFC3.ArcBound.residual F c D U V R) Q T L)
+  (dvd : T ∣ SFC3.ArcBound.ev G q u v) : SFC3.ArcBound.ev G q u v = 0
+'SFC3.ArcBound.norm_nonneg' depends on axioms: [propext, Quot.sound]
+'SFC3.ArcBound.basis_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.ArcBound.series_put' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.ArcBound.series_sweep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.ArcBound.series_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.ArcBound.val_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.ArcBound.val_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.ArcBound.cheb_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.ArcBound.bound_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.ArcBound.sup12_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.ArcBound.ev_cons' depends on axioms: [propext]
+'SFC3.ArcBound.ev_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.ArcBound.scale' depends on axioms: [propext]
+'SFC3.ArcBound.cleared_eval' depends on axioms: [propext, Quot.sound]
+'SFC3.ArcBound.cleared_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.ArcBound.pow_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.ArcBound.Term.error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.ArcBound.form_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.ArcBound.weight_diag' depends on axioms: [propext, Quot.sound]
+'SFC3.ArcBound.cubic_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.ArcBound.scaled_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.ArcBound.point_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.ArcBound.small_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.ArcBound.dvd_zero_of_small' depends on axioms: [propext, Quot.sound]
+'SFC3.ArcBound.ceiling_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.ArcBound.quartic_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.ArcBound.residual_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.ArcBound.residual_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.ArcBound.realize_C' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.ArcBound.realize_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.ArcBound.realize_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.ArcBound.cleared_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.ArcBound.Eval2.spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.ArcBound.graph_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.ArcBound.scaled_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.ArcBound.Chart.horizontal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.ArcBound.real_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.ArcBound.arc_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.ArcBound.integer_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.ArcBound.integer_zero' depends on axioms: [propext, Classical.choice, Quot.sound]

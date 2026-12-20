@@ -1,0 +1,93 @@
+structure SFC3.ShortBasis.Data (σ U V S T X Y x y D g : ℝ) : Prop
+number of parameters: 11
+fields:
+  SFC3.ShortBasis.Data.det : |U * T - V * S| = D
+  SFC3.ShortBasis.Data.g_pos : 0 < g
+  SFC3.ShortBasis.Data.large : 5 * g ^ 2 ≤ D
+  SFC3.ShortBasis.Data.short : 4 * (U ^ 2 + V ^ 2) ≤ 5 * D
+  SFC3.ShortBasis.Data.y_ge : 1 ≤ y
+  SFC3.ShortBasis.Data.targetX : X = x * U + y * S
+  SFC3.ShortBasis.Data.targetY : Y = x * V + y * T
+  SFC3.ShortBasis.Data.value : |ShortBasis.F σ X Y| = g * D
+constructor:
+  SFC3.ShortBasis.Data.mk {σ U V S T X Y x y D g : ℝ} (det : |U * T - V * S| = D) (g_pos : 0 < g)
+    (large : 5 * g ^ 2 ≤ D) (short : 4 * (U ^ 2 + V ^ 2) ≤ 5 * D) (y_ge : 1 ≤ y) (targetX : X = x * U + y * S)
+    (targetY : Y = x * V + y * T) (value : |ShortBasis.F σ X Y| = g * D) : ShortBasis.Data σ U V S T X Y x y D g
+def SFC3.ShortBasis.F : ℝ → ℝ → ℝ → ℝ :=
+fun σ X Y => X ^ 3 + σ * 3 * X * Y ^ 2
+def SFC3.Bands.H : ℝ → ℝ → ℝ → ℝ :=
+fun σ X Y => Y ^ 2 - σ * X ^ 2
+structure SFC3.Bands.Interval (K s r : ℝ) : Prop
+number of parameters: 3
+fields:
+  SFC3.Bands.Interval.scale : 2 ≤ K
+  SFC3.Bands.Interval.lower : 1 ≤ s
+  SFC3.Bands.Interval.size : 2 * r ≤ K * s ^ 2
+constructor:
+  SFC3.Bands.Interval.mk {K s r : ℝ} (scale : 2 ≤ K) (lower : 1 ≤ s) (size : 2 * r ≤ K * s ^ 2) : Interval K s r
+structure SFC3.Bands.Witness (α r : ℝ) (a b : ℤ) : Prop
+number of parameters: 4
+fields:
+  SFC3.Bands.Witness.pos : 0 < b
+  SFC3.Bands.Witness.bound : ↑b ≤ 2 * r
+  SFC3.Bands.Witness.err : 2 * r * |↑b * α - ↑a| ≤ 1
+constructor:
+  SFC3.Bands.Witness.mk {α r : ℝ} {a b : ℤ} (pos : 0 < b) (bound : ↑b ≤ 2 * r) (err : 2 * r * |↑b * α - ↑a| ≤ 1) :
+    Witness α r a b
+def SFC3.Bands.CoversRoots : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Finset (ℤ × ℤ) → Prop :=
+fun σ U V S T r L =>
+  ∀ (α : ℝ), ShortBasis.F σ (U * α + S) (V * α + T) = 0 → ∃ z ∈ L, Witness α r z.1 z.2 ∧ z.1.gcd z.2 = 1
+SFC3.Bands.area_bound {σ U V S T X Y x y D g R : ℝ} (h : ShortBasis.Data σ U V S T X Y x y D g)
+  (hn : R ^ 2 = X ^ 2 + Y ^ 2) : 4 * y ^ 2 * D ≤ 5 * R ^ 2
+SFC3.Bands.radius_bound {σ U V S T X Y x y D g R K : ℝ} (h : ShortBasis.Data σ U V S T X Y x y D g) (hr : 0 ≤ R)
+  (hn : R ^ 2 = X ^ 2 + Y ^ 2) (hk : 5 * K ^ 2 * g ^ 2 ≤ 4 * D) : K * g * y ≤ R
+SFC3.Bands.projection {σ U V S T X Y x y D g R : ℝ} (h : ShortBasis.Data σ U V S T X Y x y D g) (hr : 0 ≤ R)
+  (hn : R ^ 2 = X ^ 2 + Y ^ 2) (hs : ShortBasis.Sector σ X R) : 2 * y * R * |X| < g * |U|
+SFC3.Bands.oriented_rate {σ U V S T X Y x y D g R K : ℝ} (h : ShortBasis.Data σ U V S T X Y x y D g) (hr : 0 ≤ R)
+  (hn : R ^ 2 = X ^ 2 + Y ^ 2) (hs : ShortBasis.Sector σ X R) (hk : 5 * K ^ 2 * g ^ 2 ≤ 4 * D) :
+  ShortBasis.F σ (U * (-S / U) + S) (V * (-S / U) + T) = 0 ∧ 2 * K * y ^ 3 * |x / y - -S / U| < 1
+SFC3.Bands.cubic_rate {σ U V S T X Y x y D g K : ℝ} (h : ShortBasis.Data σ U V S T X Y x y D g) (hs : σ = 1 ∨ σ = -1)
+  (hk : 5 * K ^ 2 * g ^ 2 ≤ 4 * D) : ∃ α, ShortBasis.F σ (U * α + S) (V * α + T) = 0 ∧ 2 * K * y ^ 3 * |x / y - α| < 1
+SFC3.Bands.hessian_bounds {σ U V S T X Y x y D g : ℝ} (h : ShortBasis.Data σ U V S T X Y x y D g)
+  (hs : σ = 1 ∨ σ = -1) : 7 * (X ^ 2 + Y ^ 2) < 8 * H σ X Y ∧ 7 * y ^ 2 * D < 10 * H σ X Y
+SFC3.Bands.cross_bound {K s r α x y a b : ℝ} (h : Interval K s r) (hs : s ≤ y) (hr : y ≤ r) (hb : 0 < b)
+  (hb' : b ≤ 2 * r) (hw : 2 * r * |b * α - a| ≤ 1) (hx : 2 * K * y ^ 3 * |x / y - α| < 1) : |b * x - a * y| < 1
+SFC3.Bands.cross_eq {K s r α : ℝ} {x y a b : ℤ} (h : Interval K s r) (hs : s ≤ ↑y) (hr : ↑y ≤ r) (hw : Witness α r a b)
+  (hx : 2 * K * ↑y ^ 3 * |↑x / ↑y - α| < 1) : b * x = a * y
+SFC3.Bands.primitive_eq {x y a b : ℤ} (hy : 0 < y) (hb : 0 < b) (hc : x.gcd y = 1) (ha : a.gcd b = 1)
+  (he : b * x = a * y) : x = a ∧ y = b
+SFC3.Bands.witness_eq {K s r α : ℝ} {x y a b : ℤ} (h : Interval K s r) (hs : s ≤ ↑y) (hr : ↑y ≤ r)
+  (hw : Witness α r a b) (hx : 2 * K * ↑y ^ 3 * |↑x / ↑y - α| < 1) (hc : x.gcd y = 1) (ha : a.gcd b = 1) : x = a ∧ y = b
+SFC3.Bands.root_and_witness {σ U V S T X Y D g K s r : ℝ} {x y : ℤ} (h : ShortBasis.Data σ U V S T X Y (↑x) (↑y) D g)
+  (hsign : σ = 1 ∨ σ = -1) (hk : 5 * K ^ 2 * g ^ 2 ≤ 4 * D) (band : Interval K s r) (hs : s ≤ ↑y) (hr : ↑y ≤ r) :
+  ∃ α,
+    ShortBasis.F σ (U * α + S) (V * α + T) = 0 ∧
+      2 * K * ↑y ^ 3 * |↑x / ↑y - α| < 1 ∧
+        ∀ (a b : ℤ), Witness α r a b → b * x = a * y ∧ (x.gcd y = 1 → a.gcd b = 1 → x = a ∧ y = b)
+SFC3.Bands.band_cover {σ U V S T X Y D g K s r : ℝ} {x y : ℤ} {L : Finset (ℤ × ℤ)}
+  (h : ShortBasis.Data σ U V S T X Y (↑x) (↑y) D g) (hsign : σ = 1 ∨ σ = -1) (hk : 5 * K ^ 2 * g ^ 2 ≤ 4 * D)
+  (band : Interval K s r) (hs : s ≤ ↑y) (hr : ↑y ≤ r) (hc : x.gcd y = 1) (cover : CoversRoots σ U V S T r L) :
+  (x, y) ∈ L ∧ 7 * ↑y ^ 2 * D < 10 * H σ X Y
+SFC3.Bands.witness_exists (α r : ℝ) (hr : 1 ≤ r) : ∃ a b, Witness α r a b ∧ a.gcd b = 1
+SFC3.Bands.one_pair_per_root {α K s r : ℝ} (h : Interval K s r) (hsr : s ≤ r) :
+  ∃ a b,
+    Witness α r a b ∧
+      a.gcd b = 1 ∧ ∀ (x y : ℤ), s ≤ ↑y → ↑y ≤ r → x.gcd y = 1 → 2 * K * ↑y ^ 3 * |↑x / ↑y - α| < 1 → x = a ∧ y = b
+'SFC3.ShortBasis.oriented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.ShortBasis.angle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.ShortBasis.value_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Real.exists_rat_abs_sub_le_and_den_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Bands.area_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Bands.radius_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Bands.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Bands.oriented_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Bands.cubic_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Bands.hessian_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Bands.cross_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Bands.cross_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Bands.primitive_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Bands.witness_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Bands.root_and_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Bands.band_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Bands.witness_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Bands.one_pair_per_root' depends on axioms: [propext, Classical.choice, Quot.sound]

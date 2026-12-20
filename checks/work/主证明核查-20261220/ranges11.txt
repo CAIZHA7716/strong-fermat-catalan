@@ -1,0 +1,16 @@
+A B C D K U V W 416 208 108329 84563435 28721115 65065 84509270 29324366721
+At2 expression bits <= 15 available 31
+At3 expression bits <= 28 available 31
+BC, AC bits <= 26 available 31
+widened ABC bits <= 34 available 63
+D progressions bits <= 50 available 63
+disc check bits <= 54 available 63
+reduction prior to square bits <= 51 available 63
+reduction squared bits <= 107 available 127
+direction and final shear bits <= 90 available 127
+last modular step bits <= 109 available 127
+mod 100003 bits <= 36 available 63
+individual Q upper bits <= 35 available 64
+Small left bits <= 79 available 128
+Small right bits <= 122 available 128
+PASS size inequalities. Variable bit checks in Steps.Move and Lift are in the paper argument.

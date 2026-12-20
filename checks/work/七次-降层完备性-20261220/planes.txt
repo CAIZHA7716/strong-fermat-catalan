@@ -1,0 +1,15 @@
+excluded 2 + -382205952 [] {2: 12, 4: 24, 8: 24, 16: 24, 32: 24}
+excluded 3 - 705277476864 [] {2: 12}
+excluded 4 - 11943936 [] {2: 12}
+excluded 5 - 764411904 [] {2: 12, 4: 24}
+excluded 6 - 11943936 [] {2: 12}
+excluded 7 - 967458816 [] {2: 12}
+chart 4 det 4 factor 16 I -27 orders [0, 0, 0] d,n 1 6
+chart 5 det 972 factor -157464 I -24 orders [3, 2, 0] d,n 72 864
+chart 6 det 9 factor -27 I 144 orders [2, 1, 0] d,n -12 144
+chart 7 det 8 factor 32 I -432 orders [2, 0, 0] d,n 4 48
+chart 8 det 4 factor 8 I -216 orders [3, 0, 0] d,n 8 96
+chart 9 det 12 factor 72 I -216 orders [3, 0, 0] d,n 8 96
+chart 10 det 864 factor 746496 I -54 orders [-1, 0, 0] d,n 1/2 3
+point rows 20 hits 6 solutions [(3, -2, 1), (71, -17, 2), (2213459, 1414, 65), (15312283, 9262, 113), (21063928, -76271, 17)]
+PASS six exclusions, seven direct changes, signed scales and recovery

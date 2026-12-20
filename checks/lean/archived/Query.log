@@ -1,0 +1,60 @@
+Lean exit code 0
+def SFC5.Spectral : ℤ → Prop :=
+fun k =>
+  ∀ (x y b : ℤ), x ≠ 0 → y ≠ 0 → 0 < b → IsCoprime x y → x ^ 5 - y ^ 5 = k * b ^ 2 → SFC5.Compare (x ^ 5) (-y ^ 5)
+def SFC5.Directed : ℤ → ℤ → Prop :=
+fun s t =>
+  SFC5.TwoBounds (s ^ 5) (8 * t ^ 5) SFC5.price (SFC5.price - 2.333 * Real.log 2) ∧
+    (¬2 ∣ t →
+      ¬3 ∣ s →
+        ¬3 ∣ t →
+          SFC5.TwoBounds (s ^ 5) (8 * t ^ 5) (SFC5.price - 0.372 * Real.log 3)
+            (SFC5.price - 0.372 * Real.log 3 - 2.908 * Real.log 2))
+def SFC5.Joint.Both : Prop :=
+∀ (s t b : ℤ), s ≠ 0 → t ≠ 0 → 0 < b → IsCoprime s t → ¬2 ∣ s → b ^ 2 = s ^ 5 + 8 * t ^ 5 → SFC5.Directed s t
+def SFC5.QuinticLift : Prop :=
+∀ (s t b : ℤ),
+  s ≠ 0 → t ≠ 0 → 0 < b → IsCoprime s t → ¬2 ∣ s → b ^ 2 = s ^ 5 + 8 * t ^ 5 → ∃ j v, SFC5.equation j v = SFC5.line s t
+def SFC5.Joint.Loc : Bool → ℤ → ℤ → ℕ → Prop :=
+fun j x y p =>
+  ∃ a b d e g s t,
+    IsCoprime s t ∧
+      have A := a ^ 2 + 4 * b * g + 4 * d * e;
+      have B := 2 * a * b + 4 * d * g + 2 * e ^ 2;
+      have C := 2 * a * d + b ^ 2 + 4 * e * g;
+      have D := 2 * a * e + 2 * b * d + 2 * g ^ 2;
+      have E := 2 * a * g + 2 * b * e + d ^ 2;
+      if j = true then
+        -A + 2 * D + 2 * C = s ∧
+          -B + 2 * E + 2 * D = 0 ∧
+            -C + A + 2 * E = 0 ∧
+              -D + B + A = t ∧
+                -E + C + B = 0 ∧
+                  -(2 * a + 3 * b + d) + 6 * (e + g) = 1440 * ↑x ∧ 2 * a + 3 * b + d + 2 * (e + g) = 288 * ↑y
+      else A = s ∧ B = 0 ∧ C = 0 ∧ D = t ∧ E = 0 ∧ d = 40 * ↑x ∧ d + 5 * g = 80 * ↑y
+def SFC5.Joint.Finite : Prop :=
+∀ (j : Bool) (x y : ℤ),
+  SFC5.smallBox j x y →
+    (∀ (p : ℕ), Nat.Prime p → 7 ≤ p → p ≤ SFC5.Joint.stop j → SFC5.Joint.Loc j x y p) → SFC5.Joint.special j x y
+def SFC5.smallBox : Bool → ℤ → ℤ → Prop :=
+fun j x y => if j = true then |x| ≤ 547 ∧ |y| ≤ 1667 else |x| ≤ 1568 ∧ |y| ≤ 3073
+SFC5.predecessor {x : ℚ} (hx : SFC5.Good x) (hn : x ≠ 1) :
+  ∃ t r, SFC5.Good t ∧ SFC5.Parent t r ∧ SFC5.Double x r ∧ SFC5.H t ^ 4 ≤ 3000 * SFC5.H x
+SFC5.exact_table {x : ℚ} : x ∈ SFC5.values ↔ SFC5.Good x ∧ SFC5.H x < 2 ^ 68
+SFC5.Gauss.plus {a c b : ℕ} (ha : 0 < a) (hb : 0 < b) (hc : b.Coprime c) (he : a ^ 2 + b ^ 4 = c ^ 5) : False
+SFC5.joint_box {s t : ℤ} {v : SFC5.Coeff} {j : Bool} (hs : s ≠ 0) (ht : t ≠ 0) (hd : SFC5.Directed s t) (ho : ¬2 ∣ s)
+  (hc : IsCoprime s t) (he : SFC5.equation j v = SFC5.line s t) :
+  ∃ x y, SFC5.nx j v = SFC5.dx j * x ∧ SFC5.ny j v = SFC5.dy j * y ∧ SFC5.smallBox j x y
+SFC5.equal_of_comparison (h : SFC5.Spectral 1) : FC.Papers.DarmonMerel
+SFC5.Joint.bruin_of_comparison (h : SFC5.Spectral 2) (sp : SFC5.Joint.Both) (lift : SFC5.QuinticLift)
+  (fin : SFC5.Joint.Finite) : FC.Papers.Bruin
+SFC5.Joint.strong (s : SFC5.CubicRows) (ht : SFC3.Route.Tail) (mixed : SFC3.Route.Mixed)
+  (noSquare : SFC3.Route.NoSquare) (h1 : SFC5.Spectral 1) (h2 : SFC5.Spectral 2) (sp : SFC5.Joint.Both)
+  (lift : SFC5.QuinticLift) (fin : SFC5.Joint.Finite) : FC.Strong
+'SFC5.predecessor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC5.exact_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC5.Gauss.plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC5.joint_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC5.equal_of_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC5.Joint.bruin_of_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC5.Joint.strong' depends on axioms: [propext, Classical.choice, Quot.sound]

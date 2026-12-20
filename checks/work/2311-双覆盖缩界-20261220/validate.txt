@@ -1,0 +1,4 @@
+PASS new 10657 residue cells
+PASS old 10657 residue cells
+baseline [76250196192, 639426076, 13596611411] new [16345827054, 173255181, 2588643386] retained fraction 0.19038886
+PASS baseline raw and post-cap counts vs original complete sweep 76250196192 13596611411

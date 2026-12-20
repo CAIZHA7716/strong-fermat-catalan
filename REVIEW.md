@@ -1,49 +1,48 @@
-# How to check the claims
+# How to check the 20 December manuscript
 
-[Overview](README.md) · [Paper](review/ATG-Fermat.pdf) · [Rebuild instructions](review/README.md)
+[Overview](README.md) · [Paper](paper/ATG-Fermat-20261220.pdf) · [Reading guide in Chinese](paper/ATG-Fermat-20261220-guide.zh-CN.md) · [Release](https://github.com/CAIZHA7716/strong-fermat-catalan/releases/tag/2026-12-20)
 
-Two parts most need independent mathematical scrutiny. First, check the geometric input of Section 3 against the cited manuscripts and the formal types. Second, check the derivation of the height cutoffs and the completeness of the descents in Sections 10–12. Neither task can be settled by rerunning a numerical search.
+For this manuscript use `paper/` and `checks/`. The older `review/` tree is retained for readers following links to [the first public manuscript](https://github.com/CAIZHA7716/strong-fermat-catalan/tree/draft-5).
 
-## What is formalized?
+## Choose a starting point
 
-| Claim | Lean entry point | What remains as input |
-|---|---|---|
-| Theorem 1.1(i), the ten triples | [FC.strong_common](review/bridge/OpenAIUniform.lean#L139-L142) | Geometry, the modular implication and seven restricted small-exponent results |
-| Proposition 8.2, a prime divisor at least 13 | [FC.UniformReduction.prime_exact](review/bridge/OpenAIUniform.lean#L65-L90) and the following lemmas | Geometry and the modular implication |
-| Theorem 1.4, fifth-power bases whose positive prime orders are at least three | [FCBridge.Dense.mixed](review/bridge/OpenAIFifth.lean#L27-L37) | Geometry only |
-| Theorem 1.7, bounded descent for powerful bases | [FCBridge.Dense.short](review/bridge/OpenAIDenseFinal.lean#L18-L38) | No geometric or modular premise |
-| Theorem 1.2, uniform multiplicities | [FC.Campana.Inputs.uniform](review/formal/CampanaUniform.lean#L47-L60) | Two comparisons. Section 10 derives them from geometry on paper |
-| Theorem 1.1(ii), alternative descent | [FC.strong_via_descent](review/bridge/OpenAIReview.lean#L14-L17) | Geometry, the modular implication, stronger signed forms of the five remaining cases and [four further propositions](review/formal/CampanaRows.lean#L23-L34) |
+| Question | Paper | Evidence and remaining work |
+| --- | --- | --- |
+| Does the spectral input supply the local data used together? | Sections 2–3 | Read Hypothesis 2.1 and Proposition 2.2, including the order of choices of field, local data, marks and frequencies. Checking the arithmetic does not settle this step. |
+| What gives the twelve-full list? | Sections 4–6 | Check the L36 and A18 estimates, the cubic representatives including the case of zero leading coefficient, and the coverage of the lattices. Sections 6.2 and 6.5 are specific to eleven. |
+| What else does the classification require? | Sections 1, 7–14 and Appendix C | The Beal input, the modular argument at seven, the descents and the other finite checks. The hypotheses of each statement are given separately. |
+| Which applications follow from the signed classification? | Sections 6.7–6.8 and Appendix A.6–A.8 | The support-restricted assertion for powerful denominators and the progression argument use Theorem B. The general bounds, the calculation for $D=-2$ and the primitive-divisor estimate use separate comparisons. |
+| What has been formalized? | Appendix C.2 | Read the hypotheses in the [Lean guide](checks/lean/README.md) and the printed types in [TwelveCosts.log](checks/lean/verified/applications/TwelveCosts.log). |
 
-An implication can have a short axiom list while retaining substantial mathematical hypotheses. Compare the theorem **type** with its printed axiom list. The [common proof](review/evidence/OpenAIUniform.log) requires 27 decisions by compiled evaluation. The [alternative](review/evidence/OpenAIReview.log) adds one. The [bounded descent](review/evidence/OpenAIDenseFinal.log) and [mixed theorem](review/evidence/OpenAIFifth.log) depend only on the three usual Lean foundational axioms. The latter still takes a geometric argument.
+## Reproduce the short checks
 
-## Four checks on the mathematics
-
-1. **Compatible local data, pages 5–8.** The existential quantifier in [the geometric input](review/formal/SignedApplication.lean#L17-L19) precedes the choice of weights. Check that the [local presentation](review/formal/ATGLocalPresentation.lean) and the [global comparison](review/formal/ATGGlobalSupport.lean) can use the same local columns. Section 3 restricts the flag to a unimodular basis over the rational integers.
-2. **The exceptional square class, pages 4 and 17.** In the case $N=|z|^{13}=3u^2$, every positive prime order outside 3 is even and divisible by 13, hence at least 26. Theorem 1.6 then gives $N<2^{260}$ and $|y|^3<2^{288}$. For each candidate the [reference curve and twist](review/formal/LiteratureFNS.lean) must remain fixed across auxiliary primes. The [computation at 13](review/formal/Dual24TraceRun.lean) uses primes up to 401.
-3. **The exceptional primes in the uniform bound, page 23.** For $p\mid R$ with $p\nmid6\nu$ the argument splits at order four. Check $342+1=343$ at $p=7$ and $R=7\cdot19$ before applying the good-prime calculation. At order three the depth can be $3/4$, and the zero-weight allowance is needed.
-4. **Finite reconstruction, pages 26–32.** At height below $2^{13112}$ the [fifth-power descent](review/equal-fifths.py) leaves 124 coordinates. Reconstruction gives only $(1,0,1)$ and $(0,-1,1)$, both with a zero base. For [exponent ten](review/sixty-edwards.py), 27 families over 926 interval leaves represent 3,623,657,472 candidate positions. The modular filters leave 413 positions, the square tests 23, and the final signed triple is $(3,-2,1)$. Check the coverage arguments separately from the counts.
-
-## Reproduce the results
-
-Run from the repository root with Python 3.10 or newer. Do not disable assertions.
+From the repository root with CPython 3.10 or later and assertions enabled, run
 
 ~~~sh
-python -B -X utf8 review/replay_paper.py
-python -B -X utf8 review/replay_paper.py --calculations
+python -B -X utf8 checks/replay.py
 ~~~
 
-The first command checks the inventory, source transformations, import closure and saved dependency reports. The second also runs the exact arithmetic tests. The output should include “Full Edwards replay matched the recorded per-row data.” Neither command invokes Lean.
+This command uses the standard library. It checks [the companion manifest](checks/SHA256SUMS), compares the tables and saved records, and runs [short examples](checks/examples.py). The examples include the passage to the first pair of costs and two cubic witnesses. A matching checksum establishes file identity. It cannot justify a mathematical exclusion.
 
-To rebuild the 632 local, 924 upstream and 10 bridge modules, use the [pinned setup](review/README.md). With Lean 4.36.0 and compiled dependencies in the indicated directory, run
+To repeat numerical estimates, use `python -B -X utf8 checks/replay.py heights`. The [group reference](checks/README.md) gives the dependencies and exact scope of the other commands, including the Windows, PARI/GP and NumPy requirements. In the standalone review ZIP use the same commands from the directory containing `checks/`.
+
+## Check the computational scope
+
+The [rebuild report](paper/ATG-Fermat-20261220-rebuild.json) records the checked files, the PDF comparison, the groups run and the Lean build. The [review ZIP](https://github.com/CAIZHA7716/strong-fermat-catalan/releases/download/2026-12-20/ATG-Fermat-20261220-review.zip) includes 65 program outputs under `replayed/`. The release checks included `sample heights small seven gp pre11 catalogue pre12 blocks11 even`.
+
+- **Eleven.** The release run checked initial counts, the 416 retained binary files and the ledger of 10,326 blocks. The short run caps the first coefficient at 2,000. Rebuilding the discarded forms and all lattice searches requires `full11`. Download [the separate block archive](https://github.com/CAIZHA7716/strong-fermat-catalan/releases/download/2026-12-20/ATG-Fermat-20261220-blocks11.zip) only for `blocks11`.
+- **Twelve-full values.** The release run checked the total of 4,043,640 magnitudes, the aggregate count of 37,794,395 lattices and two prefixes of 100 inputs. The two searches use different orderings and share some arithmetic. Use `full12` to rerun both searches.
+- **Large searches.** The complete runs at eleven and twelve are represented by archived records in this edition. Neither `full11` nor `full12` was part of the release rebuild.
+- **Lean.** The three groups comprise 54, 105 and 10 sources and diagnostic files. The [optional adapter](checks/lean/external/OpenAIBeal.lean) was excluded. The kernel checks conditional implications. For the signed twelve-full result it still needs the estimates `Costs12` and the certificate family `Packets12`.
+
+## Rebuild the document
+
+The [standalone source](paper/ATG-Fermat-20261220.tex) and [checks/paper.tex](checks/paper.tex) are identical. Run pdfLaTeX three times in a writable copy of the source directory, using the following command on each pass.
 
 ~~~sh
-cd review
-python -B -X utf8 replay_paper.py --rebuild --packages .lake/packages --out replay --jobs 1
+pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode ATG-Fermat-20261220.tex
 ~~~
 
-The output directory must be empty for a fresh build. Expect a long run. The program compares the newly reported dependencies with the archived reports. Precompiled proof objects and Mathlib are excluded from this repository.
+The PDF has 95 pages. The rebuild compares layout text, internal destinations, external targets and page renderings at 120 dpi. Metadata can change the binary digest across builds. The [release checksums](https://github.com/CAIZHA7716/strong-fermat-catalan/releases/download/2026-12-20/ATG-Fermat-20261220-SHA256.txt) identify the distributed files. The [repository manifest](SHA256SUMS) covers the tracked files other than itself.
 
-## Reporting a problem
-
-Please identify the draft, theorem or equation, and the precise premise or calculation in question. A small counterexample, a specific mismatch with a cited theorem, or the first failing command and its output is especially useful. Avoid posting credentials, local account names or personal file paths.
+For corrections, please identify the manuscript date, page and statement or command. For a computational discrepancy, include the program version and the first differing output.

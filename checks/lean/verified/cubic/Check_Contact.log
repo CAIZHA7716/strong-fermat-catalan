@@ -1,0 +1,157 @@
+SFC3.Contact.point_origin.{u_1} {A : Type u_1} [CommRing A] (f : SFC3.Contact.Plane A) :
+  SFC3.Contact.point f 0 0 = (f.coeff 0).coeff 0
+SFC3.Contact.slope_derivative.{u_1} {A : Type u_1} [CommRing A] (f : SFC3.Contact.Plane A) :
+  SFC3.Contact.point (Polynomial.derivative f) 0 0 = SFC3.Contact.slope f
+SFC3.Contact.eval_residue.{u_1, u_2} {A : Type u_1} {k : Type u_2} [CommRing A] [CommRing k] (π : A →+* k) {s : A}
+  (hs : π s = 0) (p : Polynomial A) : π (Polynomial.eval s p) = π (p.coeff 0)
+SFC3.Contact.point_residue.{u_1, u_2} {A : Type u_1} {k : Type u_2} [CommRing A] [CommRing k] (π : A →+* k) {s t : A}
+  (hs : π s = 0) (ht : π t = 0) (f : SFC3.Contact.Plane A) : π (SFC3.Contact.point f s t) = π (SFC3.Contact.point f 0 0)
+SFC3.Contact.difference_exists.{u_1} {A : Type u_1} [CommRing A] (f : SFC3.Contact.Plane A) (V : Polynomial A) :
+  ∃ q, SFC3.Contact.Difference f V q
+SFC3.Contact.Difference.eval_at.{u_1} {A : Type u_1} [CommRing A] {V : Polynomial A} {f q : SFC3.Contact.Plane A}
+  (h : SFC3.Contact.Difference f V q) (W : Polynomial A) :
+  Polynomial.eval W f - Polynomial.eval V f = (W - V) * Polynomial.eval W q
+SFC3.Contact.Difference.at_point.{u_1} {A : Type u_1} [CommRing A] {V : Polynomial A} {f q : SFC3.Contact.Plane A}
+  (h : SFC3.Contact.Difference f V q) (s t : A) :
+  SFC3.Contact.point f s t - Polynomial.eval s (Polynomial.eval V f) =
+    (t - Polynomial.eval s V) * SFC3.Contact.point q s t
+SFC3.Contact.Difference.at_graph.{u_1} {A : Type u_1} [CommRing A] {V : Polynomial A} {f q : SFC3.Contact.Plane A}
+  (h : SFC3.Contact.Difference f V q) : Polynomial.eval V q = Polynomial.eval V (Polynomial.derivative f)
+SFC3.Contact.graph_origin.{u_1} {A : Type u_1} [CommRing A] {V : Polynomial A} (hV : V.coeff 0 = 0)
+  (f : SFC3.Contact.Plane A) : (Polynomial.eval V f).coeff 0 = SFC3.Contact.point f 0 0
+SFC3.Contact.Difference.origin.{u_1} {A : Type u_1} [CommRing A] {V : Polynomial A} {f q : SFC3.Contact.Plane A}
+  (h : SFC3.Contact.Difference f V q) (hV : V.coeff 0 = 0) : SFC3.Contact.point q 0 0 = SFC3.Contact.slope f
+SFC3.Contact.eliminate.{u_1, u_2} {A : Type u_1} {k : Type u_2} [CommRing A] [CommRing k] [IsDomain A] [IsDomain k]
+  {π : A →+* k} {s t v a b u w : A} {m : ℕ} (hs : π s = 0) (hu : π u ≠ 0) (hb : π b ≠ 0)
+  (hf : -(s ^ (m + 1) * a) = (t - v) * u) (hg : -(s ^ m * b) = (t - v) * w) : s = 0 ∧ t = v
+SFC3.Contact.unique_factors.{u_1, u_2} {A : Type u_1} {k : Type u_2} [CommRing A] [CommRing k] [IsDomain A] [IsDomain k]
+  {π : A →+* k} {s t : A} {m : ℕ} {f g : SFC3.Contact.Plane A} {V P Q : Polynomial A} (hV : V.coeff 0 = 0)
+  (hd : π (SFC3.Contact.slope f) ≠ 0) (hf : Polynomial.eval V f = Polynomial.X ^ (m + 1) * P)
+  (hg : Polynomial.eval V g = Polynomial.X ^ m * Q) (hq : π (Q.coeff 0) ≠ 0) (hs : π s = 0) (ht : π t = 0)
+  (ef : SFC3.Contact.point f s t = 0) (eg : SFC3.Contact.point g s t = 0) : s = 0 ∧ t = 0
+SFC3.Contact.unique_coeff.{u_1, u_2} {A : Type u_1} {k : Type u_2} [CommRing A] [CommRing k] [IsDomain A] [IsDomain k]
+  {π : A →+* k} {s t : A} {m : ℕ} {f g : SFC3.Contact.Plane A} {V : Polynomial A} (hV : V.coeff 0 = 0)
+  (hd : π (SFC3.Contact.slope f) ≠ 0) (hf : ∀ i ≤ m, (Polynomial.eval V f).coeff i = 0)
+  (hg : ∀ i < m, (Polynomial.eval V g).coeff i = 0) (hq : π ((Polynomial.eval V g).coeff m) ≠ 0) (hs : π s = 0)
+  (ht : π t = 0) (ef : SFC3.Contact.point f s t = 0) (eg : SFC3.Contact.point g s t = 0) : s = 0 ∧ t = 0
+SFC3.Contact.Certificate.iff_origin.{u_1, u_2} {A : Type u_1} {k : Type u_2} [CommRing A] [CommRing k] [IsDomain A]
+  [IsDomain k] {π : A →+* k} {s t : A} {m : ℕ} {f g : SFC3.Contact.Plane A} {V : Polynomial A}
+  (c : SFC3.Contact.Certificate π f g V m) (hs : π s = 0) (ht : π t = 0) :
+  SFC3.Contact.point f s t = 0 ∧ SFC3.Contact.point g s t = 0 ↔ s = 0 ∧ t = 0
+SFC3.Contact.extend_origin.{u_1} {A : Type u_1} [CommRing A] {V : Polynomial A} {n : ℕ} (hV : V.coeff 0 = 0)
+  (hn : 0 < n) (c : A) : (SFC3.Contact.extend V n c).coeff 0 = 0
+SFC3.Contact.correction.{u_1} {A : Type u_1} [CommRing A] (f : SFC3.Contact.Plane A) (V : Polynomial A) (n : ℕ)
+  (c : A) :
+  ∃ q,
+    SFC3.Contact.Difference f V q ∧
+      Polynomial.eval (SFC3.Contact.extend V n c) f =
+        Polynomial.eval V f + Polynomial.X ^ n * (Polynomial.C c * Polynomial.eval (SFC3.Contact.extend V n c) q)
+SFC3.Contact.stable.{u_1} {A : Type u_1} [CommRing A] {n : ℕ} (f : SFC3.Contact.Plane A) (V : Polynomial A) (c : A)
+  {i : ℕ} (hi : i < n) : (Polynomial.eval (SFC3.Contact.extend V n c) f).coeff i = (Polynomial.eval V f).coeff i
+SFC3.Contact.next_coeff.{u_1} {A : Type u_1} [CommRing A] {V : Polynomial A} {n : ℕ} (f : SFC3.Contact.Plane A)
+  (hV : V.coeff 0 = 0) (hn : 0 < n) (c : A) :
+  (Polynomial.eval (SFC3.Contact.extend V n c) f).coeff n = (Polynomial.eval V f).coeff n + c * SFC3.Contact.slope f
+SFC3.Contact.update_iff.{u_1} {A : Type u_1} [CommRing A] {V : Polynomial A} {n : ℕ} (f : SFC3.Contact.Plane A)
+  (hV : V.coeff 0 = 0) (hn : 0 < n) (c : A) :
+  SFC3.Contact.Update f V n c ↔ (Polynomial.eval (SFC3.Contact.extend V n c) f).coeff n = 0
+SFC3.Contact.update_unique.{u_1} {A : Type u_1} [CommRing A] {f : SFC3.Contact.Plane A}
+  (hu : IsUnit (SFC3.Contact.slope f)) (V : Polynomial A) (n : ℕ) : ∃! c, SFC3.Contact.Update f V n c
+SFC3.Contact.Steps.invariant.{u_1} {A : Type u_1} [CommRing A] {f g : SFC3.Contact.Plane A} {V : Polynomial A} {m : ℕ}
+  (h : SFC3.Contact.Steps f g m V) :
+  V.coeff 0 = 0 ∧ (∀ i ≤ m, (Polynomial.eval V f).coeff i = 0) ∧ ∀ i < m, (Polynomial.eval V g).coeff i = 0
+SFC3.Contact.Steps.certify.{u_1, u_2} {A : Type u_1} {k : Type u_2} [CommRing A] [CommRing k] {π : A →+* k}
+  {f g : SFC3.Contact.Plane A} {V : Polynomial A} {m : ℕ} (h : SFC3.Contact.Steps f g m V) (hm : 0 < m)
+  (hd : π (SFC3.Contact.slope f) ≠ 0) (lead : π ((Polynomial.eval V g).coeff m) ≠ 0) :
+  SFC3.Contact.Certificate π f g V m
+SFC3.Contact.order_unique.{u_1, u_2} {A : Type u_1} {k : Type u_2} [CommRing A] [CommRing k] {π : A →+* k}
+  {f g : SFC3.Contact.Plane A} {V : Polynomial A} {m : ℕ} [IsDomain A] [IsDomain k] {s t : A}
+  (h : SFC3.Contact.Steps f g m V) (hm : 0 < m) (hd : π (SFC3.Contact.slope f) ≠ 0)
+  (lead : π ((Polynomial.eval V g).coeff m) ≠ 0) (hs : π s = 0) (ht : π t = 0) :
+  SFC3.Contact.point f s t = 0 ∧ SFC3.Contact.point g s t = 0 ↔ s = 0 ∧ t = 0
+SFC3.Contact.Chart.zero.{u_1} {A : Type u_1} [CommRing A] {f : SFC3.Contact.Plane A} {F : A → A → A → A}
+  {i j l x y z : A} {d : ℕ} (h : SFC3.Contact.Chart F f i j l d) {r : A} (hr : r * x = i) (he : F x y z = 0) :
+  SFC3.Contact.point f (r * y - j) (r * z - l) = 0
+SFC3.Contact.nonzero_pivot.{u_2} {k : Type u_2} [Field k] {a b c r s t : k} (ha : a ≠ 0) (hn : r ≠ 0 ∨ s ≠ 0 ∨ t ≠ 0)
+  (hs : a * s = b * r) (ht : a * t = c * r) : r ≠ 0
+SFC3.Contact.residue_shift.{u_1, u_2} {A : Type u_1} {k : Type u_2} [CommRing A] [Field k] {π : A →+* k} {i j x y r : A}
+  (hx : π x ≠ 0) (hr : r * x = i) (h : π i * π y = π j * π x) : π (r * y - j) = 0
+SFC3.Contact.projective_unique.{u_1, u_2} {A : Type u_1} {k : Type u_2} [CommRing A] [Field k] {π : A →+* k}
+  {f g : SFC3.Contact.Plane A} {V : Polynomial A} {m : ℕ} {F G : A → A → A → A} {i j l x y z : A} {d e : ℕ} [IsDomain A]
+  [IsLocalHom π] (c : SFC3.Contact.Certificate π f g V m) (hF : SFC3.Contact.Chart F f i j l d)
+  (hG : SFC3.Contact.Chart G g i j l e) (hi : π i ≠ 0) (hn : π x ≠ 0 ∨ π y ≠ 0 ∨ π z ≠ 0) (hy : π i * π y = π j * π x)
+  (hz : π i * π z = π l * π x) (ef : F x y z = 0) (eg : G x y z = 0) : ∃ r, ↑r * x = i ∧ ↑r * y = j ∧ ↑r * z = l
+SFC3.Contact.through_residue.{u_2} {k : Type u_2} [Field k] {a b i j x y : k} (ha : a ≠ 0) (ho : i * b = j * a)
+  (hv : x * b = y * a) : i * y = j * x
+SFC3.Contact.section_unique.{u_1, u_2} {A : Type u_1} {k : Type u_2} [CommRing A] [Field k] {π : A →+* k}
+  {f g : SFC3.Contact.Plane A} {V : Polynomial A} {m : ℕ} {F G : A → A → A → A} {i j l x y z : A} {d e : ℕ} [IsDomain A]
+  [IsLocalHom π] {a b c : k} (steps : SFC3.Contact.Steps f g m V) (hm : 0 < m) (hd : π (SFC3.Contact.slope f) ≠ 0)
+  (lead : π ((Polynomial.eval V g).coeff m) ≠ 0) (hF : SFC3.Contact.Chart F f i j l d)
+  (hG : SFC3.Contact.Chart G g i j l e) (hi : π i ≠ 0) (hv : a ≠ 0 ∨ b ≠ 0 ∨ c ≠ 0) (ho : π i * b = π j * a)
+  (ho' : π i * c = π l * a) (hn : π x ≠ 0 ∨ π y ≠ 0 ∨ π z ≠ 0) (hy : π x * b = π y * a) (hz : π x * c = π z * a)
+  (ef : F x y z = 0) (eg : G x y z = 0) : ∃ r, ↑r * x = i ∧ ↑r * y = j ∧ ↑r * z = l
+SFC3.Contact.slope_over.{u_1, u_2} {A : Type u_1} {K : Type u_2} [CommRing A] [Field K] (ι : A →+* K)
+  (f : SFC3.Contact.Plane A) : SFC3.Contact.slope (SFC3.Contact.over ι f) = ι (SFC3.Contact.slope f)
+SFC3.Contact.graph_over.{u_1, u_2} {A : Type u_1} {K : Type u_2} [CommRing A] [Field K] (ι : A →+* K)
+  (g : SFC3.Contact.Plane A) (V : Polynomial A) (n : ℕ) :
+  (Polynomial.eval (Polynomial.map ι V) (SFC3.Contact.over ι g)).coeff n = ι ((Polynomial.eval V g).coeff n)
+SFC3.Contact.extend_over.{u_1, u_2} {A : Type u_1} {K : Type u_2} [CommRing A] [Field K] (ι : A →+* K)
+  (V : Polynomial A) (c : A) (n : ℕ) :
+  Polynomial.map ι (SFC3.Contact.extend V n c) = SFC3.Contact.extend (Polynomial.map ι V) n (ι c)
+SFC3.Contact.update_div.{u_2} {K : Type u_2} [Field K] {W : Polynomial K} {m : ℕ} {h : SFC3.Contact.Plane K} {z : K}
+  (hd : SFC3.Contact.slope h ≠ 0) :
+  SFC3.Contact.Update h W m z ↔ z = -(Polynomial.eval W h).coeff m / SFC3.Contact.slope h
+SFC3.Contact.descend_steps.{u_1, u_2} {A : Type u_1} {K : Type u_2} [CommRing A] [Field K] {ι : A →+* K}
+  {f g : SFC3.Contact.Plane A} {W : Polynomial K} {m : ℕ} (inj : Function.Injective ⇑ι)
+  (hu : IsUnit (SFC3.Contact.slope f)) (h : SFC3.Contact.Steps (SFC3.Contact.over ι f) (SFC3.Contact.over ι g) m W) :
+  ∃ V, SFC3.Contact.Steps f g m V ∧ Polynomial.map ι V = W
+SFC3.Contact.fraction_certificate.{u_1, u_2, u_3} {A : Type u_1} {K : Type u_2} {k : Type u_3} [CommRing A] [Field K]
+  [Field k] {ι : A →+* K} {π : A →+* k} {f g : SFC3.Contact.Plane A} {W : Polynomial K} {m : ℕ} [IsLocalHom π] {u v : A}
+  (inj : Function.Injective ⇑ι) (hd : π (SFC3.Contact.slope f) ≠ 0)
+  (steps : SFC3.Contact.Steps (SFC3.Contact.over ι f) (SFC3.Contact.over ι g) m W) (hm : 0 < m)
+  (ratio : (Polynomial.eval W (SFC3.Contact.over ι g)).coeff m * ι v = ι u) (hu : π u ≠ 0) :
+  ∃ V, SFC3.Contact.Certificate π f g V m ∧ Polynomial.map ι V = W
+SFC3.Contact.fraction_section.{u_1, u_2, u_3} {A : Type u_1} {K : Type u_2} {k : Type u_3} [CommRing A] [Field K]
+  [Field k] {ι : A →+* K} {π : A →+* k} {f g : SFC3.Contact.Plane A} {W : Polynomial K} {m : ℕ} [IsLocalHom π] {u v : A}
+  [IsDomain A] {F G : A → A → A → A} {d e : ℕ} {i j l x y z : A} {a b c : k} (inj : Function.Injective ⇑ι)
+  (hd : π (SFC3.Contact.slope f) ≠ 0) (steps : SFC3.Contact.Steps (SFC3.Contact.over ι f) (SFC3.Contact.over ι g) m W)
+  (hm : 0 < m) (ratio : (Polynomial.eval W (SFC3.Contact.over ι g)).coeff m * ι v = ι u) (hu : π u ≠ 0)
+  (hF : SFC3.Contact.Chart F f i j l d) (hG : SFC3.Contact.Chart G g i j l e) (hi : π i ≠ 0)
+  (hv : a ≠ 0 ∨ b ≠ 0 ∨ c ≠ 0) (ho : π i * b = π j * a) (ho' : π i * c = π l * a) (hn : π x ≠ 0 ∨ π y ≠ 0 ∨ π z ≠ 0)
+  (hy : π x * b = π y * a) (hz : π x * c = π z * a) (ef : F x y z = 0) (eg : G x y z = 0) :
+  ∃ r, r ≠ 0 ∧ r * ι x = ι i ∧ r * ι y = ι j ∧ r * ι z = ι l
+'SFC3.Contact.point_origin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Contact.slope_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Contact.eval_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Contact.point_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Contact.difference_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Contact.Difference.eval_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Contact.Difference.at_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Contact.Difference.at_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Contact.graph_origin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Contact.Difference.origin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Contact.eliminate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Contact.unique_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Contact.unique_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Contact.Certificate.iff_origin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Contact.extend_origin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Contact.correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Contact.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Contact.next_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Contact.update_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Contact.update_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Contact.Steps.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Contact.Steps.certify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Contact.order_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Contact.Chart.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Contact.nonzero_pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Contact.residue_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Contact.projective_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Contact.through_residue' depends on axioms: [propext, Quot.sound]
+'SFC3.Contact.section_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Contact.slope_over' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Contact.graph_over' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Contact.extend_over' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Contact.update_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Contact.descend_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Contact.fraction_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Contact.fraction_section' depends on axioms: [propext, Classical.choice, Quot.sound]

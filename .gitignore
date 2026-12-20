@@ -28,3 +28,13 @@ __pycache__/
 Thumbs.db
 .vscode/
 .idea/
+
+# Optional output from local rechecks and typesetting.
+/checks/replayed/
+/checks/results/
+/checks/lean/build/
+/paper/*.aux
+/paper/*.log
+/paper/*.out
+/paper/*.toc
+*.zip

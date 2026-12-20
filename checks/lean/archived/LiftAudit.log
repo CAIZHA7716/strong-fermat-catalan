@@ -1,0 +1,170 @@
+Lean exit code 0
+def SFC3.Lift.g : ℕ → ℤ :=
+fun p => if p = 3 then 3 else 1
+def SFC3.Lift.F : Cubic ℤ → ℤ → ℤ :=
+fun G t => G.eval 1 t
+def SFC3.Lift.L : Cubic ℤ → ℤ → ℤ :=
+fun G t => G.B + 2 * G.C * t + G.D * t ^ 2
+def SFC3.Lift.slope : Cubic ℤ → ℕ → ℤ → ℤ :=
+fun G p t => 3 / g p * L G t
+structure SFC3.Lift.Initial (G : Cubic ℤ) (p : ℕ) (t : ℤ) : Prop
+number of parameters: 3
+fields:
+  SFC3.Lift.Initial.root : g p * ↑p ∣ F G t
+  SFC3.Lift.Initial.unitH : ¬↑p ∣ G.H 1 t
+constructor:
+  SFC3.Lift.Initial.mk {G : Cubic ℤ} {p : ℕ} {t : ℤ} (root : g p * ↑p ∣ F G t) (unitH : ¬↑p ∣ G.H 1 t) : Initial G p t
+def SFC3.Lift.Inverse : ℕ → ℤ → ℤ → Prop :=
+fun p a v => ∃ w, a * v + ↑p * w = 1
+def SFC3.Lift.digit : ℕ → ℤ → ℤ → ℤ :=
+fun p c v => -c * v % ↑p
+def SFC3.Lift.run : Cubic ℤ → ℕ → ℤ → ℤ → ℕ → ℤ :=
+fun G p t₀ v x => Nat.brecOn x (run._f G p t₀ v)
+structure SFC3.Lift.Level (G : Cubic ℤ) (p k : ℕ) (t₀ t : ℤ) : Prop
+number of parameters: 5
+fields:
+  SFC3.Lift.Level.dir : ↑p ∣ t - t₀
+  SFC3.Lift.Level.root : g p * ↑p ^ k ∣ F G t
+constructor:
+  SFC3.Lift.Level.mk {G : Cubic ℤ} {p k : ℕ} {t₀ t : ℤ} (dir : ↑p ∣ t - t₀) (root : g p * ↑p ^ k ∣ F G t) :
+    Level G p k t₀ t
+def SFC3.Lift.swap : Cubic ℤ → Cubic ℤ :=
+fun G => { A := G.D, B := G.C, C := G.B, D := G.A }
+structure SFC3.Lift.Local (G : Cubic ℤ) (p k : ℕ) (t₀ x y : ℤ) : Prop
+number of parameters: 6
+fields:
+  SFC3.Lift.Local.unitX : ¬↑p ∣ x
+  SFC3.Lift.Local.residue : 0 ≤ t₀ ∧ t₀ < ↑p
+  SFC3.Lift.Local.dir : ↑p ∣ y - x * t₀
+  SFC3.Lift.Local.initial : Initial G p t₀
+  SFC3.Lift.Local.inverse : ∃ v, Inverse p (slope G p t₀) v
+  SFC3.Lift.Local.result : ∀ (v : ℤ),
+      Inverse p (slope G p t₀) v →
+        let t := run G p t₀ v (k - 1);
+        Level G p k t₀ t ∧ ↑p ^ k ∣ y - x * t
+constructor:
+  SFC3.Lift.Local.mk {G : Cubic ℤ} {p k : ℕ} {t₀ x y : ℤ} (unitX : ¬↑p ∣ x) (residue : 0 ≤ t₀ ∧ t₀ < ↑p)
+    (dir : ↑p ∣ y - x * t₀) (initial : Initial G p t₀) (inverse : ∃ v, Inverse p (slope G p t₀) v)
+    (result :
+      ∀ (v : ℤ),
+        Inverse p (slope G p t₀) v →
+          let t := run G p t₀ v (k - 1);
+          Level G p k t₀ t ∧ ↑p ^ k ∣ y - x * t) :
+    Local G p k t₀ x y
+def SFC3.Lift.depth : ℕ → ℕ → ℕ :=
+fun p e => if p = 3 then e - 1 else e
+def SFC3.Lift.modulus : ℕ → ℕ → ℤ :=
+fun p e => ↑p ^ e / g p
+SFC3.Lift.g_pos (p : ℕ) : 0 < g p
+SFC3.Lift.g_dvd (p : ℕ) : g p ∣ ↑p
+SFC3.Lift.g_mul (p : ℕ) : g p * (3 / g p) = 3
+SFC3.Lift.cop {p : ℕ} {x : ℤ} (hp : Nat.Prime p) (hx : ¬↑p ∣ x) : IsCoprime (↑p) x
+SFC3.Lift.factor_unit {p : ℕ} (hp : Nat.Prime p) : ¬↑p ∣ 3 / g p
+SFC3.Lift.hessian (G : Cubic ℤ) (t : ℤ) : G.H 1 t = L G t ^ 2 - F G t * (G.C + G.D * t)
+SFC3.Lift.Initial.unitSlope {G : Cubic ℤ} {p : ℕ} {t : ℤ} (h : Initial G p t) (hp : Nat.Prime p) : ¬↑p ∣ slope G p t
+SFC3.Lift.slope_mod {p : ℕ} {s t : ℤ} (G : Cubic ℤ) (h : ↑p ∣ s - t) : ↑p ∣ slope G p s - slope G p t
+SFC3.Lift.H_mod {p : ℕ} {t x y : ℤ} (G : Cubic ℤ) (h : ↑p ∣ y - x * t) : ↑p ∣ G.H x y - x ^ 2 * G.H 1 t
+SFC3.Lift.expansion (G : Cubic ℤ) (x t r : ℤ) :
+  G.eval x (x * t + r) = x ^ 3 * F G t + 3 * x ^ 2 * L G t * r + 3 * x * (G.C + G.D * t) * r ^ 2 + G.D * r ^ 3
+SFC3.Lift.divided {p : ℕ} (G : Cubic ℤ) (x t : ℤ) {r : ℤ} (hr : ↑p ∣ r) :
+  ∃ w, G.eval x (x * t + r) = x ^ 3 * F G t + g p * r * (x ^ 2 * slope G p t + ↑p * w)
+SFC3.Lift.step_iff {p : ℕ} {t M : ℤ} (G : Cubic ℤ) (hM : 0 < M) (hm : ↑p ∣ M) (hf : g p * M ∣ F G t) (z : ℤ) :
+  g p * M * ↑p ∣ F G (t + M * z) ↔ ↑p ∣ F G t / (g p * M) + slope G p t * z
+SFC3.Lift.line_iff {G : Cubic ℤ} {p k : ℕ} {t x y : ℤ} (hp : Nat.Prime p) (hx : ¬↑p ∣ x) (hdir : ↑p ∣ y - x * t)
+  (hv : IsCoprime (↑p) (slope G p t)) (hf : g p * ↑p ^ k ∣ F G t) : g p * ↑p ^ k ∣ G.eval x y ↔ ↑p ^ k ∣ y - x * t
+SFC3.Lift.inverse_exists {p : ℕ} {a : ℤ} (h : IsCoprime (↑p) a) : ∃ v, Inverse p a v
+SFC3.Lift.Inverse.coprime {p : ℕ} {v a : ℤ} (h : Inverse p a v) : IsCoprime (↑p) a
+SFC3.Lift.Inverse.reuse {G : Cubic ℤ} {p : ℕ} {t t₀ v : ℤ} (h : Inverse p (slope G p t₀) v) (hs : ↑p ∣ t - t₀) :
+  Inverse p (slope G p t) v
+SFC3.Lift.digit_bounds {p : ℕ} (hp : Nat.Prime p) (c v : ℤ) : 0 ≤ digit p c v ∧ digit p c v < ↑p
+SFC3.Lift.linear_iff {p : ℕ} {v a : ℤ} (h : Inverse p a v) (c z : ℤ) : ↑p ∣ c + a * z ↔ ↑p ∣ z - digit p c v
+SFC3.Lift.digit_iff {G : Cubic ℤ} {p : ℕ} {t v M : ℤ} (hM : 0 < M) (hm : ↑p ∣ M) (hf : g p * M ∣ F G t)
+  (hi : Inverse p (slope G p t) v) (z : ℤ) : g p * M * ↑p ∣ F G (t + M * z) ↔ ↑p ∣ z - digit p (F G t / (g p * M)) v
+SFC3.Lift.next_unique {G : Cubic ℤ} {p : ℕ} {t v M : ℤ} (hp : Nat.Prime p) (hM : 0 < M) (hm : ↑p ∣ M)
+  (hf : g p * M ∣ F G t) (hi : Inverse p (slope G p t) v) : ∃! z, (0 ≤ z ∧ z < ↑p) ∧ g p * M * ↑p ∣ F G (t + M * z)
+SFC3.Lift.run_level {G : Cubic ℤ} {p : ℕ} {t₀ v : ℤ} (hp : Nat.Prime p) (h : Initial G p t₀)
+  (hi : Inverse p (slope G p t₀) v) (n : ℕ) : Level G p (n + 1) t₀ (run G p t₀ v n)
+SFC3.Lift.Level.iff_mod {G : Cubic ℤ} {p k : ℕ} {t t₀ s : ℤ} (hp : Nat.Prime p) (h : Initial G p t₀)
+  (ht : Level G p k t₀ t) (hs : ↑p ∣ s - t₀) : g p * ↑p ^ k ∣ F G s ↔ ↑p ^ k ∣ s - t
+SFC3.Lift.lift_unique {G : Cubic ℤ} {p k : ℕ} {t₀ : ℤ} (hp : Nat.Prime p) (h : Initial G p t₀) (hk : 1 ≤ k) :
+  ∃ v,
+    Inverse p (slope G p t₀) v ∧
+      have t := run G p t₀ v (k - 1);
+      Level G p k t₀ t ∧ ∀ (s : ℤ), ↑p ∣ s - t₀ → (g p * ↑p ^ k ∣ F G s ↔ ↑p ^ k ∣ s - t)
+SFC3.Lift.first_test {G : Cubic ℤ} {p : ℕ} {t₀ x y : ℤ} (hp : Nat.Prime p) (hx : ¬↑p ∣ x) (hdir : ↑p ∣ y - x * t₀) :
+  g p * ↑p ∣ G.eval x y ↔ g p * ↑p ∣ F G t₀
+SFC3.Lift.initial_of_vector {G : Cubic ℤ} {p k : ℕ} {t₀ x y : ℤ} (hp : Nat.Prime p) (hk : 1 ≤ k) (hx : ¬↑p ∣ x)
+  (hdir : ↑p ∣ y - x * t₀) (hf : g p * ↑p ^ k ∣ G.eval x y) (hh : ¬↑p ∣ G.H x y) : Initial G p t₀
+SFC3.Lift.line_of_level {G : Cubic ℤ} {p k : ℕ} {t t₀ x y : ℤ} (hp : Nat.Prime p) (hx : ¬↑p ∣ x)
+  (hdir : ↑p ∣ y - x * t₀) (h : Initial G p t₀) (hl : Level G p k t₀ t) : g p * ↑p ^ k ∣ G.eval x y ↔ ↑p ^ k ∣ y - x * t
+SFC3.Lift.vector_run {G : Cubic ℤ} {p k : ℕ} {t₀ x y v : ℤ} (hp : Nat.Prime p) (hk : 1 ≤ k) (hx : ¬↑p ∣ x)
+  (hdir : ↑p ∣ y - x * t₀) (h : Initial G p t₀) (hi : Inverse p (slope G p t₀) v) :
+  have t := run G p t₀ v (k - 1);
+  Level G p k t₀ t ∧ (g p * ↑p ^ k ∣ G.eval x y ↔ ↑p ^ k ∣ y - x * t)
+SFC3.Lift.first_residue {p : ℕ} {x : ℤ} (hp : Nat.Prime p) (hx : ¬↑p ∣ x) (y : ℤ) :
+  ∃ t₀, 0 ≤ t₀ ∧ t₀ < ↑p ∧ ↑p ∣ y - x * t₀
+SFC3.Lift.swap_eval (G : Cubic ℤ) (x y : ℤ) : (swap G).eval y x = G.eval x y
+SFC3.Lift.swap_H (G : Cubic ℤ) (x y : ℤ) : (swap G).H y x = G.H x y
+SFC3.Lift.local_of_vector {G : Cubic ℤ} {p k : ℕ} {t₀ x y : ℤ} (hp : Nat.Prime p) (hk : 1 ≤ k) (hx : ¬↑p ∣ x)
+  (hr : 0 ≤ t₀ ∧ t₀ < ↑p) (hdir : ↑p ∣ y - x * t₀) (hf : g p * ↑p ^ k ∣ G.eval x y) (hh : ¬↑p ∣ G.H x y) :
+  Local G p k t₀ x y
+SFC3.Lift.local_cover {G : Cubic ℤ} {p k : ℕ} {x y : ℤ} (hp : Nat.Prime p) (hk : 1 ≤ k) (hf : g p * ↑p ^ k ∣ G.eval x y)
+  (hh : ¬↑p ∣ G.H x y) : (∃ t₀, Local G p k t₀ x y) ∨ ↑p ∣ x ∧ Local (swap G) p k 0 y x
+SFC3.Lift.run_bounds {G : Cubic ℤ} {p : ℕ} {t₀ v : ℤ} (hp : Nat.Prime p) (hr : 0 ≤ t₀ ∧ t₀ < ↑p) (n : ℕ) :
+  0 ≤ run G p t₀ v n ∧ run G p t₀ v n < ↑p ^ (n + 1)
+SFC3.Lift.depth_spec {p e : ℕ} (he : 1 ≤ e) (h3 : p = 3 → 2 ≤ e) :
+  1 ≤ depth p e ∧ g p * ↑p ^ depth p e = ↑p ^ e ∧ modulus p e = ↑p ^ depth p e
+SFC3.Lift.Local.output {G : Cubic ℤ} {p e : ℕ} {t₀ x y v : ℤ} (hp : Nat.Prime p) (he : 1 ≤ e) (h3 : p = 3 → 2 ≤ e)
+  (h : Local G p (depth p e) t₀ x y) (hi : Inverse p (slope G p t₀) v) :
+  have t := run G p t₀ v (depth p e - 1);
+  (0 ≤ t ∧ t < modulus p e) ∧ ↑p ^ e ∣ F G t ∧ modulus p e ∣ y - x * t
+SFC3.Lift.local_rows {G : Cubic ℤ} {p e : ℕ} {x y : ℤ} (hp : Nat.Prime p) (he : 1 ≤ e) (h3 : p = 3 → 2 ≤ e)
+  (hf : ↑p ^ e ∣ G.eval x y) (hh : ¬↑p ∣ G.H x y) :
+  (∃ t₀,
+      Local G p (depth p e) t₀ x y ∧
+        ∀ (v : ℤ),
+          Inverse p (slope G p t₀) v →
+            have t := run G p t₀ v (depth p e - 1);
+            (0 ≤ t ∧ t < modulus p e) ∧ ↑p ^ e ∣ G.eval 1 t ∧ modulus p e ∣ t * x + -1 * y) ∨
+    ↑p ∣ x ∧
+      Local (swap G) p (depth p e) 0 y x ∧
+        ∀ (v : ℤ),
+          Inverse p (slope (swap G) p 0) v →
+            have t := run (swap G) p 0 v (depth p e - 1);
+            (0 ≤ t ∧ t < modulus p e) ∧ ↑p ^ e ∣ G.eval t 1 ∧ modulus p e ∣ 1 * x + -t * y
+'SFC3.Lift.g_pos' does not depend on any axioms
+'SFC3.Lift.g_dvd' depends on axioms: [propext]
+'SFC3.Lift.g_mul' does not depend on any axioms
+'SFC3.Lift.cop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Lift.factor_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Lift.hessian' depends on axioms: [propext, Quot.sound]
+'SFC3.Lift.Initial.unitSlope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Lift.slope_mod' depends on axioms: [propext, Quot.sound]
+'SFC3.Lift.H_mod' depends on axioms: [propext, Quot.sound]
+'SFC3.Lift.expansion' depends on axioms: [propext]
+'SFC3.Lift.divided' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Lift.step_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Lift.line_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Lift.inverse_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Lift.Inverse.coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Lift.Inverse.reuse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Lift.digit_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Lift.linear_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Lift.digit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Lift.next_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Lift.run_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Lift.Level.iff_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Lift.lift_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Lift.first_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Lift.initial_of_vector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Lift.line_of_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Lift.vector_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Lift.first_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Lift.swap_eval' depends on axioms: [propext]
+'SFC3.Lift.swap_H' depends on axioms: [propext, Quot.sound]
+'SFC3.Lift.local_of_vector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Lift.local_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Lift.run_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Lift.depth_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Lift.Local.output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Lift.local_rows' depends on axioms: [propext, Classical.choice, Quot.sound]

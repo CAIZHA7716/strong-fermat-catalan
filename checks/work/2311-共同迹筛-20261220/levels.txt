@@ -1,0 +1,31 @@
+27 1 1 good IV* (0, -1, 0, 5, 0, -7)
+54 2 1 mult IV* (3, -1, -3, -4, 0, 2)
+54 2 -3 mult II (-3, -1, 3, -4, 0, 2)
+96 3 1 III mult (2, -4, 4, -2, -6, -4)
+96 3 -1 III mult (2, 4, -4, -2, -6, 4)
+288 3 3 III ramified twist of mult (-2, 4, 4, -2, 6, 4)
+288 3 -3 III ramified twist of mult (-2, -4, -4, -2, 6, -4)
+288 4 1 III III (-4, 0, 0, -6, -8, 0)
+288 4 3 III III* (4, 0, 0, -6, 8, 0)
+864 5 1 I0* II (-1, -3, 3, 0, 4, -6)
+864 5 -1 I0* II (-1, 3, -3, 0, 4, 6)
+864 5 3 I0* IV* (1, 3, 3, 0, -4, 6)
+864 5 -3 I0* IV* (1, -3, -3, 0, -4, -6)
+864 6 1 III* II (2, -3, -6, -3, -2, 3)
+864 6 -1 III* II (2, 3, 6, -3, -2, -3)
+864 6 3 III* IV* (-2, 3, -6, -3, 2, -3)
+864 6 -3 III* IV* (-2, -3, 6, -3, 2, 3)
+864 7 1 III* IV (-2, 1, -2, 1, -6, -5)
+864 7 -1 III* IV (-2, -1, 2, 1, -6, 5)
+864 7 3 III* II* (2, -1, -2, 1, 6, 5)
+864 7 -3 III* II* (2, 1, 2, 1, 6, -5)
+288 8 1 III I0* (2, 0, 0, 6, -2, 0)
+level 3 genus 0 new 0 rational 0
+level 6 genus 0 new 0 rational 0
+level 9 genus 0 new 0 rational 0
+level 18 genus 0 new 0 rational 0
+level 27 genus 1 new 1 rational 1
+level 54 genus 4 new 2 rational 2
+level 96 genus 9 new 2 rational 2
+level 288 genus 33 new 5 rational 5
+level 864 genus 121 new 16 rational 12

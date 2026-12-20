@@ -1,0 +1,3 @@
+SFC12.Dyadic.bounds {X Y : ℝ} {k b : ℕ} (p : SFC12.Dyadic.Plan) (ok : SFC12.Dyadic.valid p (k, b) = true) (hle : Y ≤ X)
+  (e : SFC12.Dyadic.estimates X Y p.square p.last 0 p.steps) : X < ↑p.h ∧ Y < ↑k * Real.log 2 ∧ X < 3 * ↑b * Real.log 2
+'SFC12.Dyadic.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,2 @@
+eta 30207/25000 u 451081/1204600 v 369697/375000 odd lower 26875001/145756600 even lower 18858337/181500000
+PASS polynomial and gain checks, both limiting margins, 24 illustrative lcm identities

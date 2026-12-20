@@ -1,0 +1,6 @@
+leads 416 416 finished blocks 10326 blocks now 0 verify True
+digest ef3345104fa3e085b19f16f18163df9914f752f6620be970a4da0c80d2ed20ac
+stats {'farey': 19232519, 'forms': 30041889, 'fractions': 117043512, 'lattices': 29996565, 'matches': 2, 'maxX': 16, 'nonzero': 19232519, 'small': 57}
+answers a,b,c^11 [(3, -2, 1)] [[[1, 0, 0, -2], 1, [1, 1], 3, -2], [[1, 0, 0, 2], 1, [-1, 1], 3, -2]]
+elapsed 2.75
+PASS 3175000000 all lead tables and block intervals checked

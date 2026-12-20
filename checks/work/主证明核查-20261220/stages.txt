@@ -1,0 +1,3 @@
+checked C# /checked+ residues 10657 cells agree with the archived table
+all 416 admitted leading coefficients represented
+PASS sampled C# reduction, five substitutions, exact column bounds, both signs {'code0': 9582, 'code1': 983, 'code3': 8, 'code4': 13, 'even': 1009, 'mixed_3': 39, 'negative': 937, 'real_drop': 2477, 'shortcut': 9536, 'tested': 10586, 'via_table': 10516}

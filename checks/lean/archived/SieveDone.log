@@ -1,0 +1,9 @@
+Lean exit code 0
+SFC5.Sieve.finite : SFC5.Joint.Finite
+SFC5.Sieve.bruin (h2 : SFC5.Spectral 2) (sp : SFC5.Joint.Both) (lift : SFC5.QuinticLift) : FC.Papers.Bruin
+SFC5.Sieve.strong (s : SFC5.CubicRows) (ht : SFC3.Route.Tail) (mixed : SFC3.Route.Mixed)
+  (noSquare : SFC3.Route.NoSquare) (h1 : SFC5.Spectral 1) (h2 : SFC5.Spectral 2) (sp : SFC5.Joint.Both)
+  (lift : SFC5.QuinticLift) : FC.Strong
+'SFC5.Sieve.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC5.Sieve.bruin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC5.Sieve.strong' depends on axioms: [propext, Classical.choice, Quot.sound]

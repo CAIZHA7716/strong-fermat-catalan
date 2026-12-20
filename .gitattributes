@@ -7,3 +7,11 @@ review/evidence/** linguist-generated
 /.gitignore text eol=lf
 /*.md text eol=lf
 /SHA256SUMS text eol=lf
+
+# Preserve the current companion manifest and manuscript bytes on every platform.
+checks/** -text
+paper/** -text
+checks/lean/verified/** linguist-generated
+checks/lean/archived/** linguist-generated
+checks/work/**/*.bin binary
+*.zip binary

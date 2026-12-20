@@ -1,0 +1,20 @@
+{
+  "TenthGauss.lean": {
+    "source_sha256": "db72f5c000551b992f0bbaf548e8840eda794ad206988f890acafef01a1b1fca",
+    "start_line": 7,
+    "end_line": 23,
+    "declarations_sha256_lf": "194e3851045a042096484e1825440c671b0c7da7212346b90d8ede03eb08e484"
+  },
+  "Assemble.lean": {
+    "source_sha256": "ee74128b65538a0e986817bdd2fe435b8696133f44b6478a41503bf500fa8ec7",
+    "start_line": 10,
+    "end_line": 35,
+    "declarations_sha256_lf": "15ff7afcb55b70d1187f7cf5a4aae4efe0a669935b385344ac92320d91a0dfc0"
+  },
+  "SmallLiterature.lean": {
+    "source_sha256": "3a9550400c1297931fb05e392ce6c4905fb0c16a4163776939a4c62c0c89d450",
+    "start_line": 5,
+    "end_line": 19,
+    "declarations_sha256_lf": "a7842f63b1b25ced96c1aca28d73d9a5b9dc8395900d8f6611125458727af09b"
+  }
+}

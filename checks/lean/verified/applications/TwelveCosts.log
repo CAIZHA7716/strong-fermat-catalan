@@ -1,0 +1,21 @@
+def SFC12.Costs12 : Prop :=
+∀ (a b N : ℤ),
+  0 < a →
+    b ≠ 0 →
+      1 < N.natAbs →
+        b.gcd N = 1 →
+          a ^ 2 + b ^ 3 = N →
+            SFC3.Route.Full12 N →
+              have p := SFC12.schedule N;
+              SFC12.Dyadic.estimates (Real.log ↑(SFC12.total a b N)) (Real.log ↑N.natAbs) p.square p.last 0 p.steps
+SFC12.height_of_costs (est : SFC12.Costs12) : SFC12.Height12
+SFC12.tail_of_costs (est : SFC12.Costs12) (pack : SFC12.Packets12) : SFC3.Route.Tail
+SFC12.mordell_of_costs (est : SFC12.Costs12) (pack : SFC12.Packets12) : SFC12.MordellStatement
+SFC12.strong_of_costs (s : SFC5.CubicRows) (est : SFC12.Costs12) (pack : SFC12.Packets12) (mixed : SFC3.Route.Mixed)
+  (noSquare : SFC3.Route.NoSquare) (h1 : SFC5.Spectral 1) (h2 : SFC5.Spectral 2) (sp : SFC5.Joint.Both)
+  (lift : SFC5.QuinticLift) : FC.Strong
+'SFC12.plans' does not depend on any axioms
+'SFC12.height_of_costs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC12.tail_of_costs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC12.mordell_of_costs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC12.strong_of_costs' depends on axioms: [propext, Classical.choice, Quot.sound]

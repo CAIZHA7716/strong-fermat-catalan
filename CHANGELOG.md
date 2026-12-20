@@ -4,6 +4,18 @@
 
 These are manuscript revision dates. The draft numbers describe the research notes and do not establish a date of public priority.
 
+## [20 December 2026](https://github.com/CAIZHA7716/strong-fermat-catalan/releases/tag/2026-12-20)
+
+*Spectral heights and descent for the strong Fermat–Catalan conjecture* is the second public manuscript. Its date identifies the text. The repository uses a date tag for this release.
+
+- Treats all seven small signatures without using the corresponding final classifications. The treatment of seven still uses modular inputs.
+- Uses a signed classification for twelve-full values of $a^2+b^3$ to cover every exponent from 12 onward. The orders may vary independently.
+- Gives the uniform bound $2^{7713}R^{397}$ in Theorem C and separates the more specialized bounds used in the searches.
+- Compares the direct denominator and non-Wieferich consequences with earlier work. Appendix A.6–A.8 uses additional spectral estimates.
+- Provides new checks, selected Lean proofs and a description of which arguments and full searches remain outside the kernel. The [verification guide](REVIEW.md) distinguishes archived calculations from release reruns.
+
+Use `paper/` and `checks/` for this edition. The [first public snapshot](https://github.com/CAIZHA7716/strong-fermat-catalan/releases/tag/draft-5) retains its tag, files and old terminology. Its `review/` directory is preserved for existing links. The earlier draft numbers below refer to local revisions leading to that publication.
+
 ## Draft 5 · 17 December 2026
 
 - Added a link on the title page to the README for this version so that a copy of the PDF can be traced to its source, verification files and project credits.

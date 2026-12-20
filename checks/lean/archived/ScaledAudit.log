@@ -1,0 +1,173 @@
+Lean exit code 0
+structure SFC3.Scaled.Form (d : ℝ) (G : Cubic ℤ) (P : BasisMap ℝ) : Prop
+number of parameters: 3
+fields:
+  SFC3.Scaled.Form.ne : d ≠ 0
+  SFC3.Scaled.Form.model : G.real = (Normal.standard d).change P
+  SFC3.Scaled.Form.det : |P.det| = Normal.t d
+constructor:
+  SFC3.Scaled.Form.mk {d : ℝ} {G : Cubic ℤ} {P : BasisMap ℝ} (ne : d ≠ 0)
+    (model : G.real = (Normal.standard d).change P) (det : |P.det| = Normal.t d) : Form d G P
+def SFC3.Scaled.δ : ℝ → ℝ :=
+fun d => Normal.t d ^ 3
+def SFC3.Scaled.L : ℝ → BasisMap ℝ → BasisMap ℝ :=
+fun d P => { p := Normal.t d * P.p, q := Normal.t d * P.q, u := Normal.t d * P.u, v := Normal.t d * P.v }
+def SFC3.Scaled.Q : ℝ → BasisMap ℝ → ℝ → ℝ → ℝ :=
+fun d P x y => (L d P).fst x y ^ 2 + (L d P).snd x y ^ 2
+def SFC3.Scaled.phi : ℝ → ℝ → ℝ :=
+fun h q => (q - h) * (2 * q + h) ^ 2
+def SFC3.Scaled.Test : ℝ → ℝ → ℝ → ℝ → Prop :=
+fun d f h B =>
+  16 * h ^ 2 ≤ B ∧ (d < 0 ∨ h ^ 3 + 2 * d * f ^ 2 ≤ 0 ∨ 256 * (h ^ 3 + 2 * d * f ^ 2) ^ 2 ≤ B * (B - 12 * h ^ 2) ^ 2)
+def SFC3.Scaled.TestZ : ℤ → ℤ → ℤ → ℤ → Prop :=
+fun d f h B =>
+  16 * h ^ 2 ≤ B ∧ (d < 0 ∨ h ^ 3 + 2 * d * f ^ 2 ≤ 0 ∨ 256 * (h ^ 3 + 2 * d * f ^ 2) ^ 2 ≤ B * (B - 12 * h ^ 2) ^ 2)
+def SFC3.Scaled.frame : ℝ → BasisMap ℝ → BasisMap ℤ → BasisMap ℝ :=
+fun d P T => (L d P).comp T.real
+def SFC3.Scaled.area : ℝ → ℝ → ℝ :=
+fun d M => δ d * M
+structure SFC3.Scaled.Grid (d : ℝ) (P : BasisMap ℝ) (T : BasisMap ℤ) (M m g : ℝ) : Prop
+number of parameters: 6
+fields:
+  SFC3.Scaled.Grid.pos : 0 < M
+  SFC3.Scaled.Grid.index : |↑T.det| = M
+  SFC3.Scaled.Grid.g_pos : 0 < g
+  SFC3.Scaled.Grid.mul : g * M = m
+  SFC3.Scaled.Grid.large : 5 * g ^ 2 ≤ area d M
+  SFC3.Scaled.Grid.short : 4 * Q d P ↑T.p ↑T.u ≤ 5 * area d M
+constructor:
+  SFC3.Scaled.Grid.mk {d : ℝ} {P : BasisMap ℝ} {T : BasisMap ℤ} {M m g : ℝ} (pos : 0 < M) (index : |↑T.det| = M)
+    (g_pos : 0 < g) (mul : g * M = m) (large : 5 * g ^ 2 ≤ area d M) (short : 4 * Q d P ↑T.p ↑T.u ≤ 5 * area d M) :
+    Grid d P T M m g
+SFC3.Scaled.sign (d : ℝ) : Normal.s d = 1 ∨ Normal.s d = -1
+SFC3.Scaled.delta_sq (d : ℝ) : δ d ^ 2 = |d|
+SFC3.Scaled.delta_pos {d : ℝ} (hd : d ≠ 0) : 0 < δ d
+SFC3.Scaled.Form.abs_det {d : ℝ} {G : Cubic ℤ} {P : BasisMap ℝ} (h : Form d G P) : |(L d P).det| = δ d
+SFC3.Scaled.Form.cubic {d : ℝ} {G : Cubic ℤ} {P : BasisMap ℝ} (h : Form d G P) (x y : ℝ) :
+  ShortBasis.F (Normal.s d) ((L d P).fst x y) ((L d P).snd x y) = δ d * G.real.eval x y
+SFC3.Scaled.Form.hessian {d : ℝ} {G : Cubic ℤ} {P : BasisMap ℝ} (h : Form d G P) (x y : ℝ) :
+  G.real.H x y = Bands.H (Normal.s d) ((L d P).fst x y) ((L d P).snd x y)
+SFC3.Scaled.Form.negative {d : ℝ} {G : Cubic ℤ} {P : BasisMap ℝ} (h : Form d G P) (hd : d < 0) (x y : ℝ) :
+  Q d P x y = G.real.H x y
+SFC3.Scaled.Form.abs_H {d : ℝ} {G : Cubic ℤ} {P : BasisMap ℝ} (h : Form d G P) (x y : ℝ) : |G.real.H x y| ≤ Q d P x y
+SFC3.Scaled.Form.positive {d : ℝ} {G : Cubic ℤ} {P : BasisMap ℝ} (h : Form d G P) (hd : 0 < d) (x y : ℝ) :
+  phi (G.real.H x y) (Q d P x y) = 2 * |d| * G.real.eval x y ^ 2
+SFC3.Scaled.phi_mono (h : ℝ) : StrictMonoOn (phi h) (Set.Ici |h|)
+SFC3.Scaled.cast_eval (G : Cubic ℤ) (x y : ℤ) : G.real.eval ↑x ↑y = ↑(G.eval x y)
+SFC3.Scaled.cast_H (G : Cubic ℤ) (x y : ℤ) : G.real.H ↑x ↑y = ↑(G.H x y)
+SFC3.Scaled.cutoff_abs {l : ℝ} (hl : 0 ≤ l) (h : ℝ) : 16 * h ^ 2 ≤ l ^ 2 ↔ 4 * |h| ≤ l
+SFC3.Scaled.cutoff_square {l h : ℝ} (hl : 0 ≤ l) (hc : 16 * h ^ 2 ≤ l ^ 2) (r : ℝ) :
+  r ≤ 0 ∨ 256 * r ^ 2 ≤ l ^ 2 * (l ^ 2 - 12 * h ^ 2) ^ 2 ↔ 16 * r ≤ l * (l ^ 2 - 12 * h ^ 2)
+SFC3.Scaled.Form.leq {d l : ℝ} {G : Cubic ℤ} {P : BasisMap ℝ} (z : Form d G P) (x y : ℝ) (hl : 0 ≤ l) :
+  4 * Q d P x y ≤ l ↔ Test d (G.real.eval x y) (G.real.H x y) (l ^ 2)
+SFC3.Scaled.Form.strict_upper {d : ℝ} {G : Cubic ℤ} {P : BasisMap ℝ} (z : Form d G P) (x y : ℝ) {k n : ℝ} (hk : 0 ≤ k) :
+  k * Q d P x y < n ↔ |k * G.real.H x y| < n ∧ (d < 0 ∨ 2 * d * G.real.eval x y ^ 2 * k ^ 3 < phi (k * G.real.H x y) n)
+SFC3.Scaled.Form.leq_int {l : ℝ} {G : Cubic ℤ} {P : BasisMap ℝ} {d B : ℤ} (z : Form (↑d) G P) (x y : ℤ) (hl : 0 ≤ l)
+  (he : l ^ 2 = ↑B) : 4 * Q (↑d) P ↑x ↑y ≤ l ↔ TestZ d (G.eval x y) (G.H x y) B
+SFC3.Scaled.Form.strict_upper_int {G : Cubic ℤ} {P : BasisMap ℝ} {d k n : ℤ} (z : Form (↑d) G P) (x y : ℤ)
+  (hk : 0 ≤ k) :
+  ↑k * Q (↑d) P ↑x ↑y < ↑n ↔
+    |k * G.H x y| < n ∧ (d < 0 ∨ 2 * d * G.eval x y ^ 2 * k ^ 3 < (n - k * G.H x y) * (2 * n + k * G.H x y) ^ 2)
+SFC3.Scaled.area_sq (d M : ℝ) : area d M ^ 2 = |d| * M ^ 2
+SFC3.Scaled.Form.frame_det {d M : ℝ} {G : Cubic ℤ} {P : BasisMap ℝ} {T : BasisMap ℤ} (h : Form d G P)
+  (hi : |↑T.det| = M) : |(frame d P T).det| = area d M
+SFC3.Scaled.Form.frame_eval {d : ℝ} {G : Cubic ℤ} {P : BasisMap ℝ} (h : Form d G P) (T : BasisMap ℤ) (x y : ℝ) :
+  have A := frame d P T;
+  ShortBasis.F (Normal.s d) (A.fst x y) (A.snd x y) = δ d * G.real.eval (T.real.fst x y) (T.real.snd x y)
+SFC3.Scaled.Form.frame_H {d : ℝ} {G : Cubic ℤ} {P : BasisMap ℝ} (h : Form d G P) (T : BasisMap ℤ) (x y : ℝ) :
+  have A := frame d P T;
+  G.real.H (T.real.fst x y) (T.real.snd x y) = Bands.H (Normal.s d) (A.fst x y) (A.snd x y)
+SFC3.Scaled.Form.root_iff {d : ℝ} {G : Cubic ℤ} {P : BasisMap ℝ} (h : Form d G P) (T : BasisMap ℤ) (α : ℝ) :
+  have A := frame d P T;
+  ShortBasis.F (Normal.s d) (A.p * α + A.q) (A.u * α + A.v) = 0 ↔ G.real.eval (T.real.fst α 1) (T.real.snd α 1) = 0
+SFC3.Scaled.Form.data {d M m g x y : ℝ} {G : Cubic ℤ} {P : BasisMap ℝ} {T : BasisMap ℤ} (h : Form d G P)
+  (w : Grid d P T M m g) (hy : 1 ≤ y) (hf : |G.real.eval (T.real.fst x y) (T.real.snd x y)| = m) :
+  have A := frame d P T;
+  ShortBasis.Data (Normal.s d) A.p A.u A.q A.v (A.fst x y) (A.snd x y) x y (area d M) g
+SFC3.Scaled.Form.approx {d M m g x y b K : ℝ} {G : Cubic ℤ} {P : BasisMap ℝ} {T : BasisMap ℤ} (h : Form d G P)
+  (w : Grid d P T M m g) (hy : 1 ≤ y) (hf : |G.real.eval (T.real.fst x y) (T.real.snd x y)| = m)
+  (hh : G.real.H (T.real.fst x y) (T.real.snd x y) = -b) (hk : 5 * K ^ 2 * g ^ 2 ≤ 4 * area d M) :
+  (∃ α, G.real.eval (T.real.fst α 1) (T.real.snd α 1) = 0 ∧ 2 * K * y ^ 3 * |x / y - α| < 1) ∧
+    7 * y ^ 2 * area d M < 10 * -b
+SFC3.Scaled.target_int {G : Cubic ℤ} {T : BasisMap ℤ} {x y m b : ℤ} (hf : |G.eval (T.fst x y) (T.snd x y)| = m)
+  (hh : G.H (T.fst x y) (T.snd x y) = -b) :
+  |G.real.eval (T.real.fst ↑x ↑y) (T.real.snd ↑x ↑y)| = ↑m ∧ G.real.H (T.real.fst ↑x ↑y) (T.real.snd ↑x ↑y) = -↑b
+SFC3.Scaled.Form.approx_int {d M g K : ℝ} {G : Cubic ℤ} {P : BasisMap ℝ} {T : BasisMap ℤ} {x y m b : ℤ} (h : Form d G P)
+  (w : Grid d P T M (↑m) g) (hy : 1 ≤ y) (hf : |G.eval (T.fst x y) (T.snd x y)| = m)
+  (hh : G.H (T.fst x y) (T.snd x y) = -b) (hk : 5 * K ^ 2 * g ^ 2 ≤ 4 * area d M) :
+  (∃ α, G.real.eval (T.real.fst α 1) (T.real.snd α 1) = 0 ∧ 2 * K * ↑y ^ 3 * |↑x / ↑y - α| < 1) ∧
+    7 * ↑y ^ 2 * area d M < 10 * -↑b
+SFC3.Scaled.Form.cover {d M g K : ℝ} {G : Cubic ℤ} {P : BasisMap ℝ} {T : BasisMap ℤ} {x y m b : ℤ} {lo hi : ℝ}
+  {Z : Finset (ℤ × ℤ)} (h : Form d G P) (w : Grid d P T M (↑m) g) (hf : |G.eval (T.fst x y) (T.snd x y)| = m)
+  (hh : G.H (T.fst x y) (T.snd x y) = -b) (hc : x.gcd y = 1) (hk : 5 * K ^ 2 * g ^ 2 ≤ 4 * area d M)
+  (band : Bands.Interval K lo hi) (hl : lo ≤ ↑y) (hu : ↑y ≤ hi)
+  (cover :
+    ∀ (α : ℝ),
+      G.real.eval (T.real.fst α 1) (T.real.snd α 1) = 0 → ∃ z ∈ Z, Bands.Witness α hi z.1 z.2 ∧ z.1.gcd z.2 = 1) :
+  (x, y) ∈ Z ∧ 7 * ↑y ^ 2 * area d M < 10 * -↑b
+SFC3.Scaled.representative_form {a b d m : ℤ} (hm : 0 < m) (hd : d ≠ 0) (eq : a ^ 2 + b ^ 3 = d * m ^ 2)
+  (cop : b.gcd m = 1) : ∃ G A, Representative a b d m G ∧ Form (↑d) G A
+SFC3.Scaled.Form.short_basis {P : BasisMap ℝ} {T : BasisMap ℤ} {G : Cubic ℤ} {d M : ℝ} (h : Form d G P) (hm : 0 < M)
+  (hi : |↑T.det| = M) : ∃ N, Unimod N ∧ |↑(T.comp N).det| = M ∧ 4 * Q d P ↑(T.comp N).p ↑(T.comp N).u ≤ 5 * area d M
+SFC3.Scaled.Form.checked_grid {d m M g K : ℤ} {P : BasisMap ℝ} {T : BasisMap ℤ} {G : Cubic ℤ} (h : Form (↑d) G P)
+  (hm : 0 < M) (hi : |T.det| = M) (hg : 0 < g) (he : g * M = m) (hl : 25 * g ^ 4 ≤ |d| * M ^ 2)
+  (hk : 25 * (K * g) ^ 4 ≤ 16 * (|d| * M ^ 2)) (hs : TestZ d (G.eval T.p T.u) (G.H T.p T.u) (25 * (|d| * M ^ 2))) :
+  Grid (↑d) P T ↑M ↑m ↑g ∧ 5 * ↑K ^ 2 * ↑g ^ 2 ≤ 4 * area ↑d ↑M
+SFC3.Scaled.sharp_gap {σ U V S T X Y x y D g : ℝ} (h : ShortBasis.Data σ U V S T X Y x y D g) (hs : σ = 1 ∨ σ = -1) :
+  121 * y ^ 4 * (X ^ 2 + Y ^ 2 - Bands.H σ X Y) ≤ if σ = 1 then 50 * g ^ 2 else 0
+SFC3.Scaled.area_column {σ U V S T X Y x y D g : ℝ} (h : ShortBasis.Data σ U V S T X Y x y D g) :
+  y ^ 2 * D ^ 2 ≤ (U ^ 2 + V ^ 2) * (X ^ 2 + Y ^ 2)
+SFC3.Scaled.necessary {σ U V S T X Y x y D g B w : ℝ} (h : ShortBasis.Data σ U V S T X Y x y D g) (hs : σ = 1 ∨ σ = -1)
+  (hh : Bands.H σ X Y ≤ B - 1) (hw : 0 ≤ w) (hle : w ≤ y) :
+  49 * D ^ 2 * w ^ 4 < 100 * B ^ 2 ∧
+    121 * w ^ 4 * w ^ 2 * D ^ 2 ≤ (U ^ 2 + V ^ 2) * (121 * w ^ 4 * (B - 1) + if σ = 1 then 50 * g ^ 2 else 0)
+SFC3.Scaled.Form.denominator_cutoff {x y g B w d M m b : ℝ} {G : Cubic ℤ} {P : BasisMap ℝ} {N : BasisMap ℤ}
+  (h : Form d G P) (grid : Grid d P N M m g) (hy : 1 ≤ y) (hf : |G.real.eval (N.real.fst x y) (N.real.snd x y)| = m)
+  (hh : G.real.H (N.real.fst x y) (N.real.snd x y) = -b) (hb : -b ≤ B - 1) (hw : 0 ≤ w)
+  (cut :
+    100 * B ^ 2 ≤ 49 * (|d| * M ^ 2) * w ^ 4 ∨
+      Q d P ↑N.p ↑N.u * (121 * w ^ 4 * (B - 1) + if 0 < d then 50 * g ^ 2 else 0) <
+        121 * w ^ 4 * w ^ 2 * (|d| * M ^ 2)) :
+  y < w
+'SFC3.representative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Normal.gauss_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Normal.length_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.ShortBasis.short_of_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Bands.cubic_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Bands.hessian_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Bands.band_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Scaled.sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Scaled.delta_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Scaled.delta_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Scaled.Form.abs_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Scaled.Form.cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Scaled.Form.hessian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Scaled.Form.negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Scaled.Form.abs_H' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Scaled.Form.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Scaled.phi_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Scaled.cast_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Scaled.cast_H' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Scaled.cutoff_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Scaled.cutoff_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Scaled.Form.leq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Scaled.Form.strict_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Scaled.Form.leq_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Scaled.Form.strict_upper_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Scaled.area_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Scaled.Form.frame_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Scaled.Form.frame_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Scaled.Form.frame_H' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Scaled.Form.root_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Scaled.Form.data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Scaled.Form.approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Scaled.target_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Scaled.Form.approx_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Scaled.Form.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Scaled.representative_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Scaled.Form.short_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Scaled.Form.checked_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Scaled.sharp_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Scaled.area_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Scaled.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Scaled.Form.denominator_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]

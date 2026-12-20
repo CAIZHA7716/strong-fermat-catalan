@@ -1,0 +1,11 @@
+both >=6 366 133956 []
+Gaussian 6 113 114 2 83440 101321 survivors []
+Gaussian 5 5 77 3 6881 6881 survivors []
+split power and g 2 1 D E boxes masks extracted 775 775 159019 1509 8479
+split power and g 2 2 D E boxes masks extracted 919 775 198674 1509 9350
+split power and g 3 1 D E boxes masks extracted 16384 16384 268435456 32768 6665
+split power and g 3 2 D E boxes masks extracted 16383 16384 268419072 32768 8
+reverse X Y boxes masks extracted 43237 3771 163046727 3771 27 []
+forward X Y boxes masks extracted 262143 13271 3478899753 13271 133 []
+sum X Y boxes masks extracted 262143 13271 3478899753 13271 57 []
+PASS

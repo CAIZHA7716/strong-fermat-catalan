@@ -1,0 +1,20 @@
+def SFC12.Orbit.Local : {D : ℤ} → SFC12.Orbit D → (ℕ → ℕ) → Prop :=
+fun {D} o N =>
+  ∀ (p : ℕ),
+    Nat.Prime p →
+      5 ≤ p →
+        ¬p ∣ D.natAbs →
+          N p ≤ 2 * p + 1 ∧
+            ∃ r,
+              0 < r ∧
+                r ∣ N p ∧
+                  (o.index p = r ∨ o.index p = p * r) ∧
+                    (∀ (n : ℕ), 0 < n → (p ∣ o.Z n ↔ r ∣ n)) ∧
+                      (∀ (n : ℕ), 0 < n → p ^ 2 ∣ o.Z n → o.index p ∣ n) ∧ 0 < N p
+SFC12.Orbit.progression {D : ℤ} (o : SFC12.Orbit D) (tail : SFC3.Route.Tail) (b : ℕ) :
+  ∃ M, 0 < M ∧ ∀ (n : ℕ), 0 < n → M ∣ n → ∃ p, Nat.Prime p ∧ b < p ∧ p ∣ o.Z n ∧ ¬p ^ 2 ∣ o.Z n
+SFC12.Orbit.unbounded {D : ℤ} (o : SFC12.Orbit D) (tail : SFC3.Route.Tail) {N : ℕ → ℕ} (loc : o.Local N) (b : ℕ) :
+  ∃ p, b < p ∧ o.NonWieferich N p
+'SFC12.Orbit.progression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC12.Orbit.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC12.Orbit.unbounded_of_costs' depends on axioms: [propext, Classical.choice, Quot.sound]

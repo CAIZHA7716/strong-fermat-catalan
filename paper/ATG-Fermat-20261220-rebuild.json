@@ -1,0 +1,879 @@
+{
+  "manuscript": "Spectral heights and descent for the strong Fermat–Catalan conjecture",
+  "edition_date": "2026-12-20",
+  "scope": "Conditional research manuscript. Local verification within the project. No independent referee report.",
+  "files": {
+    "ATG-Fermat-20261220.pdf": {
+      "sha256": "6db1d19eaede3e3d2b1d0fb205682b28bddb8732e00a6a287b08b8a5df99a88b",
+      "bytes": 1057682
+    },
+    "ATG-Fermat-20261220.tex": {
+      "sha256": "d14bc1709389e7c0f63873c82ba50129374717ac85c6b253cae897b1cc819bcf",
+      "bytes": 343037
+    },
+    "ATG-Fermat-20261220-guide.zh-CN.md": {
+      "sha256": "7f3087cf72d314a272c9b8706a1565c8a121ba297c090f89c7d9281c181fffb1",
+      "bytes": 17559
+    },
+    "ATG-Fermat-20261220-source.zip": {
+      "sha256": "86c69b25feccf5265440f17315ca6d91dc910384e5787945ed0ad1e73b5202fb",
+      "bytes": 131075
+    },
+    "ATG-Fermat-20261220-checks.zip": {
+      "sha256": "dafc89b21bd2b9c09acd7150769386e547a74766ee972d20c107e79625de73ae",
+      "bytes": 16590306
+    },
+    "ATG-Fermat-20261220-lean.zip": {
+      "sha256": "475d9dbdeb65de2e7501db46fc902994f7dc97af2426e23b9eeda5686adbf5e4",
+      "bytes": 345625
+    },
+    "ATG-Fermat-20261220-blocks11.zip": {
+      "sha256": "07862a5adae32a29a79de308a2d6cc02d70f37d449f4974734a0b6391d849543",
+      "bytes": 220487531
+    }
+  },
+  "pdf_rebuild_from_extracted_source": {
+    "engine": "This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.11.4)",
+    "command": [
+      "pdflatex",
+      "-interaction=nonstopmode",
+      "-halt-on-error",
+      "-file-line-error",
+      "-no-shell-escape",
+      "ATG-Fermat-20261220.tex"
+    ],
+    "passes": 3,
+    "source_sha256": "d14bc1709389e7c0f63873c82ba50129374717ac85c6b253cae897b1cc819bcf",
+    "page_count": 95,
+    "layout_text_equal": true,
+    "layout_unicode_lf_sha256": "3c0c54c862ca5bda285a65b9907c3ef23e762a7e0dce135593601ffd76d72b1f",
+    "internal_links": 540,
+    "external_annotations": 48,
+    "unique_uri_count": 41,
+    "outlines": 90,
+    "link_targets_equal": true,
+    "final_log_warnings": [],
+    "raster_compare": {
+      "engine": "pypdfium2",
+      "dpi": 120,
+      "identical_pages": 95,
+      "dimensions_and_page_sha256": [
+        [
+          993,
+          1404,
+          "7940835233c72b833cd6118b3d7fd1da4ecf6a78f417c37d22f6f3fa5df97ca6"
+        ],
+        [
+          993,
+          1404,
+          "e22cf8ec82a1152cb0e5d89830fbbc029af1df535e18c3c695a56479e3622bf6"
+        ],
+        [
+          993,
+          1404,
+          "8dc0c1a3680c511243bf30ae7c83aa75f044363d4b72b42e0bd6b048cd30aa5f"
+        ],
+        [
+          993,
+          1404,
+          "bce1466fcd50a0d6151ef701aa66c4f8032752e115466e243b8f1ef73c065abe"
+        ],
+        [
+          993,
+          1404,
+          "98375afb4cdcbfcfafa727d9a538132419e0e675afe9a1f1b03d37bd4b57eab0"
+        ],
+        [
+          993,
+          1404,
+          "8f7ef865e7157a4186242f125c7d11ef482cf8b80623b6b634e3a84eb2516df0"
+        ],
+        [
+          993,
+          1404,
+          "b0c0e913d7318562a981fb791836896d3d605b0550f17a9dc926851c919f495a"
+        ],
+        [
+          993,
+          1404,
+          "90924f4d50b3c97436837801a328a48f406055574b55f95c44131a6492b3140b"
+        ],
+        [
+          993,
+          1404,
+          "aabdf8062a2bacb7094029d6409d739c9ced495891dc3c2178160c6ad4715d11"
+        ],
+        [
+          993,
+          1404,
+          "831534404e57ce65597a51de956b60d975f1731cc72562b5764b29446c569415"
+        ],
+        [
+          993,
+          1404,
+          "0e222f86201df0753cd75abb97de393b18bbe866767b31711bd46fb8883e2352"
+        ],
+        [
+          993,
+          1404,
+          "10328f136668ee77c1dc3239b20fde814dfa75b58149dcc432a84d2e6bb82592"
+        ],
+        [
+          993,
+          1404,
+          "eb0d9ec3eea0ae894b17996268fb24f057947b45a49ac18491c5deaf16116ece"
+        ],
+        [
+          993,
+          1404,
+          "3a7b2b14248d0a48eb8abfd52c9e696c1c695645272177622a5098b9a3aac61b"
+        ],
+        [
+          993,
+          1404,
+          "ba3a215a40b442a781b2b779240caffad1061da7695455c37e443358670e0cb1"
+        ],
+        [
+          993,
+          1404,
+          "984de7f8fa35a2182e6bb21987ee554c192c60e4175eb562b7953ba26e6ac84b"
+        ],
+        [
+          993,
+          1404,
+          "cbe4f7698e727be653355cb82e0122539c6b87a6f63a2bf5dd44d3fceb4e6d08"
+        ],
+        [
+          993,
+          1404,
+          "9761bcdaed33d08a849f1d712d30e4a0da1d21c312e1a9bf8778f4f77a2f18c7"
+        ],
+        [
+          993,
+          1404,
+          "1b76a93231b71c3ceff1126ab8cc6a877212010d40a8235e82869894c93fb788"
+        ],
+        [
+          993,
+          1404,
+          "115def74a3c2abd352fef0497ec9185129bdd023413e09dd84a6249a5ae5438f"
+        ],
+        [
+          993,
+          1404,
+          "bb18133b2b462ce179558cd92cb438f42e89a494afe78b90a19168ba789d3ce3"
+        ],
+        [
+          993,
+          1404,
+          "609e0824617b4e666a775a1e4be1eac1cfb574269f979fddfbf072fe8e520b82"
+        ],
+        [
+          993,
+          1404,
+          "254a333f8180a224958deefdf97c8869e03fc4252bc3bc773bc5d58617763c25"
+        ],
+        [
+          993,
+          1404,
+          "6a31d00905374b737288d30123c24d8dbe3fee024bb6bd76c21f5cb8c14c4da4"
+        ],
+        [
+          993,
+          1404,
+          "8ebd774ec1c31d8c06bbbba32c02210cbda157062caed7ea312b55d5f534dffc"
+        ],
+        [
+          993,
+          1404,
+          "f05ca16693095998ecfb126be8ebe4f9ad4747a74488c54c47733673a8ac87e6"
+        ],
+        [
+          993,
+          1404,
+          "bc408f96955dc437e6326bb9e71bf6b9eb497845dfc4aeb6be1032d264be8fd1"
+        ],
+        [
+          993,
+          1404,
+          "111cf1cefe468d9678f77f8284c8adf791ded0af644ccfb68b3455758be942ea"
+        ],
+        [
+          993,
+          1404,
+          "daf955541822264caf09b1fbb7a1b937fe6c87549f14bafa9c2cf994195374d5"
+        ],
+        [
+          993,
+          1404,
+          "0f3bca096b877f399e6c8c16f3b8e2d4381487480f4c3def3a867ff271712ebb"
+        ],
+        [
+          993,
+          1404,
+          "da9177a1f0997264ce7dece7b13a3f0a69590cd129ac6b9c91fd5bf907c53660"
+        ],
+        [
+          993,
+          1404,
+          "a27563a16f8650d6bac7e74255d847fac8a67189ac4c2d39b332de9a11763f6f"
+        ],
+        [
+          993,
+          1404,
+          "d89866ba776534e43dd2822debd37b656a2595a79bdb9d2088930822b1e07394"
+        ],
+        [
+          993,
+          1404,
+          "9983c4a9d533cdd74d788427e5076a4dbb899ea5ff6b676d00e55d0ea7a33746"
+        ],
+        [
+          993,
+          1404,
+          "3f034a293b1a68e2f79adaaa30759ab20ddd9a6d2eb3fa04e527508f02f51b04"
+        ],
+        [
+          993,
+          1404,
+          "552e10a0b9b0785c6c1b63dd975c172657d11128f52470d5f6d320f23e164137"
+        ],
+        [
+          993,
+          1404,
+          "ecbab4c713b7d085ebfd419f5b48b1c359584913e89a180dba2b14bd836cee21"
+        ],
+        [
+          993,
+          1404,
+          "2bfe48d83e2a348bc347e38f4ba128083389258789511b70ac3cc43f203a5b27"
+        ],
+        [
+          993,
+          1404,
+          "68da6c611de020c5d11a9b7397617f39538b293042cd17c0302cf16753070b99"
+        ],
+        [
+          993,
+          1404,
+          "0e38c095aa1bc75ed9cb59073206b0f2db10b4b6b7b44e8596088d253aa0c6ab"
+        ],
+        [
+          993,
+          1404,
+          "9df88ede514968cf5b94fcf73c7cc8519ee985d83b9d71e0e008c948806ca681"
+        ],
+        [
+          993,
+          1404,
+          "6faa5e4ce1844d372940c1b9fe58ab341d10eeefded6f62b40b96928e79bc280"
+        ],
+        [
+          993,
+          1404,
+          "980cf529e4b0ed020d9dd873d2291d4448155607daf2920522807d10a02f1d87"
+        ],
+        [
+          993,
+          1404,
+          "9236dd08c92006a109023c2f58a85079990967bbebf9d66924090331398cf1e9"
+        ],
+        [
+          993,
+          1404,
+          "e0bcbaabe3a5e3f7c0f2933147c09766490ac57fbc65cba154275a794e49cb12"
+        ],
+        [
+          993,
+          1404,
+          "184ae2d5d29e6ea204057b5ef7cf4ff4ea2c396260b2d6196d46d3f6fdb605b1"
+        ],
+        [
+          993,
+          1404,
+          "43f02442739d3e88ad250d7661f583c4cfef0973a12ffc98b551b0d8d89aa861"
+        ],
+        [
+          993,
+          1404,
+          "52448cacd21c1582eada744bdc7df2465293b8a1b25dcaf8204fecf474edf3fa"
+        ],
+        [
+          993,
+          1404,
+          "088778dddc6a5b7a2c624641c4579058a22f4f9a0a5f8f1b9e67f34bc9afe5c6"
+        ],
+        [
+          993,
+          1404,
+          "c3ff20fa1ea321f488fcd3c06b10ac80391e185f6be31504b88d3bb535552a1f"
+        ],
+        [
+          993,
+          1404,
+          "f32310bd812e2eb76cf9730e33dad70583a783b376353eae6ffbb24a3fd34a02"
+        ],
+        [
+          993,
+          1404,
+          "8a1a573387c1ac8618a439f15c5ff5c0e988ffcaedc43bbd35cb01969840867e"
+        ],
+        [
+          993,
+          1404,
+          "ecb399b7c785fb93c42f0ba0169b9461d3246f9e67b9135fc760309f5e5a1b5f"
+        ],
+        [
+          993,
+          1404,
+          "23061df7a06f422266f4a6768a9f1bb1f7f81d20f544c1d1ff807f860532eedb"
+        ],
+        [
+          993,
+          1404,
+          "fef9d76e5703910271a17fc738e14779d438dd67260e7a0bc833c6b2426e0380"
+        ],
+        [
+          993,
+          1404,
+          "d0114840e6ebcdb2ffb0f60270e848c03f1c63d2dcb142f8434477cbc7ec3e35"
+        ],
+        [
+          993,
+          1404,
+          "854da0c9dab9092742fc14763642c06dae872c805d772d0bdec33a8bbfa410e0"
+        ],
+        [
+          993,
+          1404,
+          "9e6b40d4022c59fcc8019375e5bfb9c95b7f766a2b9b6ddeda6c1a3cfc4ef1f6"
+        ],
+        [
+          993,
+          1404,
+          "628e57b45323e6263e85b9053701c54cf1f3d184091daccba941d7a5827719c8"
+        ],
+        [
+          993,
+          1404,
+          "58c76fa0ad830386cf8e58f295b5b34b0e32bd3a626fad495fd816873a177106"
+        ],
+        [
+          993,
+          1404,
+          "1b2c6fee0f5cb818bbc44bfa57c369f7f0e079eb73de6f26fbaca96e71507b45"
+        ],
+        [
+          993,
+          1404,
+          "0a218362998f828216a97f37e9d17fcd00403bd03bd62107e30e86e67c9c330c"
+        ],
+        [
+          993,
+          1404,
+          "2b9fb199654615745163ac82c25c57fc7d6bf0b034c4970725649618ca36c0bc"
+        ],
+        [
+          993,
+          1404,
+          "359b857173b108957f4c97d3e80246d75e4dfab64f77d3813213415da246006a"
+        ],
+        [
+          993,
+          1404,
+          "b54fb42a22212f2e3400acb23d25caf2ffd79d0dce1e75ebc818a11da8ac4a77"
+        ],
+        [
+          993,
+          1404,
+          "850c05ad82f66cd39eea3435d31188d25c852f807ebc0d6838f278d5e057a33a"
+        ],
+        [
+          993,
+          1404,
+          "2a8d5f04ee4d6cf3bafee3bb2622cfcf39b7034453c5032cfe4bc415ca6ccb46"
+        ],
+        [
+          993,
+          1404,
+          "8a0f45be480ca6467d679c60b3b684889ecdb93272fceb6c6533b96da3ef0b44"
+        ],
+        [
+          993,
+          1404,
+          "69fdb94b116882ff0b136401579f5f3552fc4e1581f246e95dc7a5ffd244ff1a"
+        ],
+        [
+          993,
+          1404,
+          "f4c666e8216dafcb733bc29d80d26eb28fb769d3ee60bf7d8cd71c54e5c18b38"
+        ],
+        [
+          993,
+          1404,
+          "f30cd03c51734db2c9630ab6e11a12f10f26c4eee99b15fd36790b7249586437"
+        ],
+        [
+          993,
+          1404,
+          "f36511201f79942619c7e8ea3a9eaf250b25e7864c17fdcbf64c90892bd30397"
+        ],
+        [
+          993,
+          1404,
+          "f07b64258dcf9846e996fb4d779c96c9a983eaf16790f44e3e4cffb19073aaf5"
+        ],
+        [
+          993,
+          1404,
+          "e6e0c5881d59a9726d94af2037f8688cd0c6e5dc344a8b9bd16957eefa6b8551"
+        ],
+        [
+          993,
+          1404,
+          "97505e6ae494b82ad21520b7c6022c7b483d6e56c2b8188c294876be98b761b2"
+        ],
+        [
+          993,
+          1404,
+          "6d22d12850b4ee6b24a2349b4e3691a0d1a9e2d0602ba4ca362603c55dbb6a53"
+        ],
+        [
+          993,
+          1404,
+          "d2368999a86efd2ae902c26cec64854708d26150c40f750c4a194bb70e15e8c9"
+        ],
+        [
+          993,
+          1404,
+          "9d9c877207ac63eccf0b458243d04587395565acfd248c8e76572fe1b03e1d0c"
+        ],
+        [
+          993,
+          1404,
+          "23809685ee63522186177a9c0e7c402384b0588b0ede3e004fb2c2b093c0f715"
+        ],
+        [
+          993,
+          1404,
+          "3e97182812f4e7f92b780bcfadea1419de67110eb0a0850e83c17636dbc2ea9a"
+        ],
+        [
+          993,
+          1404,
+          "dedd48c7e7d324973f342f149c40f9b728b6ea4ee9aa03e83e060b4c390af1c4"
+        ],
+        [
+          993,
+          1404,
+          "baf61f7e38a8dd26f1c5ec4e5f524ab5a2e395275bee3cfb480b3d973062ad2f"
+        ],
+        [
+          993,
+          1404,
+          "67696d6e853cd2fdd74f0ec7a13a15e512b719a66f7392aee86e500eaf7a2a7b"
+        ],
+        [
+          993,
+          1404,
+          "2efd7445f1427aca84cea8a21f3bf3889324a50207095400d47577b16497ecfa"
+        ],
+        [
+          993,
+          1404,
+          "c41ad85e137f48738d93a24e5f3a7ece7a457effc8a16c7293121166cba3c0c8"
+        ],
+        [
+          993,
+          1404,
+          "dad73d438ce206b1b3442676547abfcf4329e9de316fea40b6e52af2a1728e99"
+        ],
+        [
+          993,
+          1404,
+          "7e4750f1bc04011f80e886863940c39434e1be7c3b98365239e6e5fbc39d5881"
+        ],
+        [
+          993,
+          1404,
+          "cbaec4dad5385c1afe79277bee6b4ef9404ecc718cf24d07778432dc701e3471"
+        ],
+        [
+          993,
+          1404,
+          "959fdba7c0d1ea1f86e24eaae0b3a9708be093141fac06f6c8dbaa41483d7c86"
+        ],
+        [
+          993,
+          1404,
+          "80f1f683dff184543c155377063be1c5f3cd982c8a18c517baac871f64ae7045"
+        ],
+        [
+          993,
+          1404,
+          "ca958a09e29c3d5a0eecf730cd5a2e4da5f78f456d826aab69a601a723560206"
+        ],
+        [
+          993,
+          1404,
+          "08153dda692b774268d80c5f45e8fa4b24346d74b748c287694744d8e32d56c9"
+        ],
+        [
+          993,
+          1404,
+          "dbd811ad946710adba0ebb48651ac2c6eff458181ce17d18d72a0924ad00c7e6"
+        ],
+        [
+          993,
+          1404,
+          "ed29563f42a2bbdf245a9661f00084a85f3f14b810eb4b308181f43438ec245f"
+        ],
+        [
+          993,
+          1404,
+          "1bf54a8606201e5517f441e64d094df4c7e91f01a9d04124e8e2e12e819f06f3"
+        ]
+      ]
+    }
+  },
+  "checks": {
+    "environment": {
+      "platform": "little-endian Windows",
+      "CPython": "3.12.14",
+      "NumPy": "2.3.5",
+      "PowerShell": "7.7.0",
+      "PARI/GP": "2.19.1"
+    },
+    "groups_run_from_extracted_checks": [
+      "sample",
+      "heights",
+      "small",
+      "seven",
+      "gp",
+      "pre11",
+      "catalogue",
+      "pre12",
+      "blocks11",
+      "even"
+    ],
+    "options": [
+      "--gp",
+      "/path/to/gp",
+      "--data11",
+      "ATG-Fermat-20261220-blocks11.zip",
+      "--results",
+      "/new/path"
+    ],
+    "manifest_and_record_check": [
+      "PASS 446 listed files",
+      "PASS 28 Lean cost schedules, both strict cutoff tables and all rounded steps",
+      "PASS 65 printed height rows, integer cutoffs and 30 first-stage counts",
+      "PASS 416 leading coefficients, 10326 block indices and saved digest",
+      "     Block identities use stored hashes. Use the separate data file to rehash all 21-byte rows.",
+      "PASS both signed twelve-full records and the corrected fraction count",
+      "PASS signed recovery with stated analytic rows, 10 distinct equalities, identical to Lean input",
+      "PASS saved Lean indexes (54 + 105 + 10 files), 651 axiom lines, 8 arguments of strong",
+      "PASS conditional tail, equivalences, local order implication and denominator reports",
+      "     For a new Lean compilation use lean/compile.py, not this record check.",
+      "PASS uniform bounds 29125864 magnitude pairs, second comparison 886",
+      "PASS order eleven, Legendre slope > 1.253234",
+      "PASS first costs, D < 28.42826 and K_A < 6.24304",
+      "PASS twelve-full, both starts, H < 179 and |N| < 2^222",
+      "PASS two cubic witnesses giving (3,-2,1)"
+    ],
+    "compared_program_runs": 65,
+    "omitted_groups": [
+      "full11",
+      "full12"
+    ],
+    "scope": "Eleven and twelve use their archived full runs. Fresh tests include an eleven prefix capped at 2000, two differently ordered twelve prefixes of 100, eleven retained block verification and twelve aggregate counts through the number of lattices. The even group includes project. See checks/README.md for the exact scope of each comparison.",
+    "logs_in_review_zip": "replayed/",
+    "logs": {
+      "affine-check.txt": {
+        "sha256": "bb6d3b363aefc2946aa5a3f7143efdd6dd9b39906860195dcc18fc589601832d",
+        "bytes": 1566
+      },
+      "arcs-certify.txt": {
+        "sha256": "70e992c8448980b822361e45bdcd6fb8a85f8c7edc84e8f3297e5ca50d8d6ed0",
+        "bytes": 2886
+      },
+      "arcs-example.txt": {
+        "sha256": "4f00adb932bed4d674aefa99960c6081760c94ad82af43bc1ec3db76fb8340e6",
+        "bytes": 624
+      },
+      "arcs-single.txt": {
+        "sha256": "c9ad89f37c9b05d1819400c37a0989df3aa43a61a7396647b5b8e5ec44136fbf",
+        "bytes": 669
+      },
+      "audit-algebra.txt": {
+        "sha256": "68d645b0f7d91d27436d378e9ed49b8432c033a1691770997069732e5f3d7163",
+        "bytes": 247
+      },
+      "audit-blocks.txt": {
+        "sha256": "9a65ef2c96fc4e314fe0e8824a1ce71bcb45c3924f50cf10cb9883452b82668c",
+        "bytes": 855
+      },
+      "audit-count12.txt": {
+        "sha256": "9375e9adff7ff1be502858954389e3366954f6411f74d83e4663842a00f9f6b2",
+        "bytes": 1359
+      },
+      "audit-directions.txt": {
+        "sha256": "da2c0282688fd62d7e3c08be388fde686fcc28a4da5c0ca306683ce138f370d5",
+        "bytes": 519
+      },
+      "audit-dyadic.txt": {
+        "sha256": "55259bfeb8848f238d9346ddf0e89c45db49ae71a90444929292d94bc1b25106",
+        "bytes": 2237
+      },
+      "audit-newton.txt": {
+        "sha256": "e4f958f4b1da22cced2242960e9f30e18340fb69a9fb22d9cfb30cd49865731a",
+        "bytes": 2235
+      },
+      "audit-ranges11.txt": {
+        "sha256": "5ed8bb7d2169f09d2396cd9e01832340d994b795d81e4adebbe9acfd59b46b6b",
+        "bytes": 730
+      },
+      "audit-rational11.txt": {
+        "sha256": "8fcb615a90b8a62ad110c52178d742cc3d7230ff4977c4e41c66052af372416a",
+        "bytes": 517
+      },
+      "audit-rows.txt": {
+        "sha256": "76d9258bcc3d27af6d6e26b51b6197ae755236cab7138cee8e5366f7446897ce",
+        "bytes": 7641
+      },
+      "audit-six.txt": {
+        "sha256": "b3b2101eadadcb0fb370afcbfdac0405958ff552ddc589c24d174682628e8a07",
+        "bytes": 683
+      },
+      "audit-stages.txt": {
+        "sha256": "b723e387a617dde723d3ae75bf879167dea982027fe9c6f69ec976d64d5f229b",
+        "bytes": 376
+      },
+      "catalogue-audit.txt": {
+        "sha256": "af9ecf3b8d041cfccfb8c2c2facf8d3975235652f793a7fd4e13a8a807ef3331",
+        "bytes": 267
+      },
+      "charts-faces.txt": {
+        "sha256": "19a3c73477536bb61a0f232e29264d6b2f8bf9e36484bc7418a31a75c8844350",
+        "bytes": 1269
+      },
+      "eleven-count.txt": {
+        "sha256": "0b943f3769b8046940fdf65f64891422bdf03cabea05e05268879d54221bbc31",
+        "bytes": 723
+      },
+      "eleven-limits.txt": {
+        "sha256": "9c3d212ad54c5491241edf06fb88576c4e0f044dd7f3f0852e3820fea5517a8d",
+        "bytes": 1761
+      },
+      "eleven-local.txt": {
+        "sha256": "ce1033d3c39166f9101ac17a8363b36058da76a7ae4dc1711536bc28969cc074",
+        "bytes": 76
+      },
+      "eleven-shorter.txt": {
+        "sha256": "346216e6dadf5b6a0f7a90e7b8f48d07f818116982a49d576dd0c141276bf8be",
+        "bytes": 139
+      },
+      "eleven-validate.txt": {
+        "sha256": "1b576b943b27d0107d5ea5614e8e4cbf8301852fcf072ec132f15f066365cac3",
+        "bytes": 264
+      },
+      "eleven-verify_rows-2.txt": {
+        "sha256": "f4151f14b17d75a7b55b4320425a0329f27b061275ebc0bb30e62a0ae1935203",
+        "bytes": 427
+      },
+      "eleven-verify_rows-3.txt": {
+        "sha256": "ea5630adf1a1e6e5660230b2d550dbb982c86d91110e7be6c9963f6fb4517d42",
+        "bytes": 457
+      },
+      "eleven-verify_rows.txt": {
+        "sha256": "a5d620f3b257f007779f3f6630e2ce71a83e4a0b8cee23bd201b2a0c250fb84c",
+        "bytes": 375
+      },
+      "even-build.txt": {
+        "sha256": "31166b35d5da51c57aa925f419a97cbd6ad3301948a99bc78a82c08fd81a0bed",
+        "bytes": 1913
+      },
+      "even-end-2.txt": {
+        "sha256": "5235989501963955672a14a9025ecbf4d60cdb7dadc78933124ae3dd1a69e106",
+        "bytes": 1252
+      },
+      "even-end.txt": {
+        "sha256": "5235989501963955672a14a9025ecbf4d60cdb7dadc78933124ae3dd1a69e106",
+        "bytes": 1252
+      },
+      "even-planes.txt": {
+        "sha256": "937046581ed88737272cd280336dd789df699e843e15150d586640444e89b003",
+        "bytes": 563
+      },
+      "even-repeat.txt": {
+        "sha256": "fc7d02f86bb54e74f0d05b7e7e281646a29a850eac92ddfac89fa66c75cff5df",
+        "bytes": 1203
+      },
+      "even-sieve.txt": {
+        "sha256": "cd6bd91f17c7ecb518ee3caccb7c5ea3f5b66a24a7eb75266b6382a391ba43e8",
+        "bytes": 1257
+      },
+      "five-bound.txt": {
+        "sha256": "c8fc4d7e79a0a84f8eaf596c1e5fa1d71a1de0d7d23399a8fedfc33c7bad97d9",
+        "bytes": 277
+      },
+      "five-rational.txt": {
+        "sha256": "47c8316dae6f654b3e62b9fb6069ed32fed5305e0284b32201b30b6ef9b5d446",
+        "bytes": 490
+      },
+      "four-four27.txt": {
+        "sha256": "6ba8da830b8890e21fbd8c34c1987c7b92e87bba486c74284e2aade2b83e6bb5",
+        "bytes": 288
+      },
+      "general-audit.txt": {
+        "sha256": "f4a301a82460f7b96edbec9d9d6a9993464c8c11b04777bf82fd282b5e5f7058",
+        "bytes": 1116
+      },
+      "general-endpoints.txt": {
+        "sha256": "98c48998d4d4fd27bd74f7cb541c452fb2b93f4fbcb921c11fff1304894a1e10",
+        "bytes": 906
+      },
+      "general-minus_two.txt": {
+        "sha256": "a2addbc01093c55bf111c4a822810cbedb0103853a3e95f7651ba21afce36af4",
+        "bytes": 407
+      },
+      "general-mordell.txt": {
+        "sha256": "ce08244c2203f5ab164b197505874804961da27f8cba4781c9aa747ae2833c2e",
+        "bytes": 344
+      },
+      "general-primitive.txt": {
+        "sha256": "1b50a7fd3dd37ee7f44aedc1ee44a2a214fae3740f38d2ec43caa12aa2e25d9d",
+        "bytes": 195
+      },
+      "general-uniform.txt": {
+        "sha256": "072b9c9bfb809710dcdbba4e05d0ccc00c00b0c9927d7bac4337abbbf9c94fda",
+        "bytes": 1010
+      },
+      "mixed-columns.txt": {
+        "sha256": "ae39b863a10a5f7729c13594cdd7f11412387c5d01e2960d6ed6d70575edbae9",
+        "bytes": 302
+      },
+      "mixed-finite.txt": {
+        "sha256": "391c90d6c9253a0766213a047693c4c02839cf59a8588e9c0d13fcbba4a97e72",
+        "bytes": 624
+      },
+      "mixed-height.txt": {
+        "sha256": "6aaeb048ef952da1e410d44dbdfbbae9406606008b84ca63954e12c3be83ff72",
+        "bytes": 1060
+      },
+      "nine-bounded.txt": {
+        "sha256": "1f874b86511689e240ce01d6519268666afd9472c8cf5401e1918d572817fa5b",
+        "bytes": 427
+      },
+      "orbit-orbit.txt": {
+        "sha256": "ec1dfbf6e1a7af925fcd0462a8fc80dc5016be6b40fdd462118847eedf86549c",
+        "bytes": 851
+      },
+      "prefix-check.txt": {
+        "sha256": "fce0268858845bf2db030cd81698b8070e13ba211af50407a0e825ed2942013b",
+        "bytes": 465
+      },
+      "quintic-rounding.txt": {
+        "sha256": "0d82760b6fc34d8c0c384ddd7e4270ad2da8f1f70a59be2617402f481b3ea11c",
+        "bytes": 627
+      },
+      "quintic-small_local.txt": {
+        "sha256": "9c7960e1718816170e39927721b49d1c9e664686845a3d10f5c2f5635782b0c7",
+        "bytes": 253
+      },
+      "quintic-univariate.txt": {
+        "sha256": "7d455a7a8f3d666fdf6702f403cb198ffe8082a698c4a1b8f1c24c7f374e5a97",
+        "bytes": 2290
+      },
+      "seven-curves-2.txt": {
+        "sha256": "42b9ed2f496cf5ddc570e77204d30cae26cb7f06f9501e36e65b66a2848f2356",
+        "bytes": 477
+      },
+      "seven-curves.txt": {
+        "sha256": "85b49eef321452e999a71cc0f9c0e0bb24128a1b94b5087f42423232939d4bc3",
+        "bytes": 264
+      },
+      "seven-planes.txt": {
+        "sha256": "c14cacf4a226d9b522a2be64cdf39c7a5ea4f83fc7a9279912e0bbb32316d989",
+        "bytes": 855
+      },
+      "seven-quotient.txt": {
+        "sha256": "d54fc8cecd2f44feaab6044d0d75d259a8cf733fc53f9cab862c51adbfc1eb9d",
+        "bytes": 250
+      },
+      "seven-radii.txt": {
+        "sha256": "b663ca6c2eed87e9e11514eeaac219dcdbd16947a4a0f3964d5dc117420fbbf6",
+        "bytes": 145
+      },
+      "seven-syzygy.txt": {
+        "sha256": "c1aa06dbd101702c5e4065d3d763d43f851ebaa52b08b18d7caef5a33da93bfa",
+        "bytes": 503
+      },
+      "seven-t5.txt": {
+        "sha256": "eca231969913a3de98132ed309e54bb21e548fcb78eeac96b230e5d30b6d8e16",
+        "bytes": 1297
+      },
+      "twelve-alternative.txt": {
+        "sha256": "1031d0972dc23dda4253dc58500ad9153843d4f7288f466a4d20c3502bc87ef8",
+        "bytes": 356
+      },
+      "twelve-check_local.txt": {
+        "sha256": "cc0e2dc9f1a3c37d2574c51299dbbd8459459a7a4af5bf67221934cf5460ea6b",
+        "bytes": 470
+      },
+      "twelve-cross.txt": {
+        "sha256": "91d35907aef91f546a695e8e9c5a32e55a6708dd70cb8c17f1fc3107244530c4",
+        "bytes": 136
+      },
+      "twelve-farey.txt": {
+        "sha256": "4260af54dabc9c5b6b91f0bf2a11bbb8dab69e0141ed3716e6c4d09953693220",
+        "bytes": 49
+      },
+      "twelve-height.txt": {
+        "sha256": "54e25e87058e33384f5dc07277d8b61538fc2176eb546a2de6fe31e454b181e7",
+        "bytes": 1648
+      },
+      "twelve-roots.txt": {
+        "sha256": "ba12e2e62170603c99a307fcfff684413a673a25127d5fe968dd688c19d500e9",
+        "bytes": 37
+      },
+      "twelve-search.txt": {
+        "sha256": "ce9ec5b61730c0ff00ff29fa00385e7e559812c68f05c5dd593917a1579ac7a8",
+        "bytes": 319
+      },
+      "twelve-shells.txt": {
+        "sha256": "f6112c8f28753e1b09a50a26d5237639606dd60b67493ee06550d3b4badfeded",
+        "bytes": 639
+      },
+      "twelve-sizes.txt": {
+        "sha256": "c90fccb5a88c4200fedeceed0f898e2ec5ecec5eeb2cafd0a32cd9d3b6260af3",
+        "bytes": 168
+      }
+    }
+  },
+  "lean": {
+    "version": "4.36.0",
+    "tested_mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "parts": {
+      "assembly": {
+        "count_including_diagnostics": 54,
+        "index_sha256": "c0ef86ca1e3ab6f9748cc1cfc12423e560bb94e6319ddd251fe6b55db0e76497",
+        "verified_earlier": true,
+        "recompiled_from_extracted_zip": true
+      },
+      "cubic": {
+        "count_including_diagnostics": 105,
+        "index_sha256": "90c6bbf71acb160890df5c644b3df24057a3b554521b95661e5eeedbad51b64c",
+        "verified_earlier": true,
+        "recompiled_from_extracted_zip": true
+      },
+      "applications": {
+        "count_including_diagnostics": 10,
+        "index_sha256": "e6615bc9d85d417b0fa1d1ad54d97be04080c0c79c7e38dcd2477f23bc54e03c",
+        "verified_earlier": true,
+        "recompiled_from_extracted_zip": true
+      }
+    },
+    "scope": "All three groups were recompiled locally in a new output directory from the extracted verification package. Build indexes and logs were compared with the prior build. The optional external Beal adapter is not included in the compilation. Costs12 and Packets12 are still hypotheses of the signed classification implication."
+  }
+}

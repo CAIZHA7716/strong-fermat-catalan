@@ -1,0 +1,217 @@
+Lean exit code 0
+SFC3.Complete.leading_frame {F : SFC3.Cubic ℝ} {d : ℝ} (hd : d ≠ 0) (ha : F.A ≠ 0) (hδ : F.delta = 4 * d) :
+  ∃ W, F = (SFC3.Normal.standard d).change W ∧ |W.det| = SFC3.Normal.t d
+SFC3.Complete.target_frame {G : SFC3.Cubic ℤ} {d z w : ℤ} (hd : d ≠ 0) (hδ : G.delta = 4 * d) (hc : z.gcd w = 1)
+  (hz : G.eval z w ≠ 0) : ∃ W, SFC3.Scaled.Form (↑d) G W
+SFC3.Complete.diagonal (G : SFC3.Cubic ℤ) (x y : ℤ) : SFC3.Complete.pol G x y x y = G.eval x y
+SFC3.Complete.hess (G : SFC3.Cubic ℤ) (x y : ℤ) :
+  (G.B * x + G.C * y) ^ 2 - (G.A * x + G.B * y) * (G.C * x + G.D * y) = G.H x y
+SFC3.Complete.poly_formula (G : SFC3.Cubic ℤ) (T : SFC3.BasisMap ℤ) (m : ℤ) :
+  SFC3.Complete.poly G T m =
+    { a := SFC3.Complete.pol G T.p T.u T.p T.u / m, b := 3 * SFC3.Complete.pol G T.p T.u T.q T.v / m,
+      c := 3 * SFC3.Complete.pol G T.q T.v T.p T.u / m, d := SFC3.Complete.pol G T.q T.v T.q T.v / m }
+SFC3.Complete.poly_disc {G : SFC3.Cubic ℤ} {T : SFC3.BasisMap ℤ} {m d g : ℤ} (h : SFC3.Lattice.Divides m (G.change T))
+  (hm : 0 < m) (hg : g * |T.det| = m) (hδ : G.delta = 4 * d) :
+  SFC3.Count.disc (SFC3.Complete.poly G T m) * g ^ 6 = -108 * d * m ^ 2
+SFC3.Complete.poly_value {G : SFC3.Cubic ℤ} {T : SFC3.BasisMap ℤ} {m : ℤ} (h : SFC3.Lattice.Divides m (G.change T))
+  (x y : ℤ) : G.eval (T.fst x y) (T.snd x y) = m * SFC3.Signs.value (SFC3.Complete.poly G T m) x y
+SFC3.Complete.poly_unit {G : SFC3.Cubic ℤ} {T : SFC3.BasisMap ℤ} {m : ℤ} (h : SFC3.Lattice.Divides m (G.change T))
+  (hm : 0 < m) {x y : ℤ} (he : |G.eval (T.fst x y) (T.snd x y)| = m) :
+  |SFC3.Signs.value (SFC3.Complete.poly G T m) x y| = 1
+SFC3.Complete.real_value {m : ℤ} {F : SFC3.Cubic ℤ} (h : SFC3.Lattice.Divides m F) (x : ℝ) :
+  F.real.eval x 1 =
+    ↑m *
+      SFC3.Signs.eval
+        { a := (SFC3.Lattice.quotient F m).a, b := (SFC3.Lattice.quotient F m).b, c := (SFC3.Lattice.quotient F m).c,
+            d := (SFC3.Lattice.quotient F m).d }.real
+        x
+SFC3.Complete.poly_root {G : SFC3.Cubic ℤ} {T : SFC3.BasisMap ℤ} {m : ℤ} (h : SFC3.Lattice.Divides m (G.change T))
+  (hm : 0 < m) (α : ℝ) :
+  G.real.eval (T.real.fst α 1) (T.real.snd α 1) = 0 ↔ SFC3.Signs.eval (SFC3.Complete.poly G T m).real α = 0
+SFC3.Complete.step_size {K Y s : ℤ} (hk : 2 ≤ K) (hs : 1 ≤ s) (hy : s ≤ Y) :
+  have r := min Y (K * s ^ 2 / 2);
+  s ≤ r ∧ r ≤ Y ∧ 2 * r ≤ K * s ^ 2
+SFC3.Complete.Chain.cover {j : SFC3.Signs.Coeff ℤ} {K Y s y : ℤ} {l : List (SFC3.Complete.Segment j)}
+  (h : SFC3.Complete.Chain K Y s l) (hs : s ≤ y) (hy : y ≤ Y) : ∃ t ∈ l, t.Valid K Y ∧ t.lo ≤ y ∧ y ≤ t.hi
+SFC3.Complete.Chain.hit {j : SFC3.Signs.Coeff ℤ} {K Y x y : ℤ} {l : List (SFC3.Complete.Segment j)}
+  (h : SFC3.Complete.Chain K Y 1 l) (hk : 2 ≤ K) (hd : SFC3.Count.disc j ≠ 0) (hy : 1 ≤ y) (hu : y ≤ Y)
+  (hc : x.gcd y = 1) (near : ∃ α, SFC3.Signs.eval j.real α = 0 ∧ 2 * ↑K * ↑y ^ 3 * |↑x / ↑y - α| < 1) :
+  SFC3.Complete.Hit l x y
+SFC3.Complete.Output.first_of_zero {j : SFC3.Signs.Coeff ℤ} {x y : ℤ} {l : List (SFC3.Complete.Segment j)}
+  (hz : SFC3.Count.count j = 0) (ho : SFC3.Complete.Output l x y) : x = 1 ∧ y = 0 ∧ |j.a| = 1
+SFC3.Complete.Output.nonempty_count {j : SFC3.Signs.Coeff ℤ} {x y : ℤ} {l : List (SFC3.Complete.Segment j)}
+  (ho : SFC3.Complete.Output l x y) : 0 < SFC3.Count.count j
+SFC3.Complete.Cut.real {G : SFC3.Cubic ℤ} {T : SFC3.BasisMap ℤ} {P : SFC3.BasisMap ℝ} {d M g B w : ℤ}
+  (c : SFC3.Complete.Cut G T d M g B w) (hb : 0 < B) (f : SFC3.Scaled.Form (↑d) G P) :
+  100 * ↑B ^ 2 ≤ 49 * (|↑d| * ↑M ^ 2) * ↑w ^ 4 ∨
+    SFC3.Scaled.Q (↑d) P ↑T.p ↑T.u * (121 * ↑w ^ 4 * (↑B - 1) + if 0 < ↑d then 50 * ↑g ^ 2 else 0) <
+      121 * ↑w ^ 4 * ↑w ^ 2 * (|↑d| * ↑M ^ 2)
+SFC3.Complete.Bounds.truncate {G : SFC3.Cubic ℤ} {T : SFC3.BasisMap ℤ} {P : SFC3.BasisMap ℝ} {d M g K B Y m b x y : ℤ}
+  (h : SFC3.Complete.Bounds G T d M g K B Y) (f : SFC3.Scaled.Form (↑d) G P) (grid : SFC3.Scaled.Grid (↑d) P T ↑M ↑m ↑g)
+  (hy : 1 ≤ y) (hf : |G.eval (T.fst x y) (T.snd x y)| = m) (hh : G.H (T.fst x y) (T.snd x y) = -b) (hb : -b < B) : y ≤ Y
+SFC3.Complete.Checked.positive {G : SFC3.Cubic ℤ} {T : SFC3.BasisMap ℤ} {d m g K B Y x y b : ℤ}
+  {l : List (SFC3.Complete.Segment (SFC3.Complete.poly G T m))} (h : SFC3.Complete.Checked G T d m g K B Y l)
+  {P : SFC3.BasisMap ℝ} (f : SFC3.Scaled.Form (↑d) G P) (hy : 1 ≤ y) (hc : x.gcd y = 1)
+  (hf : |G.eval (T.fst x y) (T.snd x y)| = m) (hh : G.H (T.fst x y) (T.snd x y) = -b) (hb : -b < B) :
+  SFC3.Complete.Hit l x y
+SFC3.Complete.orient {T : SFC3.BasisMap ℤ} {x y z w : ℤ} (rep : SFC3.Lattice.Represents T z w (x, y))
+  (hc : x.gcd y = 1) : ∃ X Y, SFC3.Complete.EitherSign T z w X Y ∧ X.gcd Y = 1 ∧ (X = 1 ∧ Y = 0 ∨ 1 ≤ Y)
+SFC3.Complete.EitherSign.transport {T : SFC3.BasisMap ℤ} {x y z w : ℤ} (h : SFC3.Complete.EitherSign T z w x y)
+  (G : SFC3.Cubic ℤ) :
+  |G.eval (T.fst x y) (T.snd x y)| = |G.eval z w| ∧
+    G.H (T.fst x y) (T.snd x y) = G.H z w ∧ (T.fst x y).gcd (T.snd x y) = z.gcd w
+SFC3.Complete.one_grid.{u_1} {G : SFC3.Cubic ℤ} {T : SFC3.BasisMap ℤ} {d m g K B Y b z w : ℤ}
+  {l : List (SFC3.Complete.Segment (SFC3.Complete.poly G T m))} {ι : Type u_1} [Fintype ι] {R : ι → SFC3.Lattice.Row}
+  (h : SFC3.Complete.Checked G T d m g K B Y l) (hr : SFC3.Lattice.Good R) (ht : SFC3.Lattice.Certificate R T)
+  (hz : SFC3.Lattice.InL R z w) (hc : z.gcd w = 1) (hf : |G.eval z w| = m) (hh : G.H z w = -b) (hb : -b < B) :
+  ∃ x y, SFC3.Complete.EitherSign T z w x y ∧ x.gcd y = 1 ∧ SFC3.Complete.Output l x y
+SFC3.Complete.Output.eval_abs {G : SFC3.Cubic ℤ} {T : SFC3.BasisMap ℤ} {m x y : ℤ}
+  {l : List (SFC3.Complete.Segment (SFC3.Complete.poly G T m))} (h : SFC3.Complete.Output l x y) (hm : 0 < m)
+  (hv : SFC3.Lattice.Divides m (G.change T)) : |G.eval (T.fst x y) (T.snd x y)| = m
+SFC3.Complete.recover_of_sign {G : SFC3.Cubic ℤ} {T : SFC3.BasisMap ℤ} {d m B a b x y z w : ℤ}
+  (s : SFC3.Complete.Solution a b d m B) (e : SFC3.Complete.EitherSign T z w x y) (hc : z.gcd w = 1)
+  (hf : |G.eval z w| = m) (hh : G.H z w = -b) : SFC3.Complete.recover G T d m B x y = some (a, b, d * m ^ 2)
+SFC3.Complete.recover_sound {G : SFC3.Cubic ℤ} {T : SFC3.BasisMap ℤ} {d m B a b x y N : ℤ}
+  (he : SFC3.Complete.recover G T d m B x y = some (a, b, N)) :
+  N = d * m ^ 2 ∧
+    SFC3.Complete.Solution a b d m B ∧
+      (T.fst x y).gcd (T.snd x y) = 1 ∧ |G.eval (T.fst x y) (T.snd x y)| = m ∧ G.H (T.fst x y) (T.snd x y) = -b
+SFC3.Complete.verify_one.{u_1} {G : SFC3.Cubic ℤ} {T : SFC3.BasisMap ℤ} {d m g K B Y a b z w : ℤ}
+  {l : List (SFC3.Complete.Segment (SFC3.Complete.poly G T m))} {ι : Type u_1} [Fintype ι] {R : ι → SFC3.Lattice.Row}
+  (h : SFC3.Complete.Checked G T d m g K B Y l) (hr : SFC3.Lattice.Good R) (ht : SFC3.Lattice.Certificate R T)
+  (s : SFC3.Complete.Solution a b d m B) (hz : SFC3.Lattice.InL R z w) (hc : z.gcd w = 1) (hf : |G.eval z w| = m)
+  (hh : G.H z w = -b) :
+  ∃ x y,
+    SFC3.Complete.EitherSign T z w x y ∧
+      x.gcd y = 1 ∧ SFC3.Complete.Output l x y ∧ SFC3.Complete.recover G T d m B x y = some (a, b, d * m ^ 2)
+SFC3.Complete.mem_cols {j : SFC3.Signs.Coeff ℤ} {x y : ℤ} {l : List (SFC3.Complete.Segment j)} :
+  (x, y) ∈ SFC3.Complete.cols l ↔ SFC3.Complete.Output l x y
+SFC3.Complete.mem_results {G : SFC3.Cubic ℤ} {T : SFC3.BasisMap ℤ} {d m B a b N : ℤ}
+  {l : List (SFC3.Complete.Segment (SFC3.Complete.poly G T m))} :
+  (a, b, N) ∈ SFC3.Complete.results G T d m B l ↔
+    ∃ x y, SFC3.Complete.Output l x y ∧ SFC3.Complete.recover G T d m B x y = some (a, b, N)
+SFC3.Complete.results_sound {G : SFC3.Cubic ℤ} {T : SFC3.BasisMap ℤ} {d m B a b N : ℤ}
+  {l : List (SFC3.Complete.Segment (SFC3.Complete.poly G T m))} (h : (a, b, N) ∈ SFC3.Complete.results G T d m B l) :
+  N = d * m ^ 2 ∧ SFC3.Complete.Solution a b d m B
+SFC3.Complete.results_iff.{u_1} {G : SFC3.Cubic ℤ} {T : SFC3.BasisMap ℤ} {d m B K g Y a b N : ℤ}
+  {l : List (SFC3.Complete.Segment (SFC3.Complete.poly G T m))} {ι : Type u_1} [Fintype ι] {R : ι → SFC3.Lattice.Row}
+  (h : SFC3.Complete.Checked G T d m g K B Y l) (hr : SFC3.Lattice.Good R) (ht : SFC3.Lattice.Certificate R T) :
+  (a, b, N) ∈ SFC3.Complete.results G T d m B l ↔
+    N = d * m ^ 2 ∧
+      SFC3.Complete.Solution a b d m B ∧ ∃ z w, SFC3.Lattice.InL R z w ∧ z.gcd w = 1 ∧ |G.eval z w| = m ∧ G.H z w = -b
+SFC3.Complete.Packet.checked.{u_1} {ι : Type u_1} [Fintype ι] {p e : ι → ℕ} {R : ι → SFC3.Lattice.Row}
+  {G : SFC3.Cubic ℤ} {d m B : ℤ} (c : SFC3.Complete.Packet G R d m B) (hd : d ≠ 0) (hδ : G.delta = 4 * d)
+  (h : SFC3.Lattice.Factors p e) (hm : SFC3.Lattice.target p e = m)
+  (f : ∀ (i : ι), SFC3.Lattice.Fits G (p i) (e i) (R i)) :
+  SFC3.Complete.Checked G c.T d m (↑(m.gcd 3)) c.K B c.Y c.bands
+SFC3.Complete.Solution.coprime {d m B a b : ℤ} (s : SFC3.Complete.Solution a b d m B) : b.gcd m = 1
+SFC3.Complete.Solution.units.{u_1} {ι : Type u_1} [Fintype ι] {p e : ι → ℕ} {G : SFC3.Cubic ℤ} {d m B a b z w : ℤ}
+  (s : SFC3.Complete.Solution a b d m B) (h : SFC3.Lattice.Factors p e) (hm : SFC3.Lattice.target p e = m)
+  (hh : G.H z w = -b) (i : ι) : ¬↑(p i) ∣ G.H z w
+SFC3.Complete.pick_branch.{u_1} {ι : Type u_1} [Fintype ι] {p e : ι → ℕ} {G : SFC3.Cubic ℤ} {d m B a b : ℤ}
+  (h : SFC3.Lattice.Factors p e) (hm : SFC3.Lattice.target p e = m) (hd : d ≠ 0) (s : SFC3.Complete.Solution a b d m B)
+  (rep : SFC3.Representative a b d m G) : ∃ R, SFC3.Complete.Branch G p e R a b d m B
+SFC3.Complete.from_solution.{u_1} {ι : Type u_1} [Fintype ι] {p e : ι → ℕ} {d m B a b : ℤ}
+  (h : SFC3.Lattice.Factors p e) (hm : SFC3.Lattice.target p e = m) (hd : d ≠ 0)
+  (s : SFC3.Complete.Solution a b d m B) :
+  ∃ G, SFC3.Candidate d G ∧ SFC3.Representative a b d m G ∧ ∃ R, SFC3.Complete.Branch G p e R a b d m B
+SFC3.Complete.sixfold {m d u : ℕ} {N D : ℤ} (h : SFC3.Kernel.Decomposition N D d u m) : SFC3.Kernel.Full 6 m
+SFC3.Complete.support_factors {m : ℕ} (h : SFC3.Kernel.Full 6 m) :
+  SFC3.Lattice.Factors (SFC3.Complete.primes m) (SFC3.Complete.orders m)
+SFC3.Complete.support_target {m : ℕ} (hm : 0 < m) :
+  SFC3.Lattice.target (SFC3.Complete.primes m) (SFC3.Complete.orders m) = ↑m
+SFC3.Complete.full12_branch {N a b B : ℤ} (hn : N ≠ 0) (full : SFC3.Kernel.Full12 N) (ha : 0 < a) (hb : b ≠ 0)
+  (hu : |b| < B) (cop : b.gcd N = 1) (eq : a ^ 2 + b ^ 3 = N) :
+  ∃ D d u m,
+    SFC3.Kernel.Decomposition N D d u m ∧
+      ∃ G,
+        SFC3.Candidate D G ∧
+          SFC3.Representative a b D (↑m) G ∧
+            ∃ R, SFC3.Complete.Branch G (SFC3.Complete.primes m) (SFC3.Complete.orders m) R a b D (↑m) B
+SFC3.Complete.full12_output {N a b B : ℤ} (hn : N ≠ 0) (full : SFC3.Kernel.Full12 N) (ha : 0 < a) (hb : b ≠ 0)
+  (hu : |b| < B) (cop : b.gcd N = 1) (eq : a ^ 2 + b ^ 3 = N)
+  (supply :
+    ∀ (D : ℤ) (d u m : ℕ),
+      SFC3.Kernel.Decomposition N D d u m →
+        ∀ (G : SFC3.Cubic ℤ),
+          SFC3.Candidate D G →
+            ∀ (R : SFC3.Complete.Support m → SFC3.Lattice.Row),
+              (∀ (i : SFC3.Complete.Support m),
+                  SFC3.Lattice.Fits G (SFC3.Complete.primes m i) (SFC3.Complete.orders m i) (R i)) →
+                Nonempty (SFC3.Complete.Packet G R D (↑m) B)) :
+  ∃ D d u m, SFC3.Kernel.Decomposition N D d u m ∧ ∃ G, SFC3.Candidate D G ∧ ∃ R c, (a, b, N) ∈ c.out
+SFC3.Complete.RowChecks.good {n : ℕ} {R : Fin n → SFC3.Lattice.Row} (h : SFC3.Complete.RowChecks R) :
+  SFC3.Lattice.Good R
+SFC3.Complete.delta_check (G : SFC3.Cubic ℤ) (d : ℤ) :
+  SFC3.Count.disc { a := G.A, b := 3 * G.B, c := 3 * G.C, d := G.D } = -108 * d ↔ G.delta = 4 * d
+SFC3.Complete.raw_check (G : SFC3.Cubic ℤ) (T : SFC3.BasisMap ℤ) (m : ℤ) :
+  m ∣ SFC3.Complete.pol G T.p T.u T.p T.u ∧
+      m ∣ 3 * SFC3.Complete.pol G T.p T.u T.q T.v ∧
+        m ∣ 3 * SFC3.Complete.pol G T.q T.v T.p T.u ∧ m ∣ SFC3.Complete.pol G T.q T.v T.q T.v ↔
+    SFC3.Lattice.Divides m (G.change T)
+SFC3.Complete.verifier_iff {n : ℕ} {R : Fin n → SFC3.Lattice.Row} {G : SFC3.Cubic ℤ} {T : SFC3.BasisMap ℤ}
+  {a b N d m B K Y : ℤ} {l : List (SFC3.Complete.Segment (SFC3.Complete.poly G T m))} (hd : d ≠ 0) (hm : 0 < m)
+  (hdisc : SFC3.Count.disc { a := G.A, b := 3 * G.B, c := 3 * G.C, d := G.D } = -108 * d)
+  (rows : SFC3.Complete.RowChecks R) (basis : SFC3.Lattice.Certificate R T)
+  (index : ↑(m.gcd 3) * SFC3.Lattice.volume R = m)
+  (raw :
+    m ∣ SFC3.Complete.pol G T.p T.u T.p T.u ∧
+      m ∣ 3 * SFC3.Complete.pol G T.p T.u T.q T.v ∧
+        m ∣ 3 * SFC3.Complete.pol G T.q T.v T.p T.u ∧ m ∣ SFC3.Complete.pol G T.q T.v T.q T.v)
+  (bounds : SFC3.Complete.Bounds G T d (SFC3.Lattice.volume R) (↑(m.gcd 3)) K B Y)
+  (chain : SFC3.Complete.Chain K Y 1 l) :
+  (a, b, N) ∈ SFC3.Complete.results G T d m B l ↔
+    N = d * m ^ 2 ∧
+      SFC3.Complete.Solution a b d m B ∧ ∃ z w, SFC3.Lattice.InL R z w ∧ z.gcd w = 1 ∧ |G.eval z w| = m ∧ G.H z w = -b
+'SFC3.Complete.leading_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Complete.target_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Complete.diagonal' depends on axioms: [propext]
+'SFC3.Complete.hess' depends on axioms: [propext, Quot.sound]
+'SFC3.Complete.poly_formula' depends on axioms: [propext]
+'SFC3.Complete.poly_disc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Complete.poly_value' depends on axioms: [propext]
+'SFC3.Complete.poly_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Complete.real_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Complete.poly_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Complete.step_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Complete.Chain.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Complete.Chain.hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Complete.Output.first_of_zero' depends on axioms: [propext, Quot.sound]
+'SFC3.Complete.Output.nonempty_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Complete.Cut.real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Complete.Bounds.truncate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Complete.Checked.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Complete.orient' depends on axioms: [propext, Quot.sound]
+'SFC3.Complete.EitherSign.transport' depends on axioms: [propext, Quot.sound]
+'SFC3.Complete.one_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Complete.Output.eval_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Complete.recover_of_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Complete.recover_sound' depends on axioms: [propext]
+'SFC3.Complete.verify_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Complete.mem_cols' depends on axioms: [propext, Quot.sound]
+'SFC3.Complete.mem_results' depends on axioms: [propext, Quot.sound]
+'SFC3.Complete.results_sound' depends on axioms: [propext, Quot.sound]
+'SFC3.Complete.results_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Complete.Packet.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Complete.Solution.coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Complete.Solution.units' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Complete.pick_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Complete.from_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Complete.sixfold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Complete.support_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Complete.support_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Complete.full12_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Complete.full12_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Complete.RowChecks.good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Complete.delta_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Complete.raw_check' depends on axioms: [propext]
+'SFC3.Complete.verifier_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Count.verify_counted_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Signs.verify_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Scaled.Form.approx_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Scaled.Form.denominator_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Scaled.Form.checked_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Lattice.Certificate.primitive_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Lattice.Factors.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.integer_representative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Kernel.decompose' depends on axioms: [propext, Classical.choice, Quot.sound]

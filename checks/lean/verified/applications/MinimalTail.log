@@ -1,0 +1,18 @@
+def SFC12.ReducedMordell : Prop :=
+∀ (D X Y : ℤ) (Z : ℕ),
+  SFC12.SixthFree D →
+    D ≠ 0 →
+      X ≠ 0 →
+        Y ≠ 0 →
+          0 < Z →
+            X.natAbs.Coprime Z →
+              Y ^ 2 = X ^ 3 + D * ↑Z ^ 6 →
+                SFC12.Supported D Z → SFC12.Powerful Z → D = 1 ∧ Z = 1 ∧ X = 2 ∧ (Y = 3 ∨ Y = -3)
+SFC12.tail_iff_reduced : SFC3.Route.Tail ↔ SFC12.ReducedMordell
+SFC12.no_perfect_power (ht : SFC3.Route.Tail) {D X Y : ℤ} {Z : ℕ} (hD : D ≠ 0) (hX : X ≠ 0) (hY : Y ≠ 0) (hZ : 1 < Z)
+  (hc : X.natAbs.Coprime Z) (eq : Y ^ 2 = X ^ 3 + D * ↑Z ^ 6) (hs : SFC12.Supported D Z) (z k : ℕ) (hk : 2 ≤ k) :
+  Z ≠ z ^ k
+'SFC12.split_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC12.tail_iff_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC12.no_perfect_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC12.support_example' depends on axioms: [propext, Classical.choice, Quot.sound]

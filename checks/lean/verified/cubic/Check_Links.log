@@ -1,0 +1,86 @@
+def SFC3.Links.HeightInput : Prop :=
+∀ (u v w : ℤ),
+  u ≠ 0 →
+    v ≠ 0 →
+      w ≠ 0 →
+        u + v = w →
+          u.gcd v = 1 →
+            u.gcd w = 1 →
+              v.gcd w = 1 →
+                27 ∣ u * v * w → SFC3.Six.Full (u * v * w).natAbs → SFC3.Six.OrientedHeight u.natAbs v.natAbs w.natAbs
+def SFC3.Links.High11 : ℤ → Prop :=
+fun N => ∀ (p : ℕ), Nat.Prime p → ↑p ∣ N → ↑p ^ 11 ∣ N
+def SFC3.Links.L36.L : ℤ → ℤ → ℤ :=
+fun x y => x * y * (x ^ 2 - y ^ 2) * (x ^ 2 - 9 * y ^ 2)
+def SFC3.Links.L36.n : ℤ → ℤ → ℤ :=
+fun x y => x ^ 2 + 3 * y ^ 2
+def SFC3.Links.L36.R : ℤ → ℤ → ℤ :=
+fun x y => SFC3.Links.L36.n x y ^ 6 - 432 * SFC3.Links.L36.L x y ^ 2
+def SFC3.Links.L36.Equation : ℤ → ℤ → ℤ → ℤ → Prop :=
+fun x y b N => SFC3.Links.L36.R x y ^ 3 * N = -4 * 3 ^ 6 * SFC3.Links.L36.n x y ^ 12 * SFC3.Links.L36.L x y ^ 2 * b ^ 3
+def SFC3.Links.Seven.U : ℤ → ℤ → ℤ :=
+fun m n => m * n * (m - n)
+def SFC3.Links.Seven.P : ℤ → ℤ → ℤ :=
+fun m n => m ^ 2 - m * n + n ^ 2
+def SFC3.Links.Seven.Q : ℤ → ℤ → ℤ :=
+fun m n => m ^ 3 - 8 * m ^ 2 * n + 5 * m * n ^ 2 + n ^ 3
+def SFC3.Links.Seven.g : ℤ → ℤ → ℤ :=
+fun m n =>
+  SFC3.Links.Seven.P m n *
+    (SFC3.Links.Seven.Q m n ^ 2 + 245 * SFC3.Links.Seven.Q m n * SFC3.Links.Seven.U m n +
+      2401 * SFC3.Links.Seven.U m n ^ 2)
+def SFC3.Links.Seven.Equation : ℤ → ℤ → ℤ → ℤ → Prop :=
+fun m n b c => 1728 * b ^ 3 * SFC3.Links.Seven.U m n * SFC3.Links.Seven.Q m n ^ 7 = SFC3.Links.Seven.g m n ^ 3 * c ^ 7
+SFC3.Links.L36.local_order {x y b N : ℤ} {p : ℕ} (hp : Nat.Prime p) (h3 : 3 ≤ p) (hc : IsCoprime x y) (hx : ¬3 ∣ x)
+  (hL : ↑p ∣ SFC3.Links.L36.L x y) (hb : IsCoprime b N) (high : SFC3.Links.High11 N)
+  (eq : SFC3.Links.L36.Equation x y b N) :
+  IsCoprime (↑p) (SFC3.Links.L36.R x y) ∧ ↑p ∣ N ∧ ¬↑p ∣ b ∧ ↑p ^ 11 ∣ 3 ^ 6 * SFC3.Links.L36.L x y ^ 2
+SFC3.Links.L36.full_L {x y b N : ℤ} (hc : IsCoprime x y) (hx : ¬3 ∣ x) (hb : IsCoprime b N) (high : SFC3.Links.High11 N)
+  (eq : SFC3.Links.L36.Equation x y b N) : SFC3.Six.Full (SFC3.Links.L36.L x y).natAbs
+SFC3.Links.L36.at_three {x y b N : ℤ} (hc : IsCoprime x y) (hx : ¬3 ∣ x) (hb : IsCoprime b N)
+  (high : SFC3.Links.High11 N) (eq : SFC3.Links.L36.Equation x y b N) :
+  27 ∣ y * (x ^ 2 - y ^ 2) ∧ 27 ∣ SFC3.Links.L36.L x y ∧ 3 ^ 5 ∣ SFC3.Links.L36.L x y ^ 2
+SFC3.Links.L36.choose_sign {x y b N : ℤ} (hc : IsCoprime x y) (hx : ¬3 ∣ x) (hb : IsCoprime b N)
+  (high : SFC3.Links.High11 N) (eq : SFC3.Links.L36.Equation x y b N) :
+  ∃ w, (w = y ∨ w = -y) ∧ 27 ∣ w * (x + w) ∧ SFC3.Six.Full (SFC3.Links.L36.A x w).natAbs
+SFC3.Links.L36.impossible {x y b N : ℤ} (height : SFC3.Links.HeightInput) (hc : x.gcd y = 1) (hx : ¬3 ∣ x)
+  (hl : SFC3.Links.L36.L x y ≠ 0) (hb : b.gcd N = 1) (high : SFC3.Links.High11 N)
+  (eq : SFC3.Links.L36.Equation x y b N) : False
+SFC3.Links.Seven.units {m n : ℤ} {p : ℕ} (hp : Nat.Prime p) (hc : IsCoprime m n) (hu : ↑p ∣ SFC3.Links.Seven.U m n) :
+  IsCoprime (↑p) (SFC3.Links.Seven.Q m n) ∧ IsCoprime (↑p) (SFC3.Links.Seven.g m n)
+SFC3.Links.Seven.Q_three {m n : ℤ} (hc : IsCoprime m n) : IsCoprime 3 (SFC3.Links.Seven.Q m n)
+SFC3.Links.Seven.at_three {m n b c : ℤ} (hc : IsCoprime m n) (h3 : 3 ∣ c) (hb : IsCoprime b c)
+  (eq : SFC3.Links.Seven.Equation m n b c) : 3 ^ 4 ∣ SFC3.Links.Seven.U m n
+SFC3.Links.Seven.large {m n b c : ℤ} {p : ℕ} (hp : Nat.Prime p) (h5 : 5 ≤ p) (hc : IsCoprime m n)
+  (hu : ↑p ∣ SFC3.Links.Seven.U m n) (hb : IsCoprime b c) (eq : SFC3.Links.Seven.Equation m n b c) :
+  ↑p ∣ c ∧ ¬↑p ∣ b ∧ ↑p ^ 7 ∣ SFC3.Links.Seven.U m n
+SFC3.Links.Seven.impossible {m n b c : ℤ} (height : SFC3.Links.HeightInput) (co : m.gcd n = 1)
+  (hu : SFC3.Links.Seven.U m n ≠ 0) (bc : b.gcd c = 1) (h3 : 3 ∣ c) (eq : SFC3.Links.Seven.Equation m n b c) : False
+'SFC3.Six.signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Links.apply_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Links.to_full' depends on axioms: [propext]
+'SFC3.Links.avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Links.unit_of_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Links.other_unit' depends on axioms: [propext]
+'SFC3.Links.not_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Links.unit_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Links.peel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Links.square_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Links.mod_three' depends on axioms: [propext, Quot.sound]
+'SFC3.Links.L36.factor' depends on axioms: [propext, Quot.sound]
+'SFC3.Links.L36.units' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Links.L36.norm_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Links.L36.local_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Links.L36.full_L' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Links.L36.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Links.L36.selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Links.L36.choose_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Links.L36.at_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Links.L36.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Links.Seven.identity' depends on axioms: [propext, Quot.sound]
+'SFC3.Links.Seven.units' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Links.Seven.Q_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Links.Seven.clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Links.Seven.at_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Links.Seven.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Links.Seven.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]

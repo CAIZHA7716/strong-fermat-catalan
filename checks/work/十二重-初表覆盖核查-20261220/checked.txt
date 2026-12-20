@@ -1,0 +1,6 @@
+starts.bin f12eb5fee87d5f2ab56590ea4f2f3915ad07428668a5a7f1d8e6d6bd3ab325f8
+classes.bin 85c2961cbef65813d3704cc98fbd2faf7271f5beaefa86c7e4e4c22ed0443d8a
+prefix 138250 318289 sha256 fb4b25ef15ffd678d2ec33742dea794d8bdc63883326d78ad99616b42cd88e8d
+first excluded A 34 {'triples': 16653, 'admissible intervals': 31213, 'positive': 241686, 'negative': 76603}
+A zero 196107 extras [-11, -3, 5]
+PASS: every Candidate over squarefree 0<|d|<=138250 is included, both signs

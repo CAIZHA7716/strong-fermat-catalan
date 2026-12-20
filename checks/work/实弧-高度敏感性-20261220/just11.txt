@@ -1,0 +1,32 @@
+inputs B just11 95 None 1000000 replaced 112
+point 4 (0, 1, 0) gives None
+point 4 (0, 1, 1) gives None
+point 4 (1, 0, 0) gives None
+checked 4 {'abs': 6, 'bytes': 288404, 'centers': 3, 'charts': 451, 'contact1': 19, 'contact2': 8, 'contact3': 2, 'contact4': 4, 'contact5': 1, 'contact6': 7, 'contact7': 2, 'contact8': 2, 'contact9': 6, 'cubic': 1354, 'eleven': 1348, 'nonempty': 51}
+point 5 (0, 0, 1) gives None
+point 5 (0, 1, 0) gives None
+point 5 (1, 0, 0) gives None
+point 5 (1, 1, 1) gives None
+checked 5 {'abs': 6, 'bytes': 461903, 'centers': 4, 'charts': 438, 'contact1': 29, 'contact2': 13, 'contact3': 7, 'contact4': 5, 'contact5': 1, 'contact6': 15, 'contact7': 6, 'cubic': 2178, 'eleven': 2172, 'nonempty': 76}
+point 6 (0, 1, -1) gives (15312283, 9262, 113)
+point 6 (0, 1, 0) gives None
+point 6 (0, 1, 1) gives (15312283, 9262, 113)
+point 6 (1, -1, 0) gives None
+checked 6 {'abs': 6, 'bytes': 1062357, 'centers': 4, 'charts': 476, 'contact1': 59, 'contact10': 9, 'contact2': 17, 'contact3': 14, 'contact4': 10, 'contact5': 8, 'contact8': 17, 'cubic': 5076, 'eleven': 5070, 'nonempty': 134, 'outside': 3, 'valid': 2}
+point 7 (0, 0, 1) gives (2213459, 1414, 65)
+point 7 (0, 1, 0) gives None
+point 7 (0, 1, 1) gives (21063928, -76271, 17)
+checked 7 {'abs': 6, 'bytes': 557967, 'centers': 3, 'charts': 419, 'contact1': 46, 'contact2': 17, 'contact3': 9, 'contact4': 5, 'contact5': 10, 'contact6': 7, 'contact8': 5, 'cubic': 2734, 'eleven': 2728, 'nonempty': 99, 'valid': 2}
+point 8 (0, 0, 1) gives (3, -2, 1)
+point 8 (2, -1, 0) gives None
+checked 8 {'abs': 6, 'bytes': 473755, 'centers': 2, 'charts': 432, 'contact1': 22, 'contact2': 7, 'contact3': 5, 'contact4': 1, 'contact5': 1, 'contact6': 3, 'contact7': 1, 'contact8': 5, 'cubic': 2294, 'eleven': 2288, 'nonempty': 45, 'valid': 1}
+point 9 (0, 0, 1) gives None
+point 9 (1, 1, 0) gives None
+checked 9 {'abs': 6, 'bytes': 551118, 'centers': 2, 'charts': 468, 'contact1': 14, 'contact2': 8, 'contact3': 3, 'contact4': 4, 'contact5': 3, 'contact6': 2, 'contact7': 1, 'contact8': 4, 'cubic': 2639, 'eleven': 2633, 'nonempty': 39}
+point 10 (1, 0, 0) gives (71, -17, 2)
+point 10 (1, 1, 0) gives None
+checked 10 {'abs': 6, 'bytes': 356948, 'centers': 2, 'charts': 458, 'contact1': 27, 'contact2': 3, 'contact3': 7, 'contact5': 1, 'contact6': 4, 'contact7': 4, 'contact8': 1, 'cubic': 1707, 'eleven': 1701, 'nonempty': 47, 'valid': 1}
+total {'abs': 42, 'bytes': 3755481, 'centers': 20, 'charts': 3142, 'contact1': 216, 'contact10': 9, 'contact2': 73, 'contact3': 47, 'contact4': 29, 'contact5': 25, 'contact6': 38, 'contact7': 14, 'contact8': 34, 'contact9': 6, 'cubic': 17982, 'eleven': 17940, 'nonempty': 491, 'outside': 3, 'valid': 6}
+results [(3, -2, 1), (71, -17, 2), (2213459, 1414, 65), (15312283, 9262, 113), (21063928, -76271, 17)]
+size 319 310 3755481 seconds 31.47
+PASS 7 models, adaptive bounded recovery, five signed rows.

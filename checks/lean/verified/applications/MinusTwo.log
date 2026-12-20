@@ -1,0 +1,6 @@
+'SFC12.Denom.MinusTwo.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+SFC12.Denom.MinusTwo.simple (loss : SFC12.Denom.SixLoss) {n X Y Z : ℕ} (hn : 2 ≤ n) (hx : 0 < X) (hy : 0 < Y)
+  (hz : 0 < Z) (hc : X.Coprime Z) (he : X ^ 3 = Y ^ 2 + 2 * Z ^ 6) (ht : 3 ^ (3 * n ^ 2) ≤ 9 * X ^ 3)
+  (hcoords : n ≤ 21 → (SFC12.Denom.MinusTwo.coords (n - 1)).1.den = Z ^ 2) :
+  ∃ p, Nat.Prime p ∧ 5 ≤ p ∧ p ∣ Z ∧ ¬p ^ 2 ∣ Z
+'SFC12.Denom.MinusTwo.simple' depends on axioms: [propext, Classical.choice, Quot.sound]

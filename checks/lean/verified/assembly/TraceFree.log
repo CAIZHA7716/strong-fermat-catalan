@@ -1,0 +1,34 @@
+structure FC.Multiplicity.SignedRows : Prop
+number of parameters: 0
+fields:
+  FC.Multiplicity.SignedRows.bruin : FC.Papers.Bruin
+  FC.Multiplicity.SignedRows.equalFifth : FC.Papers.DarmonMerel
+  FC.Multiplicity.SignedRows.pss : FC.Papers.Direct 7 FC.Papers.seven
+  FC.Multiplicity.SignedRows.bruin8 : FC.Papers.Direct 8 FC.Papers.eight
+  FC.Multiplicity.SignedRows.reverse8 : FC.Papers.Reverse 8 FC.Papers.revEight
+  FC.Multiplicity.SignedRows.bruin9 : FC.Papers.Direct 9 FC.Papers.nine
+  FC.Multiplicity.SignedRows.brown : FC.Papers.Direct 10 FC.Papers.basic
+  FC.Multiplicity.SignedRows.dahmen : FC.Papers.Reverse 10 []
+  FC.Multiplicity.SignedRows.eleven : FC.Papers.AtEleven
+constructor:
+  FC.Multiplicity.SignedRows.mk (bruin : FC.Papers.Bruin) (equalFifth : FC.Papers.DarmonMerel)
+    (pss : FC.Papers.Direct 7 FC.Papers.seven) (bruin8 : FC.Papers.Direct 8 FC.Papers.eight)
+    (reverse8 : FC.Papers.Reverse 8 FC.Papers.revEight) (bruin9 : FC.Papers.Direct 9 FC.Papers.nine)
+    (brown : FC.Papers.Direct 10 FC.Papers.basic) (dahmen : FC.Papers.Reverse 10 []) (eleven : FC.Papers.AtEleven) :
+    FC.Multiplicity.SignedRows
+@[reducible] def SFC3.Route.Mixed : Prop :=
+∀ (p q : ℕ), 4 ≤ p → 6 ≤ q → FC.Excludes 2 p q
+@[reducible] def SFC3.Route.NoSquare : Prop :=
+∀ (i j k : ℕ), 3 ≤ i → 3 ≤ j → 3 ≤ k → FC.Excludes i j k
+def FC.Strong : Prop :=
+FC.ten.Nodup ∧ FC.ten.length = 10 ∧ ∀ (t : FC.Triple), FC.Solution t ↔ t ∈ FC.ten
+SFC3.Route.cubic (s : FC.Multiplicity.SignedRows) (ht : SFC3.Route.Tail) (n : ℕ) (hn : 7 ≤ n) : FC.Covers 2 3 n
+SFC3.Route.inputs (s : FC.Multiplicity.SignedRows) (ht : SFC3.Route.Tail) (mixed : SFC3.Route.Mixed)
+  (noSquare : SFC3.Route.NoSquare) : FC.Inputs
+SFC3.Route.strong (s : FC.Multiplicity.SignedRows) (ht : SFC3.Route.Tail) (mixed : SFC3.Route.Mixed)
+  (noSquare : SFC3.Route.NoSquare) : FC.Strong
+'FC.strong_of_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Route.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Route.cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Route.inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Route.strong' depends on axioms: [propext, Classical.choice, Quot.sound]

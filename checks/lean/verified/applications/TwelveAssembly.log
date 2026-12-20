@@ -1,0 +1,26 @@
+def SFC12.Height12 : Prop :=
+∀ (a b N : ℤ),
+  0 < a →
+    b ≠ 0 →
+      1 < N.natAbs → b.gcd N = 1 → a ^ 2 + b ^ 3 = N → SFC3.Kernel.Full12 N → N.natAbs < SFC12.Cap N ∧ |b| < SFC12.Box N
+def SFC12.Packets12 : Prop :=
+∀ (N : ℤ),
+  1 < N.natAbs →
+    N.natAbs < SFC12.Cap N →
+      ∀ (D : ℤ) (d u m : ℕ),
+        SFC3.Kernel.Decomposition N D d u m →
+          SFC3.Kernel.Allowed D →
+            ∀ (G : SFC3.Cubic ℤ),
+              SFC3.Candidate D G →
+                SFC12.HasValue G m 2 →
+                  SFC12.HasValue G m 9 →
+                    ∀ (t : SFC12.Directions m),
+                      (∀ (i : SFC3.Complete.Support m), SFC12.Active G (SFC3.Complete.primes m i) (t i)) →
+                        ∃ c, c.out = []
+SFC12.tail_of_checks (height : SFC12.Height12) (pack : SFC12.Packets12) : SFC3.Route.Tail
+SFC12.mordell_of_checks (height : SFC12.Height12) (pack : SFC12.Packets12) : SFC12.MordellStatement
+'SFC12.cutoff_max' does not depend on any axioms
+'SFC12.finite_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC12.exclude_nonunit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC12.tail_of_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC12.mordell_of_checks' depends on axioms: [propext, Classical.choice, Quot.sound]

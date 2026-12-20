@@ -1,0 +1,243 @@
+structure SFC3.Root.Split (b N T h k I J R : ℤ) : Prop
+number of parameters: 8
+fields:
+  SFC3.Root.Split.gcd : h = ↑((SFC3.Root.P T b).gcd (SFC3.Root.S T b))
+  SFC3.Root.Split.cases_h : h = 1 ∨ h = 3
+  SFC3.Root.Split.odd : ¬2 ∣ b
+  SFC3.Root.Split.primitive : IsCoprime T b
+  SFC3.Root.Split.parity : k = 1 ∧ ¬2 ∣ T ∧ R = T ∧ ¬2 ∣ J ∨ k = 4 ∧ 2 ∣ T ∧ T = 2 * R ∧ ¬2 ∣ I
+  SFC3.Root.Split.left : k * h * I = 4 * SFC3.Root.P T b
+  SFC3.Root.Split.right : k * h * J = SFC3.Root.S T b
+  SFC3.Root.Split.square : T ^ 2 = k * R ^ 2
+  SFC3.Root.Split.difference : h * (I - J) = 3 * R ^ 2
+  SFC3.Root.Split.cop : IsCoprime I J
+  SFC3.Root.Split.product : (k * h) ^ 3 * I ^ 2 * J = 64 * N
+  SFC3.Root.Split.nz : N ≠ 0 ∧ I ≠ 0 ∧ J ≠ 0 ∧ R ≠ 0 ∧ I - J ≠ 0
+constructor:
+  SFC3.Root.Split.mk {b N T h k I J R : ℤ} (gcd : h = ↑((SFC3.Root.P T b).gcd (SFC3.Root.S T b)))
+    (cases_h : h = 1 ∨ h = 3) (odd : ¬2 ∣ b) (primitive : IsCoprime T b)
+    (parity : k = 1 ∧ ¬2 ∣ T ∧ R = T ∧ ¬2 ∣ J ∨ k = 4 ∧ 2 ∣ T ∧ T = 2 * R ∧ ¬2 ∣ I)
+    (left : k * h * I = 4 * SFC3.Root.P T b) (right : k * h * J = SFC3.Root.S T b) (square : T ^ 2 = k * R ^ 2)
+    (difference : h * (I - J) = 3 * R ^ 2) (cop : IsCoprime I J) (product : (k * h) ^ 3 * I ^ 2 * J = 64 * N)
+    (nz : N ≠ 0 ∧ I ≠ 0 ∧ J ≠ 0 ∧ R ≠ 0 ∧ I - J ≠ 0) : SFC3.Root.Split b N T h k I J R
+SFC3.Root.normalize {a b N T : ℤ} (ha : a ≠ 0) (hn : N ≠ 0) (eq : a ^ 2 + b ^ 3 = N) (cop : a.gcd b = 1)
+  (rt : T ^ 3 + 3 * b * T = 2 * a) : ∃ h k I J R, SFC3.Root.Split b N T h k I J R
+SFC3.Root.from_zero {a b N d m r : ℤ} (z : SFC3.Descent a b d m r) (hm : 0 < m) (M : SFC3.BasisMap ℤ) (hM : M.det ≠ 0)
+  (hz : ((SFC3.reduced a b m r).change M).A = 0) (ha : a ≠ 0) (hn : N ≠ 0) (eq : a ^ 2 + b ^ 3 = N)
+  (cop : a.gcd b = 1) : ∃ T h k I J R, T ^ 3 + 3 * b * T = 2 * a ∧ SFC3.Root.Split b N T h k I J R
+SFC3.Root.from_representative {a b d N m : ℤ} {G : SFC3.Cubic ℤ} (g : SFC3.Representative a b d m G) (hz : G.A = 0)
+  (ha : a ≠ 0) (hn : N ≠ 0) (eq : a ^ 2 + b ^ 3 = N) (hc : a.gcd b = 1) :
+  ∃ T h k I J R, T ≠ 0 ∧ T ^ 3 + 3 * b * T = 2 * a ∧ SFC3.Root.Split b N T h k I J R
+SFC3.Root.Split.at_two {b N T h k I J R : ℤ} (z : SFC3.Root.Split b N T h k I J R) :
+  (k = 4 ∧ SFC3.Root.v 2 I = 0 ∧ SFC3.Root.v 2 J = SFC3.Root.v 2 N ∨
+      k = 1 ∧
+        SFC3.Root.v 2 J = 0 ∧ 2 * SFC3.Root.v 2 I = 6 + SFC3.Root.v 2 N ∧ SFC3.Root.v 2 I = 3 + SFC3.Root.v 2 N / 2) ∧
+    SFC3.Root.v 2 (I - J) = 2 * SFC3.Root.v 2 R ∧
+      (SFC3.Root.v 2 I = 0 → SFC3.Root.v 2 J = 0 → 2 ≤ SFC3.Root.v 2 (I - J))
+SFC3.Root.Split.at_three {b N T h k I J R : ℤ} (z : SFC3.Root.Split b N T h k I J R) :
+  h = 1 ∧
+      SFC3.Root.v 3 I = 0 ∧
+        SFC3.Root.v 3 J = 0 ∧ SFC3.Root.v 3 N = 0 ∧ SFC3.Root.v 3 (I - J) = 1 + 2 * SFC3.Root.v 3 R ∨
+    h = 3 ∧
+      3 + 2 * SFC3.Root.v 3 I + SFC3.Root.v 3 J = SFC3.Root.v 3 N ∧
+        (SFC3.Root.v 3 I = 0 ∨ SFC3.Root.v 3 J = 0) ∧ SFC3.Root.v 3 (I - J) = 2 * SFC3.Root.v 3 R
+SFC3.Root.Split.large {b N T h k I J R : ℤ} {q : ℕ} (z : SFC3.Root.Split b N T h k I J R) (hq : 5 ≤ q)
+  (hp : Nat.Prime q) :
+  2 * SFC3.Root.v q I + SFC3.Root.v q J = SFC3.Root.v q N ∧
+    (SFC3.Root.v q I = 0 ∨ SFC3.Root.v q J = 0) ∧ SFC3.Root.v q (I - J) = 2 * SFC3.Root.v q R
+SFC3.Root.Split.large_power {b N T h k I J R c : ℤ} {p q : ℕ} (z : SFC3.Root.Split b N T h k I J R) (eq : N = c ^ p)
+  (ho : Odd p) (hq : 5 ≤ q) (hp : Nat.Prime q) : p ∣ SFC3.Root.v q I ∧ p ∣ SFC3.Root.v q J ∧ 2 ∣ SFC3.Root.v q (I - J)
+SFC3.Root.Split.large_high {b N T h k I J R : ℤ} {q : ℕ} (z : SFC3.Root.Split b N T h k I J R)
+  (hh : SFC3.Root.High N 11) (hq : 5 ≤ q) (hp : Nat.Prime q) :
+  (0 < SFC3.Root.v q I → 6 ≤ SFC3.Root.v q I) ∧
+    (0 < SFC3.Root.v q J → 11 ≤ SFC3.Root.v q J) ∧ (0 < SFC3.Root.v q (I - J) → 2 ≤ SFC3.Root.v q (I - J))
+SFC3.Root.Split.two_power {b N T h k I J R c : ℤ} {p : ℕ} (z : SFC3.Root.Split b N T h k I J R) (eq : N = c ^ p)
+  (ho : Odd p) :
+  (k = 4 → p ∣ SFC3.Root.v 2 J) ∧ (k = 1 → p ∣ SFC3.Root.v 2 I - 3 ∧ (SFC3.Root.v 2 I = 3 ∨ p + 3 ≤ SFC3.Root.v 2 I))
+SFC3.Root.Split.two_high {b N T h k I J R : ℤ} (z : SFC3.Root.Split b N T h k I J R) (hh : SFC3.Root.High N 11) :
+  (k = 4 → SFC3.Root.v 2 J = 0 ∨ 11 ≤ SFC3.Root.v 2 J) ∧ (k = 1 → SFC3.Root.v 2 I = 3 ∨ 9 ≤ SFC3.Root.v 2 I)
+SFC3.Root.Split.three_positive {b N T h k I J R : ℤ} (z : SFC3.Root.Split b N T h k I J R) (he : SFC3.Root.v 3 N ≠ 3)
+  (hh : h = 3) :
+  SFC3.Root.v 3 (I - J) = 0 ∧
+    (0 < SFC3.Root.v 3 I ∧ SFC3.Root.v 3 I = (SFC3.Root.v 3 N - 3) / 2 ∧ SFC3.Root.v 3 J = 0 ∨
+      0 < SFC3.Root.v 3 J ∧ SFC3.Root.v 3 J = SFC3.Root.v 3 N - 3 ∧ SFC3.Root.v 3 I = 0)
+SFC3.Root.Split.three_power {b N T h k I J R c : ℤ} {p : ℕ} (z : SFC3.Root.Split b N T h k I J R) (eq : N = c ^ p)
+  (hp : 7 ≤ p) (hh : h = 3) :
+  0 < SFC3.Root.v 3 I ∧ (p - 3) / 2 ≤ SFC3.Root.v 3 I ∧ SFC3.Root.v 3 J = 0 ∨
+    0 < SFC3.Root.v 3 J ∧ p - 3 ≤ SFC3.Root.v 3 J ∧ SFC3.Root.v 3 I = 0
+SFC3.Root.Split.three_eleven {b N T h k I J R : ℤ} (z : SFC3.Root.Split b N T h k I J R) (hn : SFC3.Root.High N 11)
+  (hh : h = 3) : 4 ≤ SFC3.Root.v 3 I ∧ SFC3.Root.v 3 J = 0 ∨ 8 ≤ SFC3.Root.v 3 J ∧ SFC3.Root.v 3 I = 0
+SFC3.Root.Split.power_pair {p : ℕ} {b N T h k I J R c : ℤ} (z : SFC3.Root.Split b N T h k I J R) (eq : N = c ^ p)
+  (ho : Odd p) :
+  ∃ i j,
+    I = 2 ^ SFC3.Root.v 2 I * 3 ^ SFC3.Root.v 3 I * i ^ p ∧
+      J = 2 ^ SFC3.Root.v 2 J * 3 ^ SFC3.Root.v 3 J * j ^ p ∧ IsCoprime i j ∧ ¬2 ∣ i ∧ ¬3 ∣ i ∧ ¬2 ∣ j ∧ ¬3 ∣ j
+SFC3.Normal.gauss_exists (P : SFC3.BasisMap ℝ) (hp : P.det ≠ 0) :
+  ∃ M, SFC3.Unimod M ∧ SFC3.Normal.Shortest P M ∧ SFC3.Normal.GaussReduced (P.comp M.real)
+SFC3.representative {a b d m : ℤ} (hm : 0 < m) (hd : d ≠ 0) (eq : a ^ 2 + b ^ 3 = d * m ^ 2) (cop : b.gcd m = 1) :
+  ∃ r ρ N,
+    SFC3.Descent a b d m r ∧
+      ρ ^ 3 + 3 * ↑b * ρ = 2 * ↑a ∧
+        SFC3.Normal.star ρ ↑b ≠ 0 ∧
+          SFC3.Unimod N ∧
+            SFC3.Normal.Shortest (SFC3.Normal.P (↑d) (↑m) (↑r) ρ ↑b) N ∧
+              ((SFC3.reduced a b m r).change N).real =
+                  (SFC3.Normal.standard ↑d).change ((SFC3.Normal.P (↑d) (↑m) (↑r) ρ ↑b).comp N.real) ∧
+                SFC3.Representative a b d m ((SFC3.reduced a b m r).change N)
+structure SFC3.Representative (a b d m : ℤ) (G : SFC3.Cubic ℤ) : Prop
+number of parameters: 5
+fields:
+  SFC3.Representative.delta : G.delta = 4 * d
+  SFC3.Representative.target : ∃ x y, x.gcd y = 1 ∧ G.eval x y = m ∧ G.H x y = -b
+  SFC3.Representative.boundA : 27 * G.A ^ 4 ≤ 256 * |d|
+  SFC3.Representative.boundU : 3 * G.U ^ 2 ≤ 4 * |d|
+  SFC3.Representative.window : SFC3.Window G
+  SFC3.Representative.evenV : 2 ∣ G.V
+  SFC3.Representative.evenBC : 2 ∣ G.A → 2 ∣ G.B * G.C
+  SFC3.Representative.k_eq : ∃ K, 2 * K = G.J ∧ K ^ 2 = G.U ^ 3 + d * G.A ^ 2
+  SFC3.Representative.zero : G.A = 0 → ∃ t, t ^ 3 + 3 * b * t = 2 * a
+constructor:
+  SFC3.Representative.mk {a b d m : ℤ} {G : SFC3.Cubic ℤ} (delta : G.delta = 4 * d)
+    (target : ∃ x y, x.gcd y = 1 ∧ G.eval x y = m ∧ G.H x y = -b) (boundA : 27 * G.A ^ 4 ≤ 256 * |d|)
+    (boundU : 3 * G.U ^ 2 ≤ 4 * |d|) (window : SFC3.Window G) (evenV : 2 ∣ G.V) (evenBC : 2 ∣ G.A → 2 ∣ G.B * G.C)
+    (k_eq : ∃ K, 2 * K = G.J ∧ K ^ 2 = G.U ^ 3 + d * G.A ^ 2) (zero : G.A = 0 → ∃ t, t ^ 3 + 3 * b * t = 2 * a) :
+    SFC3.Representative a b d m G
+def SFC3.Window : SFC3.Cubic ℤ → Prop :=
+fun G => G.A = 0 ∧ 0 < G.B ∧ 0 ≤ G.C ∧ G.C ≤ G.B ∨ 0 < G.A ∧ 0 ≤ 2 * G.B ∧ 2 * G.B ≤ G.A
+SFC3.finite_cover (d : ℤ) (hd : d ≠ 0) :
+  ∃ L,
+    (∀ (G : SFC3.Cubic ℤ), G ∈ L ↔ SFC3.Candidate d G) ∧
+      ∀ (a b m : ℤ), 0 < m → a ^ 2 + b ^ 3 = d * m ^ 2 → b.gcd m = 1 → ∃ G ∈ L, SFC3.Representative a b d m G
+SFC3.model {a b d m : ℤ} (hm : 0 < m) (hd : d ≠ 0) (eq : a ^ 2 + b ^ 3 = d * m ^ 2) (cop : b.gcd m = 1) :
+  ∃ r ρ,
+    SFC3.Descent a b d m r ∧
+      ρ ^ 3 + 3 * ↑b * ρ = 2 * ↑a ∧
+        SFC3.Normal.star ρ ↑b ≠ 0 ∧
+          (SFC3.Normal.P (↑d) (↑m) (↑r) ρ ↑b).det = SFC3.Normal.s ↑d * SFC3.Normal.t ↑d ∧
+            ∀ (M : SFC3.BasisMap ℤ),
+              M.det = 1 ∨ M.det = -1 →
+                have G := (SFC3.reduced a b m r).change M;
+                have Q := (SFC3.Normal.P (↑d) (↑m) (↑r) ρ ↑b).comp M.real;
+                G.delta = 4 * d ∧
+                  (∃ x y, x.gcd y = 1 ∧ G.eval x y = m ∧ G.H x y = -b) ∧
+                    G.real = (SFC3.Normal.standard ↑d).change Q ∧ |Q.det| = SFC3.Normal.t ↑d ∧ Q.det ≠ 0
+SFC3.Normal.coefficient_bounds {Q : SFC3.BasisMap ℝ} {d : ℝ} (h : SFC3.Normal.GaussReduced Q)
+  (hd : |Q.det| = SFC3.Normal.t d) :
+  have G := (SFC3.Normal.standard d).change Q;
+  27 * G.A ^ 4 ≤ 256 * |d| ∧ 3 * G.U ^ 2 ≤ 4 * |d|
+'SFC3.area' depends on axioms: [propext, Quot.sound]
+'SFC3.BasisMap.det_comp' depends on axioms: [propext, Quot.sound]
+'SFC3.Cubic.eval_change' depends on axioms: [propext]
+'SFC3.Cubic.U_change' depends on axioms: [propext, Quot.sound]
+'SFC3.Cubic.V_change' depends on axioms: [propext, Quot.sound]
+'SFC3.Cubic.W_change' depends on axioms: [propext, Quot.sound]
+'SFC3.Cubic.H_change' depends on axioms: [propext, Quot.sound]
+'SFC3.Cubic.delta_change' depends on axioms: [propext, Quot.sound]
+'SFC3.Cubic.disc_formula' depends on axioms: [propext, Quot.sound]
+'SFC3.Cubic.disc_change' depends on axioms: [propext, Quot.sound]
+'SFC3.Cubic.syzygy' depends on axioms: [propext, Quot.sound]
+'SFC3.lift_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.numerators' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.D_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.descend_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Descent.unimodular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Descent.common_modulus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.example_1_3' depends on axioms: [propext]
+'SFC3.BasisMap.equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Normal.root_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Normal.root_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Normal.star_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Normal.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Normal.complete_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Normal.t_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Normal.t_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Normal.signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Normal.standard_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Normal.rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Normal.P_fst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Normal.P_snd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Normal.P_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Normal.P_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Normal.P_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Cubic.real_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Cubic.ext_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Descent.real_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Descent.normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Cubic.change_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Normal.standard_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Normal.length_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Normal.coefficient_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Unimod.comp' depends on axioms: [propext, Quot.sound]
+'SFC3.BasisMap.real_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.BasisMap.det_real_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Normal.norm_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Normal.finite_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Normal.shortest_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Normal.near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Normal.firstSq_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Normal.firstSq_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Normal.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Normal.gauss_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Normal.Shortest.triangular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Cubic.change_comp_int' depends on axioms: [propext]
+'SFC3.tri_unimod' depends on axioms: [propext]
+'SFC3.tri_form' depends on axioms: [propext, Quot.sound]
+'SFC3.orient' depends on axioms: [propext, Quot.sound]
+'SFC3.trim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.trim_preserves' depends on axioms: [propext, Quot.sound]
+'SFC3.Cubic.even_V' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Cubic.even_BC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Cubic.integral_K' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Cubic.D_equation' depends on axioms: [propext, Quot.sound]
+'SFC3.Cubic.zero_factor' depends on axioms: [propext, Quot.sound]
+'SFC3.monic_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Descent.zero_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.int_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.normalize_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.representative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.integer_representative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Representative.candidate' depends on axioms: [propext]
+'SFC3.Candidate.box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Candidate.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.finite_candidates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.finite_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Root.identities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Root.odd_b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Root.two_cop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Root.cop_T' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Root.gcd_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Root.split_gcd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Root.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Root.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Root.from_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Root.order_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Root.order_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Root.order_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Root.order_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Root.power_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Root.power_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Root.no_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Root.signed_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Root.split_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Root.cop_of_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Root.from_representative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Root.degenerate' depends on axioms: [propext]
+'SFC3.Root.Split.order_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Root.Split.order_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Root.Split.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Root.Split.at_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Root.Split.at_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Root.Split.large_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Root.Split.large_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Root.Split.two_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Root.Split.two_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Root.Split.three_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Root.Split.three_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Root.Split.three_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Root.Split.three_eleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Root.Split.power_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Root.Split.distinct_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Root.Split.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]

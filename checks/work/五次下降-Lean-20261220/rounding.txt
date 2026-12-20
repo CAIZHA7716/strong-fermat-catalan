@@ -1,0 +1,11 @@
+sigma > 65413/50000 strict margin > 5525066 / 10^12
+K < 25434027/1000000 strict margin > 149293 / 10^12
+phi < -35409597/100000000 strict margin > 784 / 10^12
+loss2 < 509156589/50000000 strict margin > 6793 / 10^12
+loss3 < 241942463/50000000 strict margin > 6627 / 10^12
+loss5 < 11388409/2000000 strict margin > 8087 / 10^12
+PASS one-sided bounds in FifthLog.lean
+all t, right at 2 < 392506589/50000000 strict margin > 538629591 / 10^12
+odd t, right at 2 < 363756589/50000000 strict margin > 248821883 / 10^12
+st unit, either at 3 < 223342463/50000000 strict margin > 67416116 / 10^12
+PASS oriented bounds in FifthDirected.lean

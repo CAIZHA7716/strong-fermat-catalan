@@ -1,0 +1,158 @@
+structure SFC3.Candidate (d : ℤ) (G : Cubic ℤ) : Prop
+number of parameters: 2
+fields:
+  SFC3.Candidate.delta : G.delta = 4 * d
+  SFC3.Candidate.boundA : 27 * G.A ^ 4 ≤ 256 * |d|
+  SFC3.Candidate.boundU : 3 * G.U ^ 2 ≤ 4 * |d|
+  SFC3.Candidate.window : Window G
+constructor:
+  SFC3.Candidate.mk {d : ℤ} {G : Cubic ℤ} (delta : G.delta = 4 * d) (boundA : 27 * G.A ^ 4 ≤ 256 * |d|)
+    (boundU : 3 * G.U ^ 2 ≤ 4 * |d|) (window : Window G) : Candidate d G
+def SFC3.Window : Cubic ℤ → Prop :=
+fun G => G.A = 0 ∧ 0 < G.B ∧ 0 ≤ G.C ∧ G.C ≤ G.B ∨ 0 < G.A ∧ 0 ≤ 2 * G.B ∧ 2 * G.B ≤ G.A
+def SFC3.Catalog.Guard : ℤ → ℤ → ℤ → Prop :=
+fun a b c => 2 ∣ a → 2 ∣ b * c
+def SFC3.Catalog.offset : ℤ → ℤ → ℤ → ℤ :=
+fun a b c => if 2 ∣ a then 0 else b * c % 2
+def SFC3.Catalog.step : ℤ → ℤ :=
+fun a => if 2 ∣ a then 1 else 2
+def SFC3.Catalog.t : ℤ → ℤ → ℤ → ℤ → ℤ :=
+fun a b c k => offset a b c + step a * k
+def SFC3.Catalog.Q : ℤ → ℤ → ℤ → ℤ → ℤ :=
+fun a b c k => ((a * t a b c k - b * c) / 2) ^ 2 - (b ^ 2 - a * c) * (c ^ 2 - b * t a b c k)
+def SFC3.Catalog.inc : ℤ → ℤ :=
+fun a => 2 * (a * step a / 2) ^ 2
+def SFC3.Catalog.pivot : (ℤ → ℤ) → ℤ → ℤ :=
+fun f s => -((f 1 - f 0) / s)
+def SFC3.Catalog.ray : ℤ → Bool → ℕ → ℤ :=
+fun j right i => if right = true then j + ↑i else j - 1 - ↑i
+structure SFC3.Catalog.Convex (f : ℤ → ℤ) (s : ℤ) : Prop
+number of parameters: 2
+fields:
+  SFC3.Catalog.Convex.pos : 0 < s
+  SFC3.Catalog.Convex.diff : ∀ (k : ℤ), f (k + 2) - 2 * f (k + 1) + f k = s
+constructor:
+  SFC3.Catalog.Convex.mk {f : ℤ → ℤ} {s : ℤ} (pos : 0 < s) (diff : ∀ (k : ℤ), f (k + 2) - 2 * f (k + 1) + f k = s) :
+    Convex f s
+def SFC3.Catalog.need : ℤ → ℤ → ℤ :=
+fun a u => max 1 (max ((27 * a ^ 4 + 255) / 256) ((3 * u ^ 2 + 3) / 4))
+def SFC3.Catalog.bands : ℤ → ℤ → ℤ → Prop :=
+fun lo x d => -x ≤ d ∧ d ≤ -lo ∨ lo ≤ d ∧ d ≤ x
+def SFC3.Catalog.Cross : (ℕ → ℤ) → ℤ → ℕ → Prop :=
+fun v y start => ∀ (i : ℕ), start ≤ i ↔ y ≤ v i
+def SFC3.Catalog.InRange : (ℕ → ℤ) → ℤ → ℤ → ℕ → Prop :=
+fun v lo hi i => ∃ start stop, Cross v lo start ∧ Cross v (hi + 1) stop ∧ start ≤ i ∧ i < stop
+def SFC3.Catalog.idx : ℤ → ℤ → ℤ → Bool → ℕ → ℤ :=
+fun a b c => ray (pivot (Q a b c) (inc a))
+def SFC3.Catalog.Hit : ℤ → ℤ → ℤ → ℤ → ℤ → ℤ → Prop :=
+fun x a b c z d =>
+  ∃ side i,
+    z = t a b c (idx a b c side i) ∧
+      d = Q a b c (idx a b c side i) ∧
+        have v := fun j => Q a b c (idx a b c side j);
+        have n := need a (b ^ 2 - a * c);
+        InRange v (-x) (-n) i ∨ InRange v n x i
+structure SFC3.Catalog.Visit (x d : ℤ) (G : Cubic ℤ) : Prop
+number of parameters: 3
+fields:
+  SFC3.Catalog.Visit.pos : 0 < G.A
+  SFC3.Catalog.Visit.limit : 27 * G.A ^ 4 ≤ 256 * x
+  SFC3.Catalog.Visit.bRange : 0 ≤ G.B ∧ G.B ≤ G.A / 2
+  SFC3.Catalog.Visit.cRange : ∃ side i,
+      G.C = ray (G.B ^ 2 / G.A + 1) side i ∧ ∀ j ≤ i, 3 * (G.B ^ 2 - G.A * ray (G.B ^ 2 / G.A + 1) side j) ^ 2 ≤ 4 * x
+  SFC3.Catalog.Visit.guard : Guard G.A G.B G.C
+  SFC3.Catalog.Visit.hit : Hit x G.A G.B G.C G.D d
+constructor:
+  SFC3.Catalog.Visit.mk {x d : ℤ} {G : Cubic ℤ} (pos : 0 < G.A) (limit : 27 * G.A ^ 4 ≤ 256 * x)
+    (bRange : 0 ≤ G.B ∧ G.B ≤ G.A / 2)
+    (cRange :
+      ∃ side i,
+        G.C = ray (G.B ^ 2 / G.A + 1) side i ∧
+          ∀ j ≤ i, 3 * (G.B ^ 2 - G.A * ray (G.B ^ 2 / G.A + 1) side j) ^ 2 ≤ 4 * x)
+    (guard : Guard G.A G.B G.C) (hit : Hit x G.A G.B G.C G.D d) : Visit x d G
+SFC3.Catalog.zero_first {d : ℤ} (hd : d ≠ 0) : Candidate d { A := 0, B := 1, C := 0, D := d }
+SFC3.Catalog.zero_second {d : ℤ} (h : d % 8 = 5) : Candidate d { A := 0, B := 2, C := 1, D := (d + 3) / 8 } ↔ 12 ≤ |d|
+SFC3.Catalog.zero_extras {d : ℤ} (h : d % 8 = 5) :
+  ¬Candidate d { A := 0, B := 2, C := 1, D := (d + 3) / 8 } ↔ d = -11 ∨ d = -3 ∨ d = 5
+SFC3.Catalog.zero_iff {d : ℤ} {G : Cubic ℤ} (hd : d ≠ 0) (sf : Squarefree d.natAbs) :
+  Candidate d G ∧ G.A = 0 ↔
+    G = { A := 0, B := 1, C := 0, D := d } ∨ d % 8 = 5 ∧ 12 ≤ |d| ∧ G = { A := 0, B := 2, C := 1, D := (d + 3) / 8 }
+SFC3.Catalog.parity_iff {a b c z : ℤ} : 2 ∣ a * z - b * c ↔ Guard a b c ∧ ∃ k, z = t a b c k
+SFC3.Catalog.delta_Q {a b c : ℤ} (hg : Guard a b c) (k : ℤ) :
+  { A := a, B := b, C := c, D := t a b c k }.delta = 4 * Q a b c k
+SFC3.Catalog.delta_iff {a b c d z : ℤ} :
+  { A := a, B := b, C := c, D := z }.delta = 4 * d ↔ Guard a b c ∧ ∃ k, z = t a b c k ∧ Q a b c k = d
+SFC3.Catalog.step_even (a : ℤ) : 2 ∣ a * step a
+SFC3.Catalog.inc_pos {a : ℤ} (ha : 0 < a) : 0 < inc a
+SFC3.Catalog.inc_scaled (a : ℤ) : 4 * inc a = 2 * (a * step a) ^ 2
+SFC3.Catalog.second_diff {a b c : ℤ} (hg : Guard a b c) (k : ℤ) :
+  Q a b c (k + 2) - 2 * Q a b c (k + 1) + Q a b c k = inc a
+SFC3.Catalog.ray_cover (j k : ℤ) : ∃ side i, k = ray j side i
+SFC3.Catalog.Q_convex {a b c : ℤ} (ha : 0 < a) (hg : Guard a b c) : Convex (Q a b c) (inc a)
+SFC3.Catalog.Convex.first {f : ℤ → ℤ} {s : ℤ} (h : Convex f s) (k : ℤ) : f (k + 1) - f k = f 1 - f 0 + s * k
+SFC3.Catalog.Convex.signs {f : ℤ → ℤ} {s : ℤ} (h : Convex f s) (k : ℤ) :
+  (k < pivot f s → f (k + 1) < f k) ∧ (pivot f s ≤ k → f k ≤ f (k + 1)) ∧ (pivot f s < k → f k < f (k + 1))
+SFC3.Catalog.Convex.turn {f : ℤ → ℤ} {s : ℤ} (h : Convex f s) :
+  f (pivot f s - 1) > f (pivot f s) ∧ f (pivot f s) ≤ f (pivot f s + 1)
+SFC3.Catalog.Convex.growth {f : ℤ → ℤ} {s : ℤ} (h : Convex f s) (side : Bool) (i : ℕ) :
+  f (ray (pivot f s) side i) ≤ f (ray (pivot f s) side (i + 1)) ∧
+    (0 < i → f (ray (pivot f s) side i) < f (ray (pivot f s) side (i + 1)))
+SFC3.Catalog.Convex.mono {f : ℤ → ℤ} {s : ℤ} (h : Convex f s) (side : Bool) :
+  Monotone fun i => f (ray (pivot f s) side i)
+SFC3.Catalog.Convex.unbounded {f : ℤ → ℤ} {s : ℤ} (h : Convex f s) (side : Bool) (y : ℤ) :
+  ∃ i, y ≤ f (ray (pivot f s) side i)
+SFC3.Catalog.bands_iff {a u d x : ℤ} :
+  bands (need a u) x d ↔ d ≠ 0 ∧ |d| ≤ x ∧ 27 * a ^ 4 ≤ 256 * |d| ∧ 3 * u ^ 2 ≤ 4 * |d|
+SFC3.Catalog.small_box {d : ℤ} {G : Cubic ℤ} (h : Candidate d G) (hd : |d| ≤ 138250) : G.A ≤ 33 ∧ |G.U| ≤ 429
+SFC3.Catalog.C_mono {a : ℤ} (ha : 0 < a) (b : ℤ) (side : Bool) :
+  Monotone fun i => (b ^ 2 - a * ray (b ^ 2 / a + 1) side i) ^ 2
+SFC3.Catalog.C_prefix {a : ℤ} (ha : 0 < a) (b c x : ℤ) (hu : 3 * (b ^ 2 - a * c) ^ 2 ≤ 4 * x) :
+  ∃ side i, c = ray (b ^ 2 / a + 1) side i ∧ ∀ j ≤ i, 3 * (b ^ 2 - a * ray (b ^ 2 / a + 1) side j) ^ 2 ≤ 4 * x
+SFC3.Catalog.Convex.cross {f : ℤ → ℤ} {s : ℤ} (h : Convex f s) (side : Bool) (y : ℤ) :
+  ∃ start, Cross (fun i => f (ray (pivot f s) side i)) y start
+SFC3.Catalog.range_iff {v : ℕ → ℤ} {lo hi : ℤ} {start stop : ℕ} (hs : Cross v lo start) (he : Cross v (hi + 1) stop)
+  (i : ℕ) : start ≤ i ∧ i < stop ↔ lo ≤ v i ∧ v i ≤ hi
+SFC3.Catalog.cross_iff {v : ℕ → ℤ} (hm : Monotone v) (y : ℤ) (n : ℕ) : Cross v y n ↔ y ≤ v n ∧ (0 < n → v (n - 1) < y)
+SFC3.Catalog.Convex.inRange_iff {f : ℤ → ℤ} {s : ℤ} (h : Convex f s) (side : Bool) (lo hi : ℤ) (i : ℕ) :
+  InRange (fun j => f (ray (pivot f s) side j)) lo hi i ↔
+    lo ≤ f (ray (pivot f s) side i) ∧ f (ray (pivot f s) side i) ≤ hi
+SFC3.Catalog.hit_iff {x a b c z d : ℤ} (ha : 0 < a) (hg : Guard a b c) :
+  Hit x a b c z d ↔ { A := a, B := b, C := c, D := z }.delta = 4 * d ∧ bands (need a (b ^ 2 - a * c)) x d
+SFC3.Catalog.positive_iff {x d : ℤ} {G : Cubic ℤ} : Visit x d G ↔ Candidate d G ∧ 0 < G.A ∧ d ≠ 0 ∧ |d| ≤ x
+SFC3.Catalog.catalog_iff {x d : ℤ} {G : Cubic ℤ} (hd : d ≠ 0) (sf : Squarefree d.natAbs) (hx : |d| ≤ x) :
+  Candidate d G ↔
+    (G = { A := 0, B := 1, C := 0, D := d } ∨ d % 8 = 5 ∧ 12 ≤ |d| ∧ G = { A := 0, B := 2, C := 1, D := (d + 3) / 8 }) ∨
+      Visit x d G
+'SFC3.Cubic.even_V' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Cubic.even_BC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Cubic.zero_factor' depends on axioms: [propext, Quot.sound]
+'SFC3.Catalog.zero_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Catalog.zero_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Catalog.zero_extras' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Catalog.zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Catalog.parity_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Catalog.delta_Q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Catalog.delta_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Catalog.step_even' depends on axioms: [propext]
+'SFC3.Catalog.inc_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Catalog.inc_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Catalog.second_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Catalog.ray_cover' depends on axioms: [propext, Quot.sound]
+'SFC3.Catalog.Q_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Catalog.Convex.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Catalog.Convex.signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Catalog.Convex.turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Catalog.Convex.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Catalog.Convex.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Catalog.Convex.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Catalog.bands_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Catalog.small_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Catalog.C_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Catalog.C_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Catalog.Convex.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Catalog.range_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Catalog.cross_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Catalog.Convex.inRange_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Catalog.hit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Catalog.positive_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Catalog.catalog_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

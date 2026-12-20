@@ -1,0 +1,11 @@
+SFC12.select_rows {G : SFC3.Cubic ℤ} {m : ℕ} {x y : ℤ}
+  (h : SFC3.Lattice.Factors (SFC3.Complete.primes m) (SFC3.Complete.orders m)) (hf : G.eval x y = ↑m) (hm : 0 < m)
+  (hh : ∀ (i : SFC3.Complete.Support m), ¬↑(SFC3.Complete.primes m i) ∣ G.H x y) :
+  ∃ t,
+    (∀ (i : SFC3.Complete.Support m), SFC12.Active G (SFC3.Complete.primes m i) (t i)) ∧
+      (∀ (i : SFC3.Complete.Support m),
+          SFC3.Lattice.Fits G (SFC3.Complete.primes m i) (SFC3.Complete.orders m i) (SFC12.rows G m t i)) ∧
+        SFC3.Lattice.InL (SFC12.rows G m t) x y
+'SFC12.select_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC12.has_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC12.finite_directions' depends on axioms: [propext, Classical.choice, Quot.sound]

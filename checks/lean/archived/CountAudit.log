@@ -1,0 +1,93 @@
+Lean exit code 0
+structure SFC3.Signs.Coeff.{u_1} (R : Type u_1) : Type u_1
+number of parameters: 1
+fields:
+  SFC3.Signs.Coeff.a : R
+  SFC3.Signs.Coeff.b : R
+  SFC3.Signs.Coeff.c : R
+  SFC3.Signs.Coeff.d : R
+constructor:
+  SFC3.Signs.Coeff.mk.{u_1} {R : Type u_1} (a b c d : R) : Signs.Coeff R
+inductive SFC3.Signs.Roots : Signs.Coeff ℝ → List ℝ → Prop
+number of parameters: 1
+constructors:
+SFC3.Signs.Roots.single : ∀ {j : Signs.Coeff ℝ} (α : ℝ) (q : ℝ → ℝ),
+  j.a ≠ 0 → (∀ (x : ℝ), 0 < q x) → (∀ (x : ℝ), Signs.eval j x = j.a * (x - α) * q x) → Signs.Roots j [α]
+SFC3.Signs.Roots.two : ∀ {j : Signs.Coeff ℝ} (α β : ℝ),
+  α < β → j.b ≠ 0 → (∀ (x : ℝ), Signs.eval j x = j.b * (x - α) * (x - β)) → Signs.Roots j [α, β]
+SFC3.Signs.Roots.three : ∀ {j : Signs.Coeff ℝ} (α β γ : ℝ),
+  α < β → β < γ → j.a ≠ 0 → (∀ (x : ℝ), Signs.eval j x = j.a * (x - α) * (x - β) * (x - γ)) → Signs.Roots j [α, β, γ]
+def SFC3.Signs.bracket : Signs.Coeff ℤ → ℕ → ℤ → ℤ → ℤ → ℕ → Prop :=
+fun j i p q w n =>
+  have left := Signs.right j (w * p - 1) (w * q) n;
+  n - i ≤ left.1 + left.2 ∧ (Signs.right j (w * p + 1) (w * q) n).1 < n - i
+def SFC3.Count.disc.{u_1} : {R : Type u_1} → [CommRing R] → Signs.Coeff R → R :=
+fun {R} [CommRing R] j =>
+  (j.b * j.c) ^ 2 - 4 * j.a * j.c ^ 3 - 4 * j.b ^ 3 * j.d + 18 * j.a * j.b * j.c * j.d - 27 * (j.a * j.d) ^ 2
+def SFC3.Count.count.{u_1} : {R : Type u_1} →
+  [CommRing R] → [inst : LT R] → [DecidableEq R] → [DecidableLT R] → Signs.Coeff R → ℕ :=
+fun {R} [CommRing R] [LT R] [DecidableEq R] [DecidableLT R] j =>
+  (if 0 < disc j then 3 else 1) - if j.a = 0 then 1 else 0
+def SFC3.Count.Table : Signs.Coeff ℝ → List ℝ → Prop :=
+fun j l => Signs.Roots j l ∨ l = [] ∧ ∀ (x : ℝ), Signs.eval j x ≠ 0
+SFC3.Count.quad_positive {a b c : ℝ} (ha : a ≠ 0) (hd : b ^ 2 - 4 * a * c < 0) (x : ℝ) : 0 < (a * x ^ 2 + b * x + c) / a
+SFC3.Count.quad_split {a b c : ℝ} (ha : a ≠ 0) (hd : 0 < b ^ 2 - 4 * a * c) :
+  ∃ α β, α < β ∧ ∀ (x : ℝ), a * x ^ 2 + b * x + c = a * (x - α) * (x - β)
+SFC3.Count.monic_root (b c d : ℝ) : ∃ x, x ^ 3 + b * x ^ 2 + c * x + d = 0
+SFC3.Count.cubic_root {j : Signs.Coeff ℝ} (ha : j.a ≠ 0) : ∃ u, Signs.eval j u = 0
+SFC3.Count.divide {u : ℝ} {j : Signs.Coeff ℝ} (hu : Signs.eval j u = 0) :
+  ∃ v w,
+    (∀ (x : ℝ), Signs.eval j x = (x - u) * (j.a * x ^ 2 + v * x + w)) ∧
+      disc j = (j.a * u ^ 2 + v * u + w) ^ 2 * (v ^ 2 - 4 * j.a * w)
+SFC3.Count.quad_disc {j : Signs.Coeff ℝ} (ha : j.a = 0) : disc j = j.b ^ 2 * (j.c ^ 2 - 4 * j.b * j.d)
+SFC3.Count.Table.ordered {j : Signs.Coeff ℝ} {l : List ℝ} (h : Table j l) : List.Pairwise (fun x1 x2 => x1 < x2) l
+SFC3.Count.Table.complete {j : Signs.Coeff ℝ} {l : List ℝ} (h : Table j l) (x : ℝ) : Signs.eval j x = 0 ↔ x ∈ l
+SFC3.Count.Table.nonempty {j : Signs.Coeff ℝ} {l : List ℝ} (h : Table j l) (he : 0 < l.length) : Signs.Roots j l
+SFC3.Count.count_quad {j : Signs.Coeff ℝ} (ha : j.a = 0) (hd : disc j ≠ 0) : ∃ l, Table j l ∧ l.length = count j
+SFC3.Count.insert_root {j : Signs.Coeff ℝ} {u α β : ℝ} (ha : j.a ≠ 0) (lt : α < β) (ne₁ : u ≠ α) (ne₂ : u ≠ β)
+  (e : ∀ (x : ℝ), Signs.eval j x = (x - u) * (j.a * (x - α) * (x - β))) : ∃ l, Signs.Roots j l ∧ l.length = 3
+SFC3.Count.count_cubic {j : Signs.Coeff ℝ} (ha : j.a ≠ 0) (hd : disc j ≠ 0) : ∃ l, Signs.Roots j l ∧ l.length = count j
+SFC3.Count.real_count {j : Signs.Coeff ℝ} (hd : disc j ≠ 0) : ∃ l, Table j l ∧ l.length = count j
+SFC3.Count.disc_cast (j : Signs.Coeff ℤ) : disc j.real = ↑(disc j)
+SFC3.Count.count_cast (j : Signs.Coeff ℤ) : count j.real = count j
+SFC3.Count.int_count {j : Signs.Coeff ℤ} (hd : disc j ≠ 0) : ∃ l, Table j.real l ∧ l.length = count j
+SFC3.Count.sorted_count {j : Signs.Coeff ℤ} (hd : disc j ≠ 0) :
+  ∃ l, List.Pairwise (fun x1 x2 => x1 < x2) l ∧ (∀ (x : ℝ), Signs.eval j.real x = 0 ↔ x ∈ l) ∧ l.length = count j
+SFC3.Count.zero_iff {j : Signs.Coeff ℤ} (hd : disc j ≠ 0) : count j = 0 ↔ ∀ (x : ℝ), Signs.eval j.real x ≠ 0
+SFC3.Count.roots_iff_pos {j : Signs.Coeff ℤ} (hd : disc j ≠ 0) :
+  (∃ l, Signs.Roots j.real l ∧ l.length = count j) ↔ 0 < count j
+SFC3.Count.empty_example :
+  have j := { a := 0, b := 1, c := 0, d := 1 };
+  disc j = -4 ∧ count j = 0 ∧ ¬∃ l, Signs.Roots j.real l ∧ l.length = count j
+SFC3.Count.verify_counted_band {j : Signs.Coeff ℤ} (hd : disc j ≠ 0) {s r x y : ℤ} {K : ℝ}
+  (band : Bands.Interval K ↑s ↑r) (hs : s ≤ y) (hr : y ≤ r) (hc : x.gcd y = 1) (rows : Fin (count j) → ℤ × ℤ)
+  (ok :
+    ∀ (i : Fin (count j)),
+      0 < (rows i).2 ∧
+        (rows i).2 ≤ 2 * r ∧
+          (rows i).1.gcd (rows i).2 = 1 ∧ Signs.bracket j (↑i) (rows i).1 (rows i).2 (2 * r) (count j))
+  (near : ∃ α, Signs.eval j.real α = 0 ∧ 2 * K * ↑y ^ 3 * |↑x / ↑y - α| < 1) :
+  ∃ i, rows i = (x, y) ∧ s ≤ (rows i).2 ∧ (rows i).2 ≤ r
+'SFC3.Normal.root_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Signs.verify_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Count.quad_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Count.quad_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Count.monic_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Count.cubic_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Count.divide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Count.quad_disc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Count.Table.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Count.Table.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Count.Table.nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Count.count_quad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Count.insert_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Count.count_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Count.real_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Count.disc_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Count.count_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Count.int_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Count.sorted_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Count.zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Count.roots_iff_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Count.empty_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Count.verify_counted_band' depends on axioms: [propext, Classical.choice, Quot.sound]

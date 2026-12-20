@@ -1,0 +1,2 @@
+positive controls Counter({'vectors': 773, 'lattices': 732, 'projection': 330, 'unit': 302, 'pairs': 300, 'local': 300, 'match': 300, 'controls': 300, 'small': 265, 'cf': 127}) 3 ramified / unit Counter({False: 50, True: 14})
+full exact squarefree comparison 1383970

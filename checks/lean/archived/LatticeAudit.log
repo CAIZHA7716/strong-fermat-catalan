@@ -1,0 +1,214 @@
+Lean exit code 0
+structure SFC3.Lattice.Row : Type
+number of parameters: 0
+fields:
+  SFC3.Lattice.Row.r : ℤ
+  SFC3.Lattice.Row.s : ℤ
+  SFC3.Lattice.Row.m : ℤ
+constructor:
+  SFC3.Lattice.Row.mk (r s m : ℤ) : Row
+def SFC3.Lattice.Row.Primitive : Row → Prop :=
+fun R => ∃ a b c, a * R.r + b * R.s + c * R.m = 1
+def SFC3.Lattice.Row.holds : Row → ℤ → ℤ → Prop :=
+fun R x y => R.m ∣ R.r * x + R.s * y
+structure SFC3.Lattice.Good.{u_1} {ι : Type u_1} (R : ι → Row) : Prop
+number of parameters: 2
+fields:
+  SFC3.Lattice.Good.pos : ∀ (i : ι), 0 < (R i).m
+  SFC3.Lattice.Good.prim : ∀ (i : ι), (R i).Primitive
+  SFC3.Lattice.Good.cop : Pairwise fun i j => IsCoprime (R i).m (R j).m
+constructor:
+  SFC3.Lattice.Good.mk.{u_1} {ι : Type u_1} {R : ι → Row} (pos : ∀ (i : ι), 0 < (R i).m)
+    (prim : ∀ (i : ι), (R i).Primitive) (cop : Pairwise fun i j => IsCoprime (R i).m (R j).m) : Good R
+def SFC3.Lattice.volume.{u_1} : {ι : Type u_1} → [Fintype ι] → (ι → Row) → ℤ :=
+fun {ι} [Fintype ι] R => ∏ i, (R i).m
+def SFC3.Lattice.InL.{u_1} : {ι : Type u_1} → (ι → Row) → ℤ → ℤ → Prop :=
+fun {ι} R x y => ∀ (i : ι), (R i).holds x y
+structure SFC3.Lattice.Columns.{u_1} {ι : Type u_1} (R : ι → Row) (P : BasisMap ℤ) : Prop
+number of parameters: 3
+fields:
+  SFC3.Lattice.Columns.left : InL R P.p P.u
+  SFC3.Lattice.Columns.right : InL R P.q P.v
+constructor:
+  SFC3.Lattice.Columns.mk.{u_1} {ι : Type u_1} {R : ι → Row} {P : BasisMap ℤ} (left : InL R P.p P.u)
+    (right : InL R P.q P.v) : Columns R P
+structure SFC3.Lattice.Certificate.{u_1} {ι : Type u_1} [Fintype ι] (R : ι → Row) (P : BasisMap ℤ) : Prop
+number of parameters: 4
+parents:
+  SFC3.Lattice.Certificate.toColumns : Columns R P
+fields:
+  SFC3.Lattice.Columns.left : InL R P.p P.u
+  SFC3.Lattice.Columns.right : InL R P.q P.v
+  SFC3.Lattice.Certificate.det : |P.det| = volume R
+constructor:
+  SFC3.Lattice.Certificate.mk.{u_1} {ι : Type u_1} [Fintype ι] {R : ι → Row} {P : BasisMap ℤ} (toColumns : Columns R P)
+    (det : |P.det| = volume R) : Certificate R P
+field notation resolution order:
+  SFC3.Lattice.Certificate, SFC3.Lattice.Columns
+def SFC3.Lattice.Represents : BasisMap ℤ → ℤ → ℤ → ℤ × ℤ → Prop :=
+fun P x y z => P.fst z.1 z.2 = x ∧ P.snd z.1 z.2 = y
+structure SFC3.Lattice.Divides (m : ℤ) (F : Cubic ℤ) : Prop
+number of parameters: 2
+fields:
+  SFC3.Lattice.Divides.a : m ∣ F.A
+  SFC3.Lattice.Divides.b : m ∣ 3 * F.B
+  SFC3.Lattice.Divides.c : m ∣ 3 * F.C
+  SFC3.Lattice.Divides.d : m ∣ F.D
+constructor:
+  SFC3.Lattice.Divides.mk {m : ℤ} {F : Cubic ℤ} (a : m ∣ F.A) (b : m ∣ 3 * F.B) (c : m ∣ 3 * F.C) (d : m ∣ F.D) :
+    Divides m F
+def SFC3.Lattice.Fits : Cubic ℤ → ℕ → ℕ → Row → Prop :=
+fun G p e R => R.m = Lift.modulus p e ∧ (R.s = -1 ∧ ↑p ^ e ∣ G.eval 1 R.r ∨ R.r = 1 ∧ ↑p ^ e ∣ G.eval (-R.s) 1)
+structure SFC3.Lattice.Factors.{u_1} {ι : Type u_1} (p e : ι → ℕ) : Prop
+number of parameters: 3
+fields:
+  SFC3.Lattice.Factors.prime : ∀ (i : ι), Nat.Prime (p i)
+  SFC3.Lattice.Factors.inj : Function.Injective p
+  SFC3.Lattice.Factors.pos : ∀ (i : ι), 1 ≤ e i
+  SFC3.Lattice.Factors.three : ∀ (i : ι), p i = 3 → 2 ≤ e i
+constructor:
+  SFC3.Lattice.Factors.mk.{u_1} {ι : Type u_1} {p e : ι → ℕ} (prime : ∀ (i : ι), Nat.Prime (p i))
+    (inj : Function.Injective p) (pos : ∀ (i : ι), 1 ≤ e i) (three : ∀ (i : ι), p i = 3 → 2 ≤ e i) : Factors p e
+def SFC3.Lattice.target.{u_1} : {ι : Type u_1} → [Fintype ι] → (ι → ℕ) → (ι → ℕ) → ℤ :=
+fun {ι} [Fintype ι] p e => ∏ i, ↑(p i) ^ e i
+structure SFC3.Lattice.Ordinary : Type
+number of parameters: 0
+fields:
+  SFC3.Lattice.Ordinary.a : ℤ
+  SFC3.Lattice.Ordinary.b : ℤ
+  SFC3.Lattice.Ordinary.c : ℤ
+  SFC3.Lattice.Ordinary.d : ℤ
+constructor:
+  SFC3.Lattice.Ordinary.mk (a b c d : ℤ) : Ordinary
+def SFC3.Lattice.Ordinary.eval : Ordinary → ℤ → ℤ → ℤ :=
+fun J x y => J.a * x ^ 3 + J.b * x ^ 2 * y + J.c * x * y ^ 2 + J.d * y ^ 3
+def SFC3.Lattice.Ordinary.disc : Ordinary → ℤ :=
+fun J => J.b ^ 2 * J.c ^ 2 - 4 * J.a * J.c ^ 3 - 4 * J.b ^ 3 * J.d - 27 * J.a ^ 2 * J.d ^ 2 + 18 * J.a * J.b * J.c * J.d
+def SFC3.Lattice.ordinary : Cubic ℤ → Ordinary :=
+fun G => { a := G.A, b := 3 * G.B, c := 3 * G.C, d := G.D }
+def SFC3.Lattice.quotient : Cubic ℤ → ℤ → Ordinary :=
+fun G m => { a := G.A / m, b := 3 * G.B / m, c := 3 * G.C / m, d := G.D / m }
+SFC3.Lattice.Row.primitive_unit {R : Row} (h : R.r = 1 ∨ R.r = -1 ∨ R.s = 1 ∨ R.s = -1) : R.Primitive
+SFC3.Lattice.Row.det_dvd {R : Row} {x y u v : ℤ} (hr : R.Primitive) (hz : R.holds x y) (hw : R.holds u v) :
+  R.m ∣ x * v - u * y
+SFC3.Lattice.Columns.combine.{u_1} {ι : Type u_1} {R : ι → Row} {P : BasisMap ℤ} (h : Columns R P) (X Y : ℤ) :
+  InL R (P.fst X Y) (P.snd X Y)
+SFC3.Lattice.primitive_coordinates {X Y : ℤ} (P : BasisMap ℤ) (h : (P.fst X Y).gcd (P.snd X Y) = 1) : X.gcd Y = 1
+SFC3.Lattice.Good.pos_volume.{u_1} {ι : Type u_1} {R : ι → Row} [Fintype ι] (h : Good R) : 0 < volume R
+SFC3.Lattice.Good.det_dvd.{u_1} {ι : Type u_1} {R : ι → Row} {x y X Y : ℤ} [Fintype ι] (h : Good R) (hz : InL R x y)
+  (hw : InL R X Y) : volume R ∣ x * Y - X * y
+SFC3.Lattice.Certificate.rebase.{u_1} {ι : Type u_1} {R : ι → Row} {P : BasisMap ℤ} [Fintype ι] (h : Certificate R P)
+  (N : BasisMap ℤ) (hn : |N.det| = 1) : Certificate R (P.comp N)
+SFC3.Lattice.Certificate.swap.{u_1} {ι : Type u_1} {R : ι → Row} {P : BasisMap ℤ} [Fintype ι] (h : Certificate R P) :
+  Certificate R (P.comp { p := 0, q := 1, u := 1, v := 0 })
+SFC3.Lattice.Certificate.shear.{u_1} {ι : Type u_1} {R : ι → Row} {P : BasisMap ℤ} [Fintype ι] (h : Certificate R P)
+  (k : ℤ) : Certificate R (P.comp { p := 1, q := k, u := 0, v := 1 })
+SFC3.Lattice.Certificate.nonzero.{u_1} {ι : Type u_1} {R : ι → Row} {P : BasisMap ℤ} [Fintype ι] (h : Certificate R P)
+  (hr : Good R) : P.det ≠ 0
+SFC3.Lattice.Certificate.cramer.{u_1} {ι : Type u_1} {R : ι → Row} {P : BasisMap ℤ} {x y : ℤ} [Fintype ι]
+  (h : Certificate R P) (hr : Good R) (hz : InL R x y) : P.det ∣ x * P.v - P.q * y ∧ P.det ∣ P.p * y - x * P.u
+SFC3.Lattice.cramer_eq {P : BasisMap ℤ} {x y : ℤ} {z : ℤ × ℤ} (h : Represents P x y z) :
+  x * P.v - P.q * y = P.det * z.1 ∧ P.p * y - x * P.u = P.det * z.2
+SFC3.Lattice.Certificate.basis_iff.{u_1} {ι : Type u_1} {R : ι → Row} {P : BasisMap ℤ} {x y : ℤ} [Fintype ι]
+  (h : Certificate R P) (hr : Good R) : InL R x y ↔ ∃! z, Represents P x y z
+SFC3.Lattice.Certificate.primitive_iff.{u_1} {ι : Type u_1} {R : ι → Row} {P : BasisMap ℤ} {x y : ℤ} [Fintype ι]
+  (h : Certificate R P) (hr : Good R) (hp : x.gcd y = 1) : InL R x y ↔ ∃! z, Represents P x y z ∧ z.1.gcd z.2 = 1
+SFC3.Lattice.Divides.eval {m : ℤ} {G : Cubic ℤ} (h : Divides m G) (x y : ℤ) : m ∣ G.eval x y
+SFC3.Lattice.Divides.change {m : ℤ} {G : Cubic ℤ} (h : Divides m G) (N : BasisMap ℤ) : Divides m (G.change N)
+SFC3.Lattice.chart_change (G : Cubic ℤ) (t M : ℤ) :
+  G.change (chart t M) = { A := Lift.F G t, B := M * Lift.L G t, C := M ^ 2 * (G.C + G.D * t), D := G.D * M ^ 3 }
+SFC3.Lattice.chart_divides {M t : ℤ} {p : ℕ} {G : Cubic ℤ} (hm : ↑p ∣ M) (hf : Lift.g p * M ∣ Lift.F G t) :
+  Divides (Lift.g p * M) (G.change (chart t M))
+SFC3.Lattice.affine_divides {M t : ℤ} {p : ℕ} {G : Cubic ℤ} {P : BasisMap ℤ} (hm : ↑p ∣ M)
+  (hf : Lift.g p * M ∣ G.eval 1 t) (hu : M ∣ P.u - t * P.p) (hv : M ∣ P.v - t * P.q) :
+  Divides (Lift.g p * M) (G.change P)
+SFC3.Lattice.swapped_divides {M t : ℤ} {p : ℕ} {G : Cubic ℤ} {P : BasisMap ℤ} (hm : ↑p ∣ M)
+  (hf : Lift.g p * M ∣ G.eval t 1) (hu : M ∣ P.p - t * P.u) (hv : M ∣ P.q - t * P.v) :
+  Divides (Lift.g p * M) (G.change P)
+SFC3.Lattice.fits_of_vector {G : Cubic ℤ} {p e : ℕ} {x y : ℤ} (hp : Nat.Prime p) (he : 1 ≤ e) (h3 : p = 3 → 2 ≤ e)
+  (hf : ↑p ^ e ∣ G.eval x y) (hh : ¬↑p ∣ G.H x y) : ∃ R, Fits G p e R ∧ R.holds x y
+SFC3.Lattice.Fits.coeffs {G : Cubic ℤ} {p e : ℕ} {R : Row} {P : BasisMap ℤ} (h : Fits G p e R) (he : 1 ≤ e)
+  (h3 : p = 3 → 2 ≤ e) (hu : R.holds P.p P.u) (hv : R.holds P.q P.v) : Divides (↑p ^ e) (G.change P)
+SFC3.Lattice.Factors.pair.{u_1} {ι : Type u_1} {p e : ι → ℕ} (h : Factors p e) (k : ι → ℕ) :
+  Pairwise fun i j => IsCoprime (↑(p i) ^ k i) (↑(p j) ^ k j)
+SFC3.Lattice.Factors.good.{u_1} {ι : Type u_1} {p e : ι → ℕ} {R : ι → Row} {G : Cubic ℤ} (h : Factors p e)
+  (f : ∀ (i : ι), Fits G (p i) (e i) (R i)) : Good R
+SFC3.Lattice.Factors.target_pos.{u_1} {ι : Type u_1} {p e : ι → ℕ} [Fintype ι] (h : Factors p e) : 0 < target p e
+SFC3.Lattice.Factors.volume_eq.{u_1} {ι : Type u_1} {p e : ι → ℕ} {R : ι → Row} {G : Cubic ℤ} [Fintype ι]
+  (h : Factors p e) (f : ∀ (i : ι), Fits G (p i) (e i) (R i)) : (∏ i, Lift.g (p i)) * volume R = target p e
+SFC3.Lattice.Factors.coeffs.{u_1} {ι : Type u_1} {p e : ι → ℕ} {R : ι → Row} {G : Cubic ℤ} {P : BasisMap ℤ} [Fintype ι]
+  (h : Factors p e) (f : ∀ (i : ι), Fits G (p i) (e i) (R i)) (hc : Columns R P) : Divides (target p e) (G.change P)
+SFC3.Lattice.Factors.rows.{u_1} {ι : Type u_1} {p e : ι → ℕ} {G : Cubic ℤ} {x y : ℤ} [Fintype ι] (h : Factors p e)
+  (hf : target p e ∣ G.eval x y) (hh : ∀ (i : ι), ¬↑(p i) ∣ G.H x y) :
+  ∃ R, (∀ (i : ι), Fits G (p i) (e i) (R i)) ∧ InL R x y
+SFC3.Lattice.Factors.correction.{u_1} {ι : Type u_1} {p e : ι → ℕ} [Fintype ι] (h : Factors p e) :
+  ∏ i, Lift.g (p i) = ↑((target p e).gcd 3)
+SFC3.Lattice.sample_coefficients (G : Cubic ℤ) (P : BasisMap ℤ) :
+  have a := G.eval P.p P.u;
+  have d := G.eval P.q P.v;
+  have s := G.eval (P.p + P.q) (P.u + P.v) - a - d;
+  have h := G.eval (P.p - P.q) (P.u - P.v) - a + d;
+  ordinary (G.change P) = { a := a, b := (s - h) / 2, c := (s + h) / 2, d := d } ∧ 2 ∣ s - h ∧ 2 ∣ s + h
+SFC3.Lattice.Divides.scale {G : Cubic ℤ} {m : ℤ} (h : Divides m G) : (quotient G m).scale m = ordinary G
+SFC3.Lattice.Divides.eval_quotient {G : Cubic ℤ} {m : ℤ} (h : Divides m G) (x y : ℤ) :
+  G.eval x y = m * (quotient G m).eval x y
+SFC3.Lattice.Divides.disc_quotient {G : Cubic ℤ} {m : ℤ} (h : Divides m G) : G.disc = m ^ 4 * (quotient G m).disc
+SFC3.Lattice.Factors.determinant.{u_1} {G : Cubic ℤ} {P : BasisMap ℤ} {ι : Type u_1} [Fintype ι] {p e : ι → ℕ}
+  {R : ι → Row} (h : Factors p e) (f : ∀ (i : ι), Fits G (p i) (e i) (R i)) (hc : Certificate R P) :
+  ↑((target p e).gcd 3) * |P.det| = target p e
+SFC3.Lattice.Factors.discriminant.{u_1} {G : Cubic ℤ} {P : BasisMap ℤ} {d : ℤ} {ι : Type u_1} [Fintype ι] {p e : ι → ℕ}
+  {R : ι → Row} (h : Factors p e) (f : ∀ (i : ι), Fits G (p i) (e i) (R i)) (hc : Certificate R P)
+  (hd : G.delta = 4 * d) :
+  have m := target p e;
+  have J := quotient (G.change P) m;
+  J.disc * ↑(m.gcd 3) ^ 6 = -108 * d * m ^ 2
+SFC3.Lattice.Factors.recover.{u_1} {G : Cubic ℤ} {x y : ℤ} {ι : Type u_1} [Fintype ι] {p e : ι → ℕ} (h : Factors p e)
+  (hf : |G.eval x y| = target p e) (hh : ∀ (i : ι), ¬↑(p i) ∣ G.H x y) (hz : x.gcd y = 1) :
+  ∃ R,
+    (∀ (i : ι), Fits G (p i) (e i) (R i)) ∧
+      Good R ∧
+        InL R x y ∧
+          ∀ (P : BasisMap ℤ),
+            Certificate R P →
+              Divides (target p e) (G.change P) ∧
+                ∃! z, Represents P x y z ∧ z.1.gcd z.2 = 1 ∧ |(quotient (G.change P) (target p e)).eval z.1 z.2| = 1
+'SFC3.Lift.local_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Cubic.change_comp_int' depends on axioms: [propext]
+'SFC3.Cubic.eval_change' depends on axioms: [propext]
+'SFC3.Cubic.disc_change' depends on axioms: [propext, Quot.sound]
+'SFC3.Lattice.Row.primitive_unit' depends on axioms: [propext]
+'SFC3.Lattice.Row.det_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Lattice.Columns.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Lattice.primitive_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Lattice.Good.pos_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Lattice.Good.det_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Lattice.Certificate.rebase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Lattice.Certificate.swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Lattice.Certificate.shear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Lattice.Certificate.nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Lattice.Certificate.cramer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Lattice.cramer_eq' depends on axioms: [propext, Quot.sound]
+'SFC3.Lattice.Certificate.basis_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Lattice.Certificate.primitive_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Lattice.Divides.eval' depends on axioms: [propext]
+'SFC3.Lattice.Divides.change' depends on axioms: [propext]
+'SFC3.Lattice.chart_change' depends on axioms: [propext]
+'SFC3.Lattice.chart_divides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Lattice.affine_divides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Lattice.swapped_divides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Lattice.fits_of_vector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Lattice.Fits.coeffs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Lattice.Factors.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Lattice.Factors.good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Lattice.Factors.target_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Lattice.Factors.volume_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Lattice.Factors.coeffs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Lattice.Factors.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Lattice.Factors.correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Lattice.sample_coefficients' depends on axioms: [propext, Quot.sound]
+'SFC3.Lattice.Divides.scale' depends on axioms: [propext]
+'SFC3.Lattice.Divides.eval_quotient' depends on axioms: [propext]
+'SFC3.Lattice.Divides.disc_quotient' depends on axioms: [propext, Quot.sound]
+'SFC3.Lattice.Factors.determinant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Lattice.Factors.discriminant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Lattice.Factors.recover' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,110 @@
+def SFC3.Kernel.Full : ℕ → ℕ → Prop :=
+fun k n => ∀ (p : ℕ), Nat.Prime p → p ∣ n → p ^ k ∣ n
+def SFC3.Kernel.Outside : ℕ → ℕ → ℕ → Prop :=
+fun s d u => ∀ (p : ℕ), Nat.Prime p → ¬p ∣ d → p ∣ u → p ^ s ∣ u
+structure SFC3.Kernel.Split (r n d u : ℕ) : Prop
+number of parameters: 4
+fields:
+  SFC3.Kernel.Split.d_pos : 0 < d
+  SFC3.Kernel.Split.u_pos : 0 < u
+  SFC3.Kernel.Split.sqfree : Squarefree d
+  SFC3.Kernel.Split.eq : n = d ^ (2 * r + 1) * u ^ 2
+constructor:
+  SFC3.Kernel.Split.mk {r n d u : ℕ} (d_pos : 0 < d) (u_pos : 0 < u) (sqfree : Squarefree d)
+    (eq : n = d ^ (2 * r + 1) * u ^ 2) : Split r n d u
+def SFC3.Kernel.Full12 : ℤ → Prop :=
+fun N => Full 12 N.natAbs
+structure SFC3.Kernel.Decomposition (N D : ℤ) (d u m : ℕ) : Prop
+number of parameters: 5
+fields:
+  SFC3.Kernel.Decomposition.split : Split 6 N.natAbs d u
+  SFC3.Kernel.Decomposition.outside : Outside 6 d u
+  SFC3.Kernel.Decomposition.abs_eq : D.natAbs = d
+  SFC3.Kernel.Decomposition.nonzero : D ≠ 0
+  SFC3.Kernel.Decomposition.same_sign : D.sign = N.sign
+  SFC3.Kernel.Decomposition.m_eq : m = d ^ 6 * u
+  SFC3.Kernel.Decomposition.m_pos : 0 < m
+  SFC3.Kernel.Decomposition.eq : D * ↑m ^ 2 = N
+  SFC3.Kernel.Decomposition.divides : d ^ 13 ∣ N.natAbs
+constructor:
+  SFC3.Kernel.Decomposition.mk {N D : ℤ} {d u m : ℕ} (split : Split 6 N.natAbs d u) (outside : Outside 6 d u)
+    (abs_eq : D.natAbs = d) (nonzero : D ≠ 0) (same_sign : D.sign = N.sign) (m_eq : m = d ^ 6 * u) (m_pos : 0 < m)
+    (eq : D * ↑m ^ 2 = N) (divides : d ^ 13 ∣ N.natAbs) : Decomposition N D d u m
+def SFC3.Kernel.Allowed : ℤ → Prop :=
+fun D => D ≠ 0 ∧ D.natAbs ≤ 138250 ∧ Squarefree D.natAbs
+structure SFC3.Representative (a b d m : ℤ) (G : Cubic ℤ) : Prop
+number of parameters: 5
+fields:
+  SFC3.Representative.delta : G.delta = 4 * d
+  SFC3.Representative.target : ∃ x y, x.gcd y = 1 ∧ G.eval x y = m ∧ G.H x y = -b
+  SFC3.Representative.boundA : 27 * G.A ^ 4 ≤ 256 * |d|
+  SFC3.Representative.boundU : 3 * G.U ^ 2 ≤ 4 * |d|
+  SFC3.Representative.window : Window G
+  SFC3.Representative.evenV : 2 ∣ G.V
+  SFC3.Representative.evenBC : 2 ∣ G.A → 2 ∣ G.B * G.C
+  SFC3.Representative.k_eq : ∃ K, 2 * K = G.J ∧ K ^ 2 = G.U ^ 3 + d * G.A ^ 2
+  SFC3.Representative.zero : G.A = 0 → ∃ t, t ^ 3 + 3 * b * t = 2 * a
+constructor:
+  SFC3.Representative.mk {a b d m : ℤ} {G : Cubic ℤ} (delta : G.delta = 4 * d)
+    (target : ∃ x y, x.gcd y = 1 ∧ G.eval x y = m ∧ G.H x y = -b) (boundA : 27 * G.A ^ 4 ≤ 256 * |d|)
+    (boundU : 3 * G.U ^ 2 ≤ 4 * |d|) (window : Window G) (evenV : 2 ∣ G.V) (evenBC : 2 ∣ G.A → 2 ∣ G.B * G.C)
+    (k_eq : ∃ K, 2 * K = G.J ∧ K ^ 2 = G.U ^ 3 + d * G.A ^ 2) (zero : G.A = 0 → ∃ t, t ^ 3 + 3 * b * t = 2 * a) :
+    Representative a b d m G
+SFC3.finite_cover (d : ℤ) (hd : d ≠ 0) :
+  ∃ L,
+    (∀ (G : Cubic ℤ), G ∈ L ↔ Candidate d G) ∧
+      ∀ (a b m : ℤ), 0 < m → a ^ 2 + b ^ 3 = d * m ^ 2 → b.gcd m = 1 → ∃ G ∈ L, Representative a b d m G
+SFC3.Kernel.Split.order {r n d u : ℕ} (h : Split r n d u) (p : ℕ) :
+  n.factorization p = (2 * r + 1) * d.factorization p + 2 * u.factorization p
+SFC3.Kernel.Split.parity {r n d u : ℕ} (h : Split r n d u) (p : ℕ) : d.factorization p = n.factorization p % 2
+SFC3.Kernel.Split.unique {r n d u d' u' : ℕ} (h : Split r n d u) (h' : Split r n d' u') : d = d' ∧ u = u'
+SFC3.Kernel.full_iff_split {r k n : ℕ} (hn : 0 < n) (lo : 2 * r ≤ k) (hi : k ≤ 2 * r + 1) :
+  Full k n ↔ ∃ d u, Split r n d u ∧ Outside ((k + 1) / 2) d u
+SFC3.Kernel.full_even_iff {n : ℕ} (hn : 0 < n) (r : ℕ) : Full (2 * r) n ↔ ∃ d u, Split r n d u ∧ Outside r d u
+SFC3.Kernel.full_odd_iff {n : ℕ} (hn : 0 < n) (r : ℕ) : Full (2 * r + 1) n ↔ ∃ d u, Split r n d u ∧ Outside (r + 1) d u
+SFC3.Kernel.decompose {N : ℤ} (hn : N ≠ 0) (full : Full12 N) : ∃ D d u m, Decomposition N D d u m
+SFC3.Kernel.Decomposition.full {N D : ℤ} {d u m : ℕ} (h : Decomposition N D d u m) : Full12 N
+SFC3.Kernel.Decomposition.unique {N D : ℤ} {d u m : ℕ} {D' : ℤ} {d' u' m' : ℕ} (h : Decomposition N D d u m)
+  (h' : Decomposition N D' d' u' m') : D = D' ∧ d = d' ∧ u = u' ∧ m = m'
+SFC3.Kernel.Decomposition.coprime {N D b : ℤ} {d u m : ℕ} (h : Decomposition N D d u m) (cop : b.gcd N = 1) :
+  b.gcd ↑m = 1
+SFC3.Kernel.cutoff : 138250 ^ 13 < 2 ^ 222 ∧ 2 ^ 222 ≤ 138251 ^ 13
+SFC3.Kernel.Decomposition.bound {N D : ℤ} {d u m : ℕ} (h : Decomposition N D d u m) (lt : N.natAbs < 2 ^ 222) :
+  D.natAbs ≤ 138250
+SFC3.Kernel.cover12 {N : ℤ} (hn : N ≠ 0) (hf : Full12 N) :
+  ∃ D d u m,
+    Decomposition N D d u m ∧
+      ∃ L,
+        (∀ (G : Cubic ℤ), G ∈ L ↔ Candidate D G) ∧
+          ∀ (a b : ℤ), b.gcd N = 1 → a ^ 2 + b ^ 3 = N → ∃ G ∈ L, Representative a b D (↑m) G
+SFC3.Kernel.representative12 {N a b : ℤ} (hn : N ≠ 0) (cop : b.gcd N = 1) (e : a ^ 2 + b ^ 3 = N) (hf : Full12 N) :
+  ∃ D d u m,
+    Decomposition N D d u m ∧ ∃ L, (∀ (G : Cubic ℤ), G ∈ L ↔ Candidate D G) ∧ ∃ G ∈ L, Representative a b D (↑m) G
+SFC3.Kernel.finite_allowed : {D | Allowed D}.Finite
+SFC3.Kernel.uniform_cover12 :
+  ∃ L,
+    (∀ (G : Cubic ℤ), G ∈ L ↔ ∃ D, Allowed D ∧ Candidate D G) ∧
+      ∀ (a b N : ℤ),
+        N ≠ 0 →
+          b.gcd N = 1 →
+            a ^ 2 + b ^ 3 = N →
+              Full12 N →
+                N.natAbs < 2 ^ 222 →
+                  ∃ D d u m, Decomposition N D d u m ∧ Allowed D ∧ ∃ G ∈ L, Representative a b D (↑m) G
+'SFC3.finite_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Kernel.Split.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Kernel.Split.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Kernel.Split.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Kernel.full_iff_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Kernel.full_even_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Kernel.full_odd_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Kernel.decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Kernel.Decomposition.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Kernel.Decomposition.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Kernel.Decomposition.coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Kernel.cutoff' depends on axioms: [propext]
+'SFC3.Kernel.Decomposition.bound' depends on axioms: [propext]
+'SFC3.Kernel.cover12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Kernel.representative12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Kernel.finite_allowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Kernel.uniform_cover12' depends on axioms: [propext, Classical.choice, Quot.sound]

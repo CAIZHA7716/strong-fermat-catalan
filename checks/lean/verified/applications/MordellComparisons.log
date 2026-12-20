@@ -1,0 +1,24 @@
+def SFC12.Denom.Comparisons : Prop :=
+∀ (A B C R U : ℕ),
+  FC.Primitive A B C →
+    0 < R →
+      0 < U →
+        SFC12.Denom.Outside 2 R A →
+          SFC12.Denom.Outside 3 R B →
+            SFC12.Denom.Outside 6 R C →
+              SFC12.Denom.Outside 12 (R * U) C →
+                have H := Real.log ↑(max A (max B C));
+                1.15902 * Real.log ↑B < H + 205.1 + 52 * (10 / 31) * Real.log ↑R + 12 * (10 / 31) * Real.log ↑U ∧
+                  1.29102 * Real.log ↑C <
+                    H + 448.6 + 93 * (10 / 31) * Real.log ↑R + (12 * (10 / 31) + 6 * (1.29102 - 1.15902)) * Real.log ↑U
+SFC12.Denom.six_of_comparisons (comp : SFC12.Denom.Comparisons) : SFC12.Denom.SixLoss
+SFC12.Denom.denominator (comp : SFC12.Denom.Comparisons) {D X Y : ℤ} {Z : ℕ} (hD : D ≠ 0) (hZ : 0 < Z)
+  (hc : X.natAbs.Coprime Z) (eq : Y ^ 2 = X ^ 3 + D * ↑Z ^ 6) :
+  Z ^ 4 < 2 ^ 1500 * SFC12.Denom.missed D.natAbs Z ^ 70 * SFC12.Denom.singles Z ^ 15
+SFC12.Denom.exponent (comp : SFC12.Denom.Comparisons) {D X Y : ℤ} {z k : ℕ} (hD : D ≠ 0) (hz : 2 ≤ z) (hk : 2 ≤ k)
+  (hc : X.natAbs.Coprime (z ^ k)) (eq : Y ^ 2 = X ^ 3 + D * ↑(z ^ k) ^ 6) :
+  2 ^ (4 * k) < 2 ^ 1500 * SFC12.Denom.radical D.natAbs ^ 70
+'SFC12.Denom.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC12.Denom.six_of_comparisons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC12.Denom.denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC12.Denom.exponent' depends on axioms: [propext, Classical.choice, Quot.sound]

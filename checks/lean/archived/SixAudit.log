@@ -1,0 +1,77 @@
+Lean exit code 0
+def SFC3.Six.Full : ℕ → Prop :=
+fun x => ∀ (p : ℕ), Nat.Prime p → 5 ≤ p → p ∣ x → p ^ 6 ∣ x
+def SFC3.Six.Bad : ℕ → Prop :=
+fun x => 3 ^ 4 ∣ x ∧ ¬3 ^ 6 ∣ x
+def SFC3.Six.E : ℕ → ℕ → Prop :=
+fun U V => SFC3.Six.Bad U ∨ SFC3.Six.Bad V
+structure SFC3.Six.Height (U V W : ℕ) : Prop
+number of parameters: 3
+fields:
+  SFC3.Six.Height.cap : W < 27 * 5 ^ 6
+  SFC3.Six.Height.uv32 : 32 ∣ U * V → W < 5 ^ 6
+  SFC3.Six.Height.evenOrd : 2 ∣ W → ¬SFC3.Six.E U V → W < 5 ^ 6
+  SFC3.Six.Height.evenSmall : 2 ∣ W → 4 ^ 3 * min U V ≤ W → W < 5 ^ 6
+  SFC3.Six.Height.ordinary : ¬SFC3.Six.E U V → W < 7 ^ 6
+  SFC3.Six.Height.small3 : 3 ^ 3 * min U V ≤ W → W < 7 ^ 6
+  SFC3.Six.Height.small9 : 9 ^ 3 * min U V ≤ W → W < 5 ^ 6
+constructor:
+  SFC3.Six.Height.mk {U V W : ℕ} (cap : W < 27 * 5 ^ 6) (uv32 : 32 ∣ U * V → W < 5 ^ 6)
+    (evenOrd : 2 ∣ W → ¬SFC3.Six.E U V → W < 5 ^ 6) (evenSmall : 2 ∣ W → 4 ^ 3 * min U V ≤ W → W < 5 ^ 6)
+    (ordinary : ¬SFC3.Six.E U V → W < 7 ^ 6) (small3 : 3 ^ 3 * min U V ≤ W → W < 7 ^ 6)
+    (small9 : 9 ^ 3 * min U V ≤ W → W < 5 ^ 6) : SFC3.Six.Height U V W
+structure SFC3.Six.Triple (U V W : ℕ) : Prop
+number of parameters: 3
+fields:
+  SFC3.Six.Triple.pos : 0 < U ∧ 0 < V
+  SFC3.Six.Triple.sum : U + V = W
+  SFC3.Six.Triple.cop : U.Coprime V ∧ U.Coprime W ∧ V.Coprime W
+  SFC3.Six.Triple.three : 27 ∣ U * V * W
+  SFC3.Six.Triple.full : SFC3.Six.Full U ∧ SFC3.Six.Full V ∧ SFC3.Six.Full W
+constructor:
+  SFC3.Six.Triple.mk {U V W : ℕ} (pos : 0 < U ∧ 0 < V) (sum : U + V = W) (cop : U.Coprime V ∧ U.Coprime W ∧ V.Coprime W)
+    (three : 27 ∣ U * V * W) (full : SFC3.Six.Full U ∧ SFC3.Six.Full V ∧ SFC3.Six.Full W) : SFC3.Six.Triple U V W
+def SFC3.Six.OrientedHeight : ℕ → ℕ → ℕ → Prop :=
+fun x y z =>
+  (x + y = z → SFC3.Six.Height x y z) ∧ (x + z = y → SFC3.Six.Height x z y) ∧ (y + z = x → SFC3.Six.Height y z x)
+SFC3.Six.large_three {x : ℕ} (hf : SFC3.Six.Full x) (hx : 0 < x) (hb : 27 ∣ x) (h : x < 27 * 5 ^ 6) : SFC3.Six.Smooth x
+SFC3.Six.bad_cap {x : ℕ} (hf : SFC3.Six.Full x) (hx : 0 < x) (h : x < 27 * 5 ^ 6) (hb : SFC3.Six.Bad x)
+  (h32 : ¬32 ∣ x) : x ≤ 16 * 3 ^ 5 ∧ (¬2 ∣ x → x ≤ 3 ^ 5)
+SFC3.Six.narrow {U V W : ℕ} (t : SFC3.Six.Triple U V W) (h : SFC3.Six.Height U V W) (hw : 5 ^ 6 ≤ W) :
+  ¬2 ∣ W ∧ W < 7 ^ 6
+SFC3.Six.min_bound {U V W : ℕ} (t : SFC3.Six.Triple U V W) (h : SFC3.Six.Height U V W) (hw : 5 ^ 6 ≤ W) : min U V ≤ 16
+SFC3.Six.cutoff {U V W : ℕ} (t : SFC3.Six.Triple U V W) (h : SFC3.Six.Height U V W) : W < 5 ^ 6
+SFC3.Six.impossible {U V W : ℕ} (t : SFC3.Six.Triple U V W) (h : SFC3.Six.Height U V W) : False
+SFC3.Six.positive_product {x y z : ℕ} (hx : 0 < x) (hy : 0 < y) (hs : x + y = z) (hxy : x.Coprime y) (hxz : x.Coprime z)
+  (hyz : y.Coprime z) (hd : 27 ∣ x * y * z) (hf : SFC3.Six.Full (x * y * z)) (hb : SFC3.Six.Height x y z) : False
+SFC3.Six.signed {U V W : ℤ} (hu : U ≠ 0) (hv : V ≠ 0) (hw : W ≠ 0) (he : U + V = W) (huv : U.gcd V = 1)
+  (huw : U.gcd W = 1) (hvw : V.gcd W = 1) (hd : 27 ∣ U * V * W) (hf : SFC3.Six.Full (U * V * W).natAbs)
+  (hb : SFC3.Six.OrientedHeight U.natAbs V.natAbs W.natAbs) : False
+'SFC3.Six.separate' depends on axioms: [propext, Quot.sound]
+'SFC3.Six.prime_options' depends on axioms: [propext, Quot.sound]
+'SFC3.Six.Full.smooth' depends on axioms: [propext, Quot.sound]
+'SFC3.Six.Full.below_seven' depends on axioms: [propext, Quot.sound]
+'SFC3.Six.large_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Six.Smooth.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Six.Smooth.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Six.Smooth.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Six.pow2_cap' depends on axioms: [propext, Quot.sound]
+'SFC3.Six.pow3_cap' depends on axioms: [propext, Quot.sound]
+'SFC3.Six.bad_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Six.nine_mod' depends on axioms: [propext, Quot.sound]
+'SFC3.Six.no_square_neighbor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Six.power_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Six.consecutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Six.prime_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Six.split27' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Six.unit_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Six.small_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Six.special_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Six.narrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Six.odd_pigeonhole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Six.min_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Six.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Six.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Six.Full.left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Six.positive_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Six.signed' depends on axioms: [propext, Classical.choice, Quot.sound]

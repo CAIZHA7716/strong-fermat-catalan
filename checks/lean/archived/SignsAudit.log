@@ -1,0 +1,124 @@
+Lean exit code 0
+def SFC3.Signs.changes.{u_1} : {R : Type u_1} →
+  [Zero R] → [Mul R] → [inst : LT R] → [DecidableEq R] → [DecidableLT R] → R → List R → ℕ :=
+fun {R} [Zero R] [Mul R] [LT R] [DecidableEq R] [DecidableLT R] p x =>
+  List.brecOn (motive := fun x => R → ℕ) x changes._f p
+structure SFC3.Signs.Coeff.{u_1} (R : Type u_1) : Type u_1
+number of parameters: 1
+fields:
+  SFC3.Signs.Coeff.a : R
+  SFC3.Signs.Coeff.b : R
+  SFC3.Signs.Coeff.c : R
+  SFC3.Signs.Coeff.d : R
+constructor:
+  SFC3.Signs.Coeff.mk.{u_1} {R : Type u_1} (a b c d : R) : Coeff R
+def SFC3.Signs.eval.{u_1} : {R : Type u_1} → [CommRing R] → Coeff R → R → R :=
+fun {R} [CommRing R] j x => j.a * x ^ 3 + j.b * x ^ 2 + j.c * x + j.d
+def SFC3.Signs.value.{u_1} : {R : Type u_1} → [CommRing R] → Coeff R → R → R → R :=
+fun {R} [CommRing R] j u v => j.a * u ^ 3 + j.b * u * u * v + j.c * u * v * v + j.d * v ^ 3
+def SFC3.Signs.vals.{u_1} : {R : Type u_1} → [CommRing R] → Coeff R → R → R → List R :=
+fun {R} [CommRing R] j u v => [value j u v, 3 * j.a * u * u + 2 * j.b * u * v + j.c * v * v, 3 * j.a * u + j.b * v, j.a]
+def SFC3.Signs.right.{u_1} : {R : Type u_1} →
+  [CommRing R] → [inst : LT R] → [DecidableLT R] → [DecidableEq R] → Coeff R → R → R → ℕ → ℕ × ℕ :=
+fun {R} [CommRing R] [LT R] [DecidableLT R] [DecidableEq R] j u v n =>
+  (if n = 1 then if j.a * value j u v < 0 then 1 else 0 else changes 0 (vals j u v), if value j u v = 0 then 1 else 0)
+inductive SFC3.Signs.Roots : Coeff ℝ → List ℝ → Prop
+number of parameters: 1
+constructors:
+SFC3.Signs.Roots.single : ∀ {j : Coeff ℝ} (α : ℝ) (q : ℝ → ℝ),
+  j.a ≠ 0 → (∀ (x : ℝ), 0 < q x) → (∀ (x : ℝ), eval j x = j.a * (x - α) * q x) → Roots j [α]
+SFC3.Signs.Roots.two : ∀ {j : Coeff ℝ} (α β : ℝ),
+  α < β → j.b ≠ 0 → (∀ (x : ℝ), eval j x = j.b * (x - α) * (x - β)) → Roots j [α, β]
+SFC3.Signs.Roots.three : ∀ {j : Coeff ℝ} (α β γ : ℝ),
+  α < β → β < γ → j.a ≠ 0 → (∀ (x : ℝ), eval j x = j.a * (x - α) * (x - β) * (x - γ)) → Roots j [α, β, γ]
+def SFC3.Signs.above : List ℝ → ℝ → ℕ :=
+fun l t => tally (fun z => t < z) l
+def SFC3.Signs.equal : List ℝ → ℝ → ℕ :=
+fun l t => if t ∈ l then 1 else 0
+def SFC3.Signs.bracket : Coeff ℤ → ℕ → ℤ → ℤ → ℤ → ℕ → Prop :=
+fun j i p q w n =>
+  have left := right j (w * p - 1) (w * q) n;
+  n - i ≤ left.1 + left.2 ∧ (right j (w * p + 1) (w * q) n).1 < n - i
+SFC3.Signs.scale {k : ℝ} (hk : k ≠ 0) (p : ℝ) (l : List ℝ) : changes (k * p) (List.map (fun z => k * z) l) = changes p l
+SFC3.Signs.start (a : ℝ) (l : List ℝ) : changes 0 (a :: l) = changes a l
+SFC3.Signs.nonneg {a : ℝ} (ha : 0 ≤ a) {l : List ℝ} (hl : ∀ z ∈ l, 0 ≤ z) : changes a l = 0
+SFC3.Signs.tail_neg {a : ℝ} (ha : a < 0) (b : ℝ) : changes a [b, 1] = 1
+SFC3.Signs.one_change {a b c : ℝ} (ha : a ≤ 0) (hz : a = 0 → b < 0) (hs : 0 ≤ b → 0 < c) : changes 0 [a, b, c, 1] = 1
+SFC3.Signs.two_changes {a b c : ℝ} (ha : 0 ≤ a) (hz : a = 0 → 0 < b) (hs : 0 ≤ b → c < 0) : changes 0 [a, b, c, 1] = 2
+SFC3.Signs.two_roots {a b : ℝ} (hab : b < a) : changes 0 [a * b, a + b, 1] = neg a + neg b
+SFC3.Signs.three_roots {a b c : ℝ} (hab : b < a) (hbc : c < b) :
+  changes 0 [a * b * c, a * b + b * c + c * a, a + b + c, 1] = neg a + neg b + neg c
+SFC3.Signs.tally_le (P : ℝ → Prop) [DecidablePred P] (l : List ℝ) : tally P l ≤ l.length
+SFC3.Signs.tally_all {l : List ℝ} (P : ℝ → Prop) [DecidablePred P] (h : ∀ x ∈ l, P x) : tally P l = l.length
+SFC3.Signs.threshold {l : List ℝ} (P : ℝ → Prop) [DecidablePred P] (up : ∀ (x y : ℝ), x < y → P x → P y)
+  (hl : List.Pairwise (fun x1 x2 => x1 < x2) l) (i : ℕ) (hi : i < l.length) : l.length - i ≤ tally P l ↔ P l[i]
+SFC3.Signs.plus_equal {l : List ℝ} (hl : List.Pairwise (fun x1 x2 => x1 < x2) l) (t : ℝ) :
+  above l t + equal l t = tally (fun z => t ≤ z) l
+SFC3.Signs.lower_rank {l : List ℝ} (hl : List.Pairwise (fun x1 x2 => x1 < x2) l) (i : ℕ) (hi : i < l.length) (t : ℝ) :
+  l.length - i ≤ above l t + equal l t ↔ t ≤ l[i]
+SFC3.Signs.upper_rank {l : List ℝ} (hl : List.Pairwise (fun x1 x2 => x1 < x2) l) (i : ℕ) (hi : i < l.length) (t : ℝ) :
+  above l t < l.length - i ↔ l[i] ≤ t
+SFC3.Signs.Roots.ordered {j : Coeff ℝ} {l : List ℝ} (h : Roots j l) : List.Pairwise (fun x1 x2 => x1 < x2) l
+SFC3.Signs.Roots.complete {j : Coeff ℝ} {l : List ℝ} (h : Roots j l) (x : ℝ) : eval j x = 0 ↔ x ∈ l
+SFC3.Signs.value_eq {v : ℝ} (j : Coeff ℝ) (u : ℝ) (hv : 0 < v) : value j u v = v ^ 3 * eval j (u / v)
+SFC3.Signs.eval_ext {j k : Coeff ℝ} (e : ∀ (x : ℝ), eval j x = eval k x) : j = k
+SFC3.Signs.drop_last_zero (p : ℝ) (xs : List ℝ) : changes p (xs ++ [0]) = changes p xs
+SFC3.Signs.shifted_two {j : Coeff ℝ} {u v α β : ℝ} (hv : 0 < v) (lt : α < β) (hb : j.b ≠ 0)
+  (e : ∀ (x : ℝ), eval j x = j.b * (x - α) * (x - β)) : changes 0 (vals j u v) = above [α, β] (u / v)
+SFC3.Signs.shifted_three {j : Coeff ℝ} {u v α β γ : ℝ} (hv : 0 < v) (hα : α < β) (hβ : β < γ) (ha : j.a ≠ 0)
+  (e : ∀ (x : ℝ), eval j x = j.a * (x - α) * (x - β) * (x - γ)) : changes 0 (vals j u v) = above [α, β, γ] (u / v)
+SFC3.Signs.Roots.right_eq {j : Coeff ℝ} {v : ℝ} {l : List ℝ} (h : Roots j l) (u : ℝ) (hv : 0 < v) :
+  right j u v l.length = (above l (u / v), equal l (u / v))
+SFC3.Signs.cast_changes (p : ℤ) (xs : List ℤ) : changes (↑p) (List.map (fun z => ↑z) xs) = changes p xs
+SFC3.Signs.cast_right (j : Coeff ℤ) (u v : ℤ) (n : ℕ) : right j.real (↑u) (↑v) n = right j u v n
+SFC3.Signs.right_int {j : Coeff ℤ} {l : List ℝ} {v : ℤ} (h : Roots j.real l) (u : ℤ) (hv : 0 < v) :
+  right j u v l.length = (above l (↑u / ↑v), equal l (↑u / ↑v))
+SFC3.Signs.endpoints {α p q w : ℝ} (hw : 0 < w) (hq : 0 < q) :
+  (w * p - 1) / (w * q) ≤ α ∧ α ≤ (w * p + 1) / (w * q) ↔ w * |q * α - p| ≤ 1
+SFC3.Signs.bracket_iff {j : Coeff ℤ} {l : List ℝ} {p q w : ℤ} {i : ℕ} (h : Roots j.real l) (hi : i < l.length)
+  (hw : 0 < w) (hq : 0 < q) : bracket j i p q w l.length ↔ ↑w * |↑q * l[i] - ↑p| ≤ 1
+SFC3.Signs.witness_iff {j : Coeff ℤ} {l : List ℝ} {p q : ℤ} {i : ℕ} (h : Roots j.real l) (hi : i < l.length) {r : ℤ}
+  (hr : 0 < r) : 0 < q ∧ q ≤ 2 * r ∧ bracket j i p q (2 * r) l.length ↔ Bands.Witness l[i] (↑r) p q
+SFC3.Signs.recover {j : Coeff ℤ} {l : List ℝ} {p q : ℤ} {i : ℕ} (h : Roots j.real l) (hi : i < l.length) {r x y : ℤ}
+  {K s : ℝ} (band : Bands.Interval K s ↑r) (hs : s ≤ ↑y) (hr : y ≤ r) (hc : x.gcd y = 1)
+  (hx : 2 * K * ↑y ^ 3 * |↑x / ↑y - l[i]| < 1) (hq : 0 < q) (hb : q ≤ 2 * r) (hp : p.gcd q = 1)
+  (ok : bracket j i p q (2 * r) l.length) : x = p ∧ y = q ∧ s ≤ ↑q ∧ q ≤ r
+SFC3.Signs.verify_band {j : Coeff ℤ} {l : List ℝ} (h : Roots j.real l) {s r x y : ℤ} {K : ℝ}
+  (band : Bands.Interval K ↑s ↑r) (hs : s ≤ y) (hr : y ≤ r) (hc : x.gcd y = 1) (rows : Fin l.length → ℤ × ℤ)
+  (ok :
+    ∀ (i : Fin l.length),
+      0 < (rows i).2 ∧
+        (rows i).2 ≤ 2 * r ∧ (rows i).1.gcd (rows i).2 = 1 ∧ bracket j (↑i) (rows i).1 (rows i).2 (2 * r) l.length)
+  (near : ∃ α, eval j.real α = 0 ∧ 2 * K * ↑y ^ 3 * |↑x / ↑y - α| < 1) :
+  ∃ i, rows i = (x, y) ∧ s ≤ (rows i).2 ∧ (rows i).2 ≤ r
+'SFC3.Bands.witness_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Signs.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Signs.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Signs.nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Signs.tail_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Signs.one_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Signs.two_changes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Signs.two_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Signs.three_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Signs.tally_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Signs.tally_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Signs.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Signs.plus_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Signs.lower_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Signs.upper_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Signs.Roots.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Signs.Roots.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Signs.value_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Signs.eval_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Signs.drop_last_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Signs.shifted_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Signs.shifted_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Signs.Roots.right_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Signs.cast_changes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Signs.cast_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Signs.right_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Signs.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Signs.bracket_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Signs.witness_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Signs.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SFC3.Signs.verify_band' depends on axioms: [propext, Classical.choice, Quot.sound]

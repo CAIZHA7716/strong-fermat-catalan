@@ -1,0 +1,3 @@
+PASS identities over Q[t], quotient c4 = t^8 + 228*t^7 + 42*t^6 - 1736*t^5 + 3395*t^4 - 3360*t^3 + 1666*t^2 - 236*t + 1
+PASS quotient Delta = U*Q^7, res(U,Q)=-1, res(U,g)=1
+PASS Q has no projective root mod 3 since it is monic and has no affine root

@@ -1,0 +1,14 @@
+arch, slope, increment 3.57658410508 1.32255311238 1.38543425516
+2: both units, V, U3, U11+ 0.962234473096 2.77476556638 2.2664084667 2.03869079297
+3: U unit, U4+ 3.75796686015 2.76576107804
+bits 43.0659503035
+{'positive magnitudes': 886, 'coprime parity': 331} positive integral candidates for R^2 383
+mod 16 left 74 
+mod 9 left 36 
+mod 5 left 20 
+mod 7 left 9 
+mod 11 left 5 
+mod 13 left 3 
+mod 17 left 1 [(1792160393956, 4, 3, 81, 1, 13)]
+mod 29 left 0 
+PASS 11 rational-root elimination under stated local inputs
