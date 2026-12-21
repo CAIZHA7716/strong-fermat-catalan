@@ -21,7 +21,7 @@ def count(K):
             if len(t)<=j or t[j]>r:break
             if mode==2 and e%2==0:continue
             n+=bisect_right(t,r,j)-j
-            for h in range(j,len(t)-1):
+            for h in range(j,min(len(t),len(p12)-1)):
                 if t[h]*p12[h+1]>r:break
                 n+=sub(h+1,r//t[h],mode)
         return n

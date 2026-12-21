@@ -1,8 +1,10 @@
 # 强费马–卡塔兰猜想中的谱高度与下降
 
-[论文 PDF](paper/ATG-Fermat-20261220.pdf) · [LaTeX 源码](paper/ATG-Fermat-20261220.tex) · [中文阅读指南](paper/ATG-Fermat-20261220-guide.zh-CN.md) · [附件与数据](https://github.com/CAIZHA7716/strong-fermat-catalan/releases/tag/2026-12-20) · [English](README.md)
+[论文 PDF](paper/ATG-Fermat-Hexagon-20261221.pdf) · [LaTeX 源码](paper/ATG-Fermat-Hexagon-20261221.tex) · [中文阅读指南](paper/ATG-Fermat-Hexagon-20261221-guide.zh-CN.md) · [附件与数据](https://github.com/CAIZHA7716/strong-fermat-catalan/releases/tag/2026-12-21) · [English](README.md)
 
-**2026 年 12 月 20 日 · 有条件的研究稿 · 征求独立复核**
+**Hao Lu · 2026 年 12 月 21 日 · 有条件的预印本 · 征求独立复核**
+
+[本次修订](CHANGELOG.md)更正了统一界下的比较计数，补明素数 2 处的一项贡献，并给出第 6.4 节的格基判据。主定理和实际采用分档界的搜索结果保持不变。
 
 正整数 $x,y,z$ 和整数 $i,j,k\ge2$ 满足
 
@@ -23,7 +25,9 @@ $$
 a^2+b^3=N,\qquad a>0,\qquad bN\ne0,\qquad \gcd(b,N)=1 .
 $$
 
-若每个整除 $N$ 的素数在 $|N|$ 中的重数均至少为 12，在假设 2.1 和相应计算成立的条件下，唯一解为 $(3,-2,1)$。这里允许正负号，各素数处的重数可以没有大于一的公因子。论文先得到 $|N|<2^{222}$，再分别利用 2、3 处的重数，把进入二元三次式搜索前的正绝对值候选从 94,852,618 个缩至 4,043,640 个。
+若每个整除 $N$ 的素数在 $|N|$ 中的重数均至少为 12，在假设 2.1 和相应计算成立的条件下，唯一解为 $(3,-2,1)$。这里允许正负号，各素数处的重数可以没有大于一的公因子。例如 $-2^{12}3^{17}$ 也满足重数条件。
+
+论文用两个覆盖分别限制 $|N|$ 与最大项的高度。前者控制下降后三次式的判别式范围，后者控制每个三次式上需要检查的格向量。论文先得到 $|N|<2^{222}$，再分别利用 2、3 处的重数，把进入二元三次式搜索前的正绝对值候选从 94,863,023 个缩至 4,043,640 个。
 
 | 结果 | 阅读位置 | 需要核验的输入 |
 | --- | --- | --- |
@@ -46,6 +50,6 @@ $$
 python -B -X utf8 checks/replay.py
 ~~~
 
-默认命令核对文件清单、记录间的一致性和短例，大型搜索读取存档。详见[分组复算](checks/README.md)、[本次重建记录](paper/ATG-Fermat-20261220-rebuild.json)及 [Lean 证明范围](checks/lean/README.md)。例如 `SFC12.tail_of_costs` 的输入仍有 `Costs12` 与 `Packets12`。本项目尚未完成全部形式化。
+默认命令核对文件清单、记录间的一致性和短例，大型搜索读取存档。单独核验表 3 的数值不等式可运行 `python -B -X utf8 checks/cells12.py`。详见[分组复算](checks/README.md)、[本次重建记录](paper/ATG-Fermat-Hexagon-20261221-rebuild.json)及 [Lean 证明范围](checks/lean/README.md)。例如 `SFC12.tail_of_costs` 的输入仍有 `Costs12` 与 `Packets12`。本项目尚未完成全部形式化。
 
-项目由 **Caizha** 发起。OpenAI Codex 广泛参与数学推导、计算、形式化及写作。本文尚未经过独立同行评审。详见[来源与限制](PROVENANCE.md)、[修订记录](CHANGELOG.md)。`review/` 目录保留首次公开稿及原核验程序。
+项目由 Hao Lu 发起并指导。OpenAI Codex 广泛参与数学推导、计算、形式化及写作。本文尚未经过独立同行评审。详见[来源与限制](PROVENANCE.md)、[修订记录](CHANGELOG.md)。`review/` 目录保留首次公开稿及原核验程序。

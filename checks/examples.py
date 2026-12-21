@@ -168,6 +168,48 @@ def eleven():
     print('PASS order eleven, Legendre slope > 1.253234')
     return vals,delta
 
+def lattice():
+    # Section 6.4. One form, not a complete catalogue for this right side.
+    # d=-3, m=3^6. The zero-leading form is 3Y(X-Y)(X+Y).
+    from math import gcd
+    d,m=-3,3**6
+    M=m//gcd(m,3)
+    assert d*m*m==-3**13 and M==243
+    def F(x,y):return 3*y*(x-y)*(x+y)
+    def H(x,y):return x*x+3*y*y
+    def member(x,y,s):
+        if not (x or y):return True
+        t=gcd(x,y)
+        q=M//gcd(t,M)
+        a,b=x//t,y//t
+        return F(a,b)%(q*gcd(q,3))==0 and (q==1 or (b-s*a)%3==0)
+    # The Hessian condition forces the first coordinate to be a unit.
+    directions=[(1,y) for y in (-1,0,1)]+[(0,1)]
+    roots=[y for x,y in directions if F(x,y)%9==0 and H(x,y)%3]
+    assert roots==[-1,0,1]
+    assert all(F(1,s)==0 for s in roots)
+    for s in roots:
+        # A nonprimitive second column must be tested at the reduced modulus.
+        u,v=(1,s),(0,M)
+        assert member(*u,s) and member(*v,s) and u[0]*v[1]-u[1]*v[0]==M
+        count=0
+        for x in range(M):
+            for y in range(M):
+                inside=member(x,y,s)
+                assert inside==((y-s*x)%M==0)
+                if inside:
+                    assert F(x,y)%m==0
+                    count+=1
+        assert count==M
+    # If |F|=m and (x,y)=1, the three factors have odd product
+    # and are pairwise coprime. Thus their absolute values are 1,1,M.
+    for i in range(3):
+        for signs in range(8):
+            a,b,c=[(-1 if (signs>>j)&1 else 1)*(M if i==j else 1) for j in range(3)]
+            assert c-b!=2*a
+    print('PASS one form for -3^13, three index-243 lattices, 59049 residue pairs each')
+
+
 def cubic():
     for sign in [1,-1]:
         # F=X^3 + 2*sign*Y^3. H= -2*sign*XY. E=2*sign*X^3-4*Y^3.
@@ -210,3 +252,4 @@ if __name__=='__main__':
     first_costs()
     twelve()
     cubic()
+    lattice()

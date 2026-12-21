@@ -13,7 +13,8 @@
  pdfdisplaydoctitle=true,bookmarksnumbered=true,
  pdftitle={Spectral heights and descent for the strong Fermat--Catalan conjecture},
  pdfsubject={Conditional results for perfect powers and twelve-full integers},
- pdfauthor={}]{hyperref}
+ pdfauthor={Hao Lu},
+ pdfkeywords={Fermat--Catalan conjecture, spectral heights, arithmetic descent, Mordell curves}]{hyperref}
 \usepackage{bookmark}
 \bookmarksetup{depth=2}
 \setcounter{tocdepth}{1}
@@ -84,36 +85,44 @@
 \newcommand{\smallhead}[1]{\par\medskip\noindent\textbf{#1}\enspace\ignorespaces}
 \newcommand{\capline}[1]{\par\smallskip{\small\color{mid}\noindent #1\par}\smallskip}
 \newcommand{\isogain}[1]{G^{\rm iso}_{#1}}
-\newcommand{\edition}{20 December 2026}
+\title{Spectral heights and descent\\[3pt]for the strong Fermat--Catalan conjecture}
+\author{Hao Lu}
+\date{21 December 2026}
+\makeatletter
+\newcommand{\printtitle}{\@title}
+\newcommand{\printauthor}{\@author}
+\newcommand{\edition}{\@date}
+\makeatother
+\renewenvironment{abstract}{\par\noindent\textbf{Abstract.}\enspace\ignorespaces}{\par}
 \begin{document}
 \thispagestyle{plain}
 \pdfbookmark[0]{Spectral heights and descent}{title}
-\noindent{\small\color{link}\textsc{Research manuscript}\hfill\link{https://github.com/CAIZHA7716/strong-fermat-catalan/releases/tag/2026-12-20}{\edition}}
+\noindent{\small\color{link}\textsc{Research manuscript}\hfill\hyperref[sec:records]{Verification files}\qquad\textcolor{ink}{\edition}}
 \par\vspace{4pt}\hrule height .55pt
-\vspace{18pt}
-{\noindent\color{ink}\LARGE\bfseries Spectral heights and descent for the strong\\[3pt]
-Fermat--Catalan conjecture\par}
-\vspace{11pt}
-{\noindent\large\color{mid}Conditional results for perfect powers and twelve-full integers\par}
-\vspace{16pt}
-\begingroup
-\noindent\textbf{Abstract.}
-We give a conditional, computer-assisted proof of the ten triples
-of power values in the strong Fermat--Catalan conjecture. We assume
-a spectral height comparison on the projective line, Beal's conjecture
-for positive bases and modular results at exponent seven.
-The spectral comparison and finite calculations also give a signed
-classification. If $a^2+b^3=N$ is primitive, $a>0$, $bN\ne0$, and
-each prime in $N$ occurs at least twelve times, then $(a,b,N)=(3,-2,1)$.
-We bound $|N|$ to list binary cubics and the largest term to search
-their lattices. Retaining the orders at two and three reduces the
-list of possible $|N|$ from $94\,852\,618$ to $4\,043\,640$.
-Other branches use a second comparison after factorization,
-projections in number fields and a search on twists of $X(7)$.
-We bound powerful denominators on Mordell curves, determine them
-on $y^2=x^3-2$ and obtain primitive divisors of multiplicity one.
-Selected steps are verified in Lean.
-\par\endgroup
+\vspace{14pt}
+{\centering
+{\LARGE\bfseries\color{ink}\printtitle\par}
+\vspace{7pt}
+{\large\color{mid}Conditional results for perfect powers and twelve-full integers\par}
+\vspace{9pt}
+{\large\color{ink}\printauthor\par}}
+\vspace{13pt}
+\begin{abstract}
+Assuming a spectral height inequality on the projective line, we prove
+by a computer-assisted descent that the only primitive solution of
+$a^2+b^3=N$ with $a>0$, $bN\ne0$ and $v_p(|N|)\ge12$ for every
+prime $p\mid N$ is $(a,b,N)=(3,-2,1)$. The hypothesis on $N$ allows
+either sign and requires no common exponent. Two covers give separate
+bounds for $|N|$ and for the largest term. The first bounds the
+discriminants of the binary cubic forms in the descent and the second
+bounds the lattice vectors to be tested. Assuming in addition Beal's
+conjecture for positive bases and modular results at exponent seven,
+we recover the ten triples of power values in the strong
+Fermat--Catalan conjecture without invoking the complete classifications
+for the seven small signatures treated separately. Lean verifies
+selected reductions and conditional implications. The exhaustive
+searches are separate computations.
+\end{abstract}
 \medskip
 \begin{mainthm}[Strong Fermat--Catalan]\label{thm:strong}
 Assume Hypothesis~\ref{hyp:g}, the Beal and modular inputs in
@@ -159,6 +168,12 @@ $i,j,k\ge2$ satisfy $1/i+1/j+1/k<1$. Then
                  \max(A,B,C)<2^{7713}R^{397}.
 \]
 \end{mainthm}
+\par\vfill
+\noindent\rule{.27\linewidth}{.4pt}\par
+\vspace{2pt}
+{\footnotesize
+\noindent\textit{2020 Mathematics Subject Classification.} Primary 11D41. Secondary 11G50, 11G05, 11Y50.\par
+\noindent\textit{Key words and phrases.} Fermat--Catalan conjecture, spectral heights, arithmetic descent, Mordell curves.\par}
 \clearpage
 \pdfbookmark[0]{Contents}{toc}
 \tableofcontents
@@ -222,7 +237,7 @@ We obtain $H<179$ and $C<2^{222}$. Bounding $C$ by $e^{179}$
 instead would enlarge the upper bound on $|d|$ by a factor of
 $\exp((179-222\log2)/13)$, nearly seven. There is a further saving
 if we retain the orders at two and three. Among the
-$94\,852\,618$ twelve-full positive integers below $2^{222}$,
+$94\,863\,023$ twelve-full positive integers below $2^{222}$,
 the separate bounds leave $4\,043\,640$. Both counts include $1$
 and precede the choice of sign and of a cubic.
 
@@ -488,10 +503,8 @@ For each entry minimize the valuation of its nonzero values over
 columns for which \emph{all} preceding entries vanish. Subtract
 $p^k x/2$ from that minimum. Denote the result by
 $\mu_{k,i}(z,x)$ for $0\le i<m_k$.
-The minimizing column may change at each entry. What the slots
-share is the column space with its successive vanishing conditions.
-Ignoring the conditions from other slots gives \eqref{eq:gain}.
-Keeping them gives the improvement of Section~\ref{sec:joint}.
+The minimizing column may vary. Section~\ref{sec:joint} uses the
+earlier zero conditions across slots, which \eqref{eq:gain} drops.
 
 The general rational shifts $(r,t)$ of the local presentation
 impose $\rho_{r-\min(r,t)}\mid a$, $\rho_{t-\min(r,t)}\mid b$ and add
@@ -507,8 +520,6 @@ the integrated minimum is
     \int_1^p\sum_{k=0}^2p^{-k}\sum_{i=0}^{m_k-1}
           \mu_{k,i}(z,w_vz)\,\frac{dz}{z^2}.
 \]
-Thus the three slots use one column problem even though their
-frequencies differ. This coupling will matter at two and three.
 
 \begin{hyp}[Single-mark comparison $\G$]\label{hyp:g}
 For each finite Galois field $K$ one can fix the local data just
@@ -522,40 +533,53 @@ The constant $\Phi_m$ is given below. The sums on the left have
 finite support.
 \end{hyp}
 
-One can take Hypothesis~\ref{hyp:g} directly and pass to the next
-subsection. We give the specialization for readers using the
-spectral height theorem in its original notation.
+Equivalently, one may choose the auxiliary local data separately
+for each instance of \eqref{eq:global}. The coupling of the slots
+comes from the successive vanishing conditions within that instance.
 
 \begin{prop}[Compatibility]\label{prop:common}
-The pivot lemma and the unrestricted nonrational-mark theorem of
-\cite[Lemma~2.2 and Theorem~3.3]{H}, with the period ring facts above, imply
-Hypothesis~\ref{hyp:g}.
+For fixed rational directions, the minima $\mu_{k,i}(z,x)$ with
+$x\ge0$ are independent of the completing rows, brackets and
+embeddings inducing the given places.
+The pivot lemma and the unrestricted nonrational-mark theorem of \cite[Lemma~2.2 and Theorem~3.3]{H},
+with the period ring facts above, imply Hypothesis~\ref{hyp:g}.
 \end{prop}
 \begin{proof}
-In the column problem of \cite{H} change basis by the two flag rows.
-The representative $\alpha_v+y\beta_v$ is primitive since in this
-basis its coordinates are $(1,y)$ and $v(y)\ge0$. For rational shifts
-$r,t$ remove the common bracket $\rho_{\min(r,t)}$ from the column.
-The remaining column is precisely $(a,b)$ with the divisibilities
-above, by equality of the corresponding principal fractional ideals.
-A nonzero bracket is invertible in each truncated quotient. Hence
-all earlier zero conditions are preserved by this change, and
-restoring the bracket adds $p^k\min(r,t)$ to the current order.
-In the second layer the term involving the first coefficient of the
-common factor vanishes because the first reading is zero.
+Two choices of brackets give $s'=s+\xi h$ and $\xi'=u\xi$,
+where $h\in\mathcal A$ and $u\in\mathcal A^\times$ since
+$(\xi')=(\xi)=\ker\theta$. Uniqueness of the algebraic lift gives
+$\theta(u)D'=D-\theta h$. The first reading is unchanged. On its
+kernel, with $R'_k=R_k+\xi h\mathcal F^k b$, we have
+\[
+ \theta(R'_k/\xi')+D'\theta(\mathcal F^k b)
+ =\frac{\theta(R_k/\xi)+D\theta(\mathcal F^k b)}{\theta u}.
+\]
+Thus every preceding zero condition and every valuation is preserved.
+The shift ideals depend only on their orders. Two embeddings at
+the same place are conjugate over $\Q_p$, and the induced map on
+$\mathcal A$ respects $\theta$, Frobenius and valuations.
 
-After applying $\mathcal F^k$ the row pairing in the two-layer
-quotient is $R_k+\xi D\mathcal F^k b$. Its two readings are the
-displayed ones, since $\theta R_k=0$ gives $R_k/\xi\in\mathcal A$.
-In particular the bracket of the row stays $s_y$ in every slot.
-Replacing it by $s_y^{p^k}$ would change the evaluation of the mark.
-The pivot lemma applies to each of the finitely many patterns with
-one evaluated row of rank one per occupied slot, and to each
-rational shift. Thus the minima exist, including in patterns unused
-by a particular profile. The resulting functions extend as above.
-The choice of period rings, lifts and shifts uses only the field
-and its places. The marks, flags and profiles can be varied after
-these choices.
+Negating both flag rows leaves $y$ unchanged. With $\alpha$ fixed,
+replacing $\beta$ by $n\alpha+\epsilon\beta$ for $n\in\Z$,
+$\epsilon=\pm1$, sends the column to
+$(a,na+\epsilon b)$ and $y$ to $y'=y/(\epsilon-ny)$.
+Here $\epsilon-ny$ is a unit since both charts are integral.
+The new pairing is the old one multiplied by the algebraic
+lift of $\epsilon/(\epsilon-ny)$. This preserves orders, including
+the second order on the kernel of the first. The column change
+is bijective for $\rho_x\mid a$ and commutes with Frobenius.
+Continuity gives the assertion for real $x$.
+
+In \cite{H} use the flag rows as basis. The representative $(1,y)$
+is primitive. Removing $\rho_{\min(r,t)}$ from the column gives
+the stated divisibilities. Restoring it adds $p^k\min(r,t)$ to
+the current order and preserves all earlier zeros, since the
+bracket is invertible in the truncated quotient. In the second
+reading its first coefficient multiplies the vanishing first reading.
+After $\mathcal F^k$ the pairing is $R_k+\xi D\mathcal F^k b$.
+The row uses $s_y$ in every slot.
+The pivot lemma gives the minima for all rational shifts and patterns
+with one rank-one row per occupied slot.
 
 Use the weight $w_v\log p$ in \cite[Theorem~3.3]{H}. Each valuation
 there is our valuation times $\log p$ and the factor $p^{-k}$ comes
@@ -575,8 +599,7 @@ Here $D_v^0$ includes the factor $\log p$. The scalar contact
 $C_p^0$ is independent of $v$ over $p$, and
 $\sum_{v\mid p}n_v=1$. Transferring the contact term to the
 right gives the numerator of the constant in \eqref{eq:global}.
-Finite support follows from the same pivot
-lemma. This proves the asserted order of the choices.
+The pivot lemma gives finite support.
 \end{proof}
 
 \subsection{The gain and the fixed constant}
@@ -1640,14 +1663,15 @@ $v(\ell x)\ge-1$. Since $\ell4$ is integral,
 $v(\ell W)\ge\min(0,(m-2)/3-1)$. Thus the eighteen marks
 have zero-weight inputs $(0,-4/3)$ at $m=3$ and $(0,-2/3)$
 at $m\ge6$.
-\item For $n>0$ the small root has $vW=n$ and
-$v(\ell W)\ge-1$, giving six integral first coefficients.
-The two other roots have $vW=-(n+6)/2$. In
-$j=64W^2(1-1/(4W))^3/27$ the logarithmic multiplier has
-order one. Since $\ell64$ is integral,
+\item For $n>0$ the root of order $n$ has $v(\ell W)\ge-1$.
+Its six integral first coefficients give $6G_2(0,0)=69/269$ at
+zero weight, since only the third slot contributes, with $T_0=1$
+on $1\le z<5/4$ and $R=269/230$. The other two roots have
+$vW=-(n+6)/2$. In $j=64W^2(1-1/(4W))^3/27$ the logarithmic
+multiplier has order one and $\ell64$ is integral. Thus
 $v(\ell W)\ge-k$ with $k=1,2$ for even and odd $n$.
-Use $12G_2(0,\min(0,(n+6)/12-1-k))$. For even $n$ use the
-bound at twelve, and for odd $n\ge21$ that at twenty-one.
+Add $12G_2(0,\min(0,(n+6)/12-1-k))$, using $n=12$ for even
+orders and $n=21$ for odd orders at least $21$.
 \end{enumerate}
 No coefficient content is needed at two. These estimates give
 $g'_2\ge-1068/269$.
@@ -2124,8 +2148,9 @@ $(1/18,-5/6,-7/6,0)$ and $(5/18,-1/6,-1/2,0)$, respectively.
 The initial $3$ is the extra coordinate content.
 With $\Gamma>2.41509$ the fixed constants satisfy
 $\Phi_m<-.30302110$ for L36 and $\Phi_m<-.26516925$ for A18.
-Substitution in \eqref{eq:den} and \eqref{eq:square} now gives
-$D<28.42826$ and $K_A<6.24304$.
+Using the local gains before rounding in
+\eqref{eq:den} and \eqref{eq:square} gives
+$D<28.428244$ and $K_A<6.243025$.
 
 \subsection{The cube at infinity}
 
@@ -2400,12 +2425,11 @@ For the first entry one can use
 \end{array}
        \qquad a_{37}=6.35010 .
 \]
-The file \file{audit/dyadic.py} gives such data for every entry,
-with at most four increases per entry. It uses the same cost
-calculations as \file{audit/rows.py}. The Lean proof in
-Appendix~\ref{sec:records} starts from the two comparisons with
-these rounded costs. It uses $.69314<\ell<.69315$ and verifies
-the implications for every step and both integer cutoffs.
+The program \file{audit/dyadic.py} uses \file{audit/rows.py}
+to produce these data in at most four steps per entry.
+The check in \file{cells12.py} integrates lower bounds on subintervals.
+From the two comparisons at the rounded costs, Lean verifies each step
+and both cutoffs using $.69314<\ell<.69315$ (Appendix~\ref{sec:records}).
 
 \Needspace{.37\textheight}
 \section{A common cubic descent}\label{sec:cubic}
@@ -2783,14 +2807,14 @@ of those of odd order. Use the integer ceiling on the search in
 the form $2^k-1$. For each of the $540266$ starts with $t=1$,
 multiply by squares of primes dividing $r$ in nondecreasing order
 with repetition up to this bound. This gives $4\,043\,640$ distinct
-absolute values. Selecting instead successive increasing primes with
-arbitrary exponent at least twelve gives the very same sets for all
-$3321$ pairs of small orders with a nonempty range. Using the
-increasing-prime enumeration with the single cutoff $2^{222}-1$
-and no restrictions at two or three gives the comparison count
-$94\,852\,618$ of Section~\ref{sec:intro} (\file{sizes.py}).
-With the separate cutoffs restored, use both signs and look up all
-forms for that signed $d$.
+absolute values. A second enumeration by increasing primes with
+arbitrary exponents at least twelve gives the same sets for all $3321$
+nonempty $(v,w)$ ranges. Use both signs and all forms for each signed $d$.
+For comparison, reducing orders modulo twelve writes every positive
+twelve-full integer uniquely as $x^{12}T$ with $x,T\in\Z_{>0}$ and all positive
+orders of $T$ between $13$ and $23$. For $U=2^{222}-1$ the count is
+$\sum_{T\le U}\lfloor(U/T)^{1/12}\rfloor=94\,863\,023$, including
+$T=1$ (\file{sum12.py}).
 
 \smallhead{Eleventh powers.}
 Use $X=3\,175\,000\,000-1$ initially and exclude $A=0$ by
@@ -2843,10 +2867,9 @@ shortest-column property.
 
 \subsection{From directions to lattices}\label{sec:clattice}
 
-Set $g=(3,m)$ and $M_0=m/g$. If $3\mid m$, then $9\mid m$ in
-both applications. When $m=1$ use the whole plane. We seek columns
-$z$ with $F(z)=\pm m$ and $(H_F(z),m)=1$. The two signs can be
-used together, since negation fixes the Hessian.
+Set $g=(3,m)$ and $M_0=m/g$. In both cases $3\mid m$ implies
+$9\mid m$. We seek $F(z)=\pm m$ with $(H_F(z),m)=1$. Negation
+fixes the Hessian. For $m=1$ use $\Z^2$.
 
 \begin{lemma}\label{lem:directions}
 For each $p\mid m$ take all projective directions $e$ over $\F_p$ with
@@ -2861,13 +2884,11 @@ $u,v$ of any such lattice the ordinary coefficients of
 $J(X,Y)=F(uX+vY)/m$ are integral.
 \end{lemma}
 \begin{proof}
-At three the value modulo nine is unchanged on adding three times
-a column. Thus the zero test makes sense on projective directions.
-Complete a direction to an invertible basis locally. In that basis
-$A'=0\bmod p$ and $B'^2$ is a unit modulo $p$, by the Hessian
-condition. The transverse derivative is $3B'$. In the chart with a
-unit coordinate fixed, let the polynomial be $f_0$ and suppose that
-$g_p h\mid f_0(t)$ with $h$ a positive power of $p$. The next digit is
+At three, adding three times a column preserves $F$ modulo nine.
+In a local basis starting with $e$ we have $A'\equiv0$ and
+$B'^2\not\equiv0\bmod p$. The transverse derivative is $3B'$.
+In a chart fixing one unit coordinate, write $f_0$ for the cubic.
+If $g_p h\mid f_0(t)$ with $h$ a positive power of $p$, take
 \[
  t'=t+h\left[-\frac{f_0(t)}{g_p h}
                \left(\frac{f_0'(t)}{g_p}\right)^{-1}\right]_p .
@@ -2882,23 +2903,24 @@ $(r,s)\bmod M_0$. The map to $\Z/M_0$ is onto. Explicitly put
 $y=(r,M_0)$, $w=M_0/y$ and $x=-s(r/y)^{-1}\bmod w$, taking zero
 when $w=1$. The columns $(x,y),(w,0)$ lie in the kernel and have
 absolute determinant $M_0$, hence form a basis.
-At each prime any linear combination of the basis vectors is,
-as a vector of linear forms, a multiple of the lifted direction
-plus a vector divisible by $p^{v_p(m)}/g_p$. Expand $F$. The term
-on the direction vanishes to the required order, the linear term
-has an extra factor three, and the higher terms have enough powers
-of the modulus. This is a coefficientwise proof of integrality.
+Locally $uX+vY$ is the lifted direction times a linear form
+plus a vector of linear forms divisible by $p^{v_p(m)}/g_p$.
+The same error bounds and the factor three in the linear term
+give coefficientwise divisibility of $F(uX+vY)$ by $p^{v_p(m)}$.
 \end{proof}
 
-Membership in a lattice encodes divisibility of $F(z)$ by $m$.
-We still have to impose $|J(x,y)|=1$, check primitivity in the
-original coordinates and recover the signed equation.
+One can verify a basis without repeating the lifts. For $z=t z_0$
+with $t>0$ and $z_0$ primitive, put $q=M_0/(t,M_0)$. Then $z$
+belongs to the chosen lattice if and only if
+$q\gcd(3,q)\mid F(z_0)$ and $z_0$ has the chosen direction at each
+$p\mid q$. Indeed, cancelling $t$ leaves precisely the unique lift
+modulo $p^{v_p(q)}$ at each such prime. Two such columns with absolute
+determinant $M_0$ form a basis.
 
 For twelve-full values first require an odd value of $F$ modulo
 two if $2\nmid m$, and require $m\bmod9$ in the value set on
-columns modulo three if $3\nmid m$. At primes dividing $m$ one can
-always find the initial directions by checking $p+1$ points.
-We give the details of faster equivalent tests used for large $p$.
+columns modulo three if $3\nmid m$. For $p\mid m$ the following tests
+replace a search over $p+1$ directions.
 \begin{enumerate}
 \item If $p\ne3$ divides $4d$ there is at most one suitable direction.
 Taking two as basis would give $A'=D'=0$ and
@@ -7337,16 +7359,15 @@ The $2\,399\,299$ pairs give no hit (\file{four27.py}).
 
 \subsection{Which calculations are needed?}
 
-The \link{https://github.com/CAIZHA7716/strong-fermat-catalan/releases/tag/2026-12-20}{release files for this edition} have the common stem
-\file{ATG-Fermat-20261220}. The archive ending in
-\file{-review.zip} contains the PDF, the standalone source,
-and the directory \file{checks/}, also distributed separately
-in \file{-checks.zip}. Start with \file{checks/README.md}.
-The file \file{checks/paper.tex} is byte-identical to the source
-of this edition. The optional archive ending in
-\file{-blocks11.zip} contains the 416 binary files retained at
-eleven. The link in \cite{Earlier} refers only to the earlier
-manuscript.
+The companion files share the prefix \file{ATG-Fermat-Hexagon-20261221}. The archive ending
+in \file{-review.zip} contains the PDF, the standalone source, a reading
+guide and the directory \file{checks/}, also available as \file{-checks.zip}.
+Start with \file{checks/README.md}. The file \file{checks/paper.tex} is
+identical to the source of this paper. The optional \file{-blocks11.zip}
+contains the 416 binary files retained at eleven.
+The link in~\cite{Earlier} concerns an earlier manuscript.
+For the uniform count in Section~\ref{sec:ccatalog}, \file{twelve/sum12.py}
+sums over $T$ and \file{twelve/sizes.py} recurses on the least prime factor.
 
 The checks directory contains a copy of this source, the programs and their
 input data, selected run records and a manifest of SHA-256 digests.
@@ -7359,7 +7380,7 @@ review.
 Worked examples can be checked with
 \file{python -B examples.py}. They cover the order-eleven gain
 on L36, the first two costs and both starts in Section~\ref{sec:sharp}, and the
-comparisons of counts and witnesses in Section~\ref{sec:cubic}.
+counts, lattice membership and witnesses in Section~\ref{sec:cubic}.
 
 Run \file{python -B replay.py} in the checks directory to compare
 the printed height tables, the input cutoffs, the saved block
@@ -7617,6 +7638,7 @@ the spectral comparison, the geometry leading to the rounded
 costs, the applications of external theorems and large searches
 are outside these kernel checks.
 
+\pdfbookmark[1]{Contributions and use of AI}{ai-disclosure}
 \smallhead{Contributions and computational assistance.}
 The project initiator set the research objective and directed
 the investigation of arithmetic tensor geometry and uniform descent.

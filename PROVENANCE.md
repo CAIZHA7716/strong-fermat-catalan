@@ -1,10 +1,12 @@
 # Sources, authorship and limits of verification
 
-[Overview](README.md) · [Manuscript](paper/ATG-Fermat-20261220.pdf) · [Verification guide](REVIEW.md) · [Revision history](CHANGELOG.md)
+[Overview](README.md) · [Manuscript](paper/ATG-Fermat-Hexagon-20261221.pdf) · [Verification guide](REVIEW.md) · [Revision history](CHANGELOG.md)
 
 ## Project and authorship
 
-Caizha initiated the project and directed the investigation of arithmetic tensor geometry, uniform descent and the relation of the results to earlier work. OpenAI Codex contributed extensively to the mathematical arguments, literature search, programs, Lean proofs, calculations and writing. Separate AI-assisted readings provided comments on research directions and presentation. The paper has no personal byline.
+Hao Lu initiated the project and directed the investigation of arithmetic tensor geometry and uniform descent. The earlier releases credit the project initiator as Caizha. The 21 December manuscript carries the byline Hao Lu.
+
+OpenAI Codex contributed extensively to the mathematics, literature search, software, numerical checks and Lean proofs, and drafted most of the manuscript text. Other AI-assisted readings informed the research direction and presentation. The author followed the research strategy and reported results without independently verifying the proofs or rerunning the computations. See page 94 for the contribution statement.
 
 The manuscript is a conditional argument offered for independent review. The project has not obtained an independent referee report. Repeated computations within the project are internal checks. Publication implies no endorsement by the authors of the cited work or by any organization. We make no priority claim for the ten triples.
 
@@ -23,6 +25,6 @@ The infinitude argument there is qualitative. For quantitative results see [Silv
 
 ## Code and prior releases
 
-The [Lean guide](checks/lean/README.md) describes this edition's build, selected reports, project excerpts and [optional external Beal adapter](checks/lean/external/OpenAIBeal.lean). The latter refers to [OpenAI's mathematics repository](https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/lean) at the stated commit. Its [upstream license](checks/lean/external/LICENSE.openai-math) is included. The current build uses separately installed Lean and Mathlib.
+The [Lean guide](checks/lean/README.md) describes this edition's build, selected reports, project excerpts and [optional external Beal adapter](checks/lean/external/OpenAIBeal.lean). The latter refers to [OpenAI's mathematics repository](https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/lean) at the stated commit. Its [upstream license](checks/lean/external/LICENSE.openai-math) is included. The builds used separately installed Lean and Mathlib. The 21 December release includes the archived builds and their reports. The scope of the new checks is recorded in the [verification guide](REVIEW.md).
 
 The `review/` directory retains the first public release unchanged, including its [upstream license](review/LICENSE.openai-math). The [earlier provenance statement](https://github.com/CAIZHA7716/strong-fermat-catalan/blob/draft-5/PROVENANCE.md) covers that release's vendored sources, port manifest, adaptations and additional references. No general license has been selected for the original manuscript and project files.

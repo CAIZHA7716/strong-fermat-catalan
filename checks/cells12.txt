@@ -1,0 +1,45 @@
+PASS slopes, L36 and A18 local minima and contact terms
+Profile upper bounds at Gamma=2.41509 -0.303021105573 -0.265169252624
+First cell, D and K upper bounds 28.428243143594 6.243024660784
+Direct upper enclosures d0, d28, d37, a37 28.756826471072 22.358938872680 22.140921540882 6.350092166725
+PASS first plan directly from D < 28.428244 and K_A < 6.243025
+PASS from D < 28.42826 and K_A < 6.24304 using 28.757, 22.359, 22.141, 6.351
+case 0 0 entry 0 H,k 179 222 cost upper bounds 28.428243143594 6.243024660784
+case 0 12 entry 1 H,k 131 166 cost upper bounds 24.784503807396 4.160153778922
+case 0 13 entry 2 H,k 145 181 cost upper bounds 24.784503807396 4.854444072876
+case 0 14 entry 3 H,k 137 172 cost upper bounds 24.784503807396 4.507298925899
+case 0 15 entry 1 H,k 131 166 cost upper bounds 24.784503807396 4.160153778922
+case 12 0 entry 4 H,k 119 157 cost upper bounds 27.334654753471 2.957661630248
+case 12 12 entry 5 H,k 92 125 cost upper bounds 23.690915417273 0.874790748387
+case 12 13 entry 6 H,k 98 131 cost upper bounds 23.690915417273 1.569081042341
+case 12 14 entry 7 H,k 95 128 cost upper bounds 23.690915417273 1.221935895364
+case 12 15 entry 5 H,k 92 125 cost upper bounds 23.690915417273 0.874790748387
+case 13 0 entry 8 H,k 158 198 cost upper bounds 27.334654753471 5.366927852641
+case 13 12 entry 9 H,k 116 149 cost upper bounds 23.690915417273 3.284056970779
+case 13 13 entry 10 H,k 127 160 cost upper bounds 23.690915417273 3.978347264733
+case 13 14 entry 11 H,k 121 154 cost upper bounds 23.690915417273 3.631202117756
+case 13 15 entry 9 H,k 116 149 cost upper bounds 23.690915417273 3.284056970779
+case 15 0 entry 12 H,k 148 187 cost upper bounds 27.334654753471 4.928879448569
+case 15 12 entry 13 H,k 109 141 cost upper bounds 23.690915417273 2.846008566708
+case 15 13 entry 14 H,k 119 152 cost upper bounds 23.690915417273 3.540298860662
+case 15 14 entry 15 H,k 114 147 cost upper bounds 23.690915417273 3.193153713685
+case 15 15 entry 13 H,k 109 141 cost upper bounds 23.690915417273 2.846008566708
+case 17 0 entry 16 H,k 140 178 cost upper bounds 27.334654753471 4.490831044498
+case 17 12 entry 17 H,k 105 138 cost upper bounds 23.690915417273 2.407960162637
+case 17 13 entry 18 H,k 113 146 cost upper bounds 23.690915417273 3.102250456590
+case 17 14 entry 19 H,k 109 141 cost upper bounds 23.690915417273 2.755105309614
+case 17 15 entry 17 H,k 105 138 cost upper bounds 23.690915417273 2.407960162637
+case 19 0 entry 20 H,k 133 171 cost upper bounds 27.334654753471 4.052782640427
+case 19 12 entry 21 H,k 100 132 cost upper bounds 23.690915417273 1.969911758565
+case 19 13 entry 22 H,k 107 140 cost upper bounds 23.690915417273 2.664202052519
+case 19 14 entry 23 H,k 105 138 cost upper bounds 23.690915417273 2.317056905542
+case 19 15 entry 21 H,k 100 132 cost upper bounds 23.690915417273 1.969911758565
+case 21 0 entry 24 H,k 126 164 cost upper bounds 27.334654753471 3.614734236355
+case 21 12 entry 25 H,k 98 131 cost upper bounds 23.690915417273 1.531863354494
+case 21 13 entry 26 H,k 102 135 cost upper bounds 23.690915417273 2.226153648448
+case 21 14 entry 27 H,k 100 132 cost upper bounds 23.690915417273 1.879008501471
+case 21 15 entry 25 H,k 98 131 cost upper bounds 23.690915417273 1.531863354494
+PASS 35 unmerged cases, 28 implemented plans, all intermediate and final inequalities
+Smallest rounding slack at least 111026973 * 10^-15
+Smallest integer-plan comparison slack at least 273988000 * 10^-12
+This checks numerical consequences only. Local hypotheses and packet recovery are separate.

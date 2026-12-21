@@ -1,67 +1,92 @@
 {
-  "manuscript": "Spectral heights and descent for the strong Fermat–Catalan conjecture",
-  "edition_date": "2026-12-20",
-  "scope": "Conditional research manuscript. Local verification within the project. No independent referee report.",
+  "manuscript": "ATG-Fermat-Hexagon-20261221",
+  "edition_date": "2026-12-21",
+  "byline": "Hao Lu",
+  "scope": "Local verification record for the dated manuscript and its companion files. Internal checks do not establish the hypotheses or replace a mathematical review.",
   "files": {
-    "ATG-Fermat-20261220.pdf": {
-      "sha256": "6db1d19eaede3e3d2b1d0fb205682b28bddb8732e00a6a287b08b8a5df99a88b",
-      "bytes": 1057682
+    "ATG-Fermat-Hexagon-20261221.pdf": {
+      "sha256": "8c80343c2c30332a8125284a548a013199ecbb156a79a75f0bb85e2c49ba1275",
+      "bytes": 1106073
     },
-    "ATG-Fermat-20261220.tex": {
-      "sha256": "d14bc1709389e7c0f63873c82ba50129374717ac85c6b253cae897b1cc819bcf",
-      "bytes": 343037
+    "ATG-Fermat-Hexagon-20261221.tex": {
+      "sha256": "5c8af0b074d6adde1350167b326d2bbbd85e295bc1304307608fbc9b38388552",
+      "bytes": 343896
     },
-    "ATG-Fermat-20261220-guide.zh-CN.md": {
-      "sha256": "7f3087cf72d314a272c9b8706a1565c8a121ba297c090f89c7d9281c181fffb1",
-      "bytes": 17559
+    "ATG-Fermat-Hexagon-20261221-source.zip": {
+      "sha256": "096dbe8603e3a68378094ff6c1c30d4c20304a6a4c7c707b476c5520ec19ffb3",
+      "bytes": 131406
     },
-    "ATG-Fermat-20261220-source.zip": {
-      "sha256": "86c69b25feccf5265440f17315ca6d91dc910384e5787945ed0ad1e73b5202fb",
-      "bytes": 131075
+    "ATG-Fermat-Hexagon-20261221-guide.zh-CN.md": {
+      "sha256": "83d9f6df797f1608f25ae424d286809e3527b1f35e82396510026f00af295d7e",
+      "bytes": 19242
     },
-    "ATG-Fermat-20261220-checks.zip": {
-      "sha256": "dafc89b21bd2b9c09acd7150769386e547a74766ee972d20c107e79625de73ae",
-      "bytes": 16590306
+    "ATG-Fermat-Hexagon-20261221-checks.zip": {
+      "sha256": "372d51aaa7bf9f61d34ef79bdf4124b4ea9c3cab57a7507e41b9d22f83af68cb",
+      "bytes": 16600190
     },
-    "ATG-Fermat-20261220-lean.zip": {
-      "sha256": "475d9dbdeb65de2e7501db46fc902994f7dc97af2426e23b9eeda5686adbf5e4",
-      "bytes": 345625
+    "ATG-Fermat-Hexagon-20261221-lean.zip": {
+      "sha256": "60f84a520fac4986bf3f17571ee7e9e526146ec74883ca2ee213e0ed8be69c74",
+      "bytes": 345648
     },
-    "ATG-Fermat-20261220-blocks11.zip": {
+    "ATG-Fermat-Hexagon-20261221-blocks11.zip": {
       "sha256": "07862a5adae32a29a79de308a2d6cc02d70f37d449f4974734a0b6391d849543",
       "bytes": 220487531
     }
   },
   "pdf_rebuild_from_extracted_source": {
     "engine": "This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2024.11.4)",
-    "command": [
-      "pdflatex",
-      "-interaction=nonstopmode",
-      "-halt-on-error",
-      "-file-line-error",
-      "-no-shell-escape",
-      "ATG-Fermat-20261220.tex"
+    "passes_per_build": 3,
+    "shell_escape": false,
+    "warnings_or_box_issues_final_pass": [],
+    "pages": 95,
+    "changed_pages_compared_to_github": [
+      1,
+      3,
+      6,
+      7,
+      20,
+      26,
+      29,
+      34,
+      35,
+      90,
+      91
     ],
-    "passes": 3,
-    "source_sha256": "d14bc1709389e7c0f63873c82ba50129374717ac85c6b253cae897b1cc819bcf",
-    "page_count": 95,
-    "layout_text_equal": true,
-    "layout_unicode_lf_sha256": "3c0c54c862ca5bda285a65b9907c3ef23e762a7e0dce135593601ffd76d72b1f",
-    "internal_links": 540,
-    "external_annotations": 48,
-    "unique_uri_count": 41,
-    "outlines": 90,
-    "link_targets_equal": true,
-    "final_log_warnings": [],
-    "raster_compare": {
-      "engine": "pypdfium2",
+    "page_rendering_dpi": 120,
+    "identical_pages_to_github": 84,
+    "identical_rendered_pages_from_extracted_zip": 95,
+    "links": {
+      "internal_jumps": 541,
+      "url_annotations": 46,
+      "unique_urls": 40,
+      "bookmarks": 91,
+      "named_destinations": 389,
+      "all_prior_named_destinations_unchanged": false,
+      "companion_cross_references": "Page 1 points to Appendix C. Page 90 points to Section 6.3.",
+      "new_ai_disclosure_bookmark": 94,
+      "bibliography_entries": 33,
+      "moved_destination_pages": {
+        "theorem.2.2": [
+          7,
+          6
+        ]
+      }
+    },
+    "identical_layout_text_from_zip": true,
+    "sole_zip_entry": "ATG-Fermat-Hexagon-20261221.tex",
+    "zip_member_identical_to_delivered_source": true,
+    "changed_pages_from_previous_signed_version": [
+      1,
+      20
+    ],
+    "previous_pdf_sha256": "fddac59f3ff2b9a0db5003b59fcb8827a9781e3e452ee6ff04585bba6e015d39",
+    "rendering": {
       "dpi": 120,
-      "identical_pages": 95,
       "dimensions_and_page_sha256": [
         [
           993,
           1404,
-          "7940835233c72b833cd6118b3d7fd1da4ecf6a78f417c37d22f6f3fa5df97ca6"
+          "279b67ad1176bc25324f26e2d0e8fc68db8bed48bef1d5cdfd2856d1519f8bbb"
         ],
         [
           993,
@@ -71,7 +96,7 @@
         [
           993,
           1404,
-          "8dc0c1a3680c511243bf30ae7c83aa75f044363d4b72b42e0bd6b048cd30aa5f"
+          "170453bc72a8a447b769b7a5299d4d597ea043d9ea4839d6db8c8140469d3954"
         ],
         [
           993,
@@ -86,12 +111,12 @@
         [
           993,
           1404,
-          "8f7ef865e7157a4186242f125c7d11ef482cf8b80623b6b634e3a84eb2516df0"
+          "9268afac833ccff9f67de0e2cf567a499c681d4182bda57582d5138ce70f42a1"
         ],
         [
           993,
           1404,
-          "b0c0e913d7318562a981fb791836896d3d605b0550f17a9dc926851c919f495a"
+          "8b839279a367540291fa1ac327976147c417f75b7ee124f149110b55a71f877a"
         ],
         [
           993,
@@ -156,7 +181,7 @@
         [
           993,
           1404,
-          "115def74a3c2abd352fef0497ec9185129bdd023413e09dd84a6249a5ae5438f"
+          "6ea7e466d94fd5d3be5290956d7df4daa97e35ef6ff500f579c2c98b52d86557"
         ],
         [
           993,
@@ -186,7 +211,7 @@
         [
           993,
           1404,
-          "f05ca16693095998ecfb126be8ebe4f9ad4747a74488c54c47733673a8ac87e6"
+          "a417e5c68fe88bb1e656f7811753920a993bf6252689c39add5a914f43a405c5"
         ],
         [
           993,
@@ -201,7 +226,7 @@
         [
           993,
           1404,
-          "daf955541822264caf09b1fbb7a1b937fe6c87549f14bafa9c2cf994195374d5"
+          "74dea9391ae2589428d510eb2ff6c189f4db129c6f9b5e23b4a0da60b7b1dc84"
         ],
         [
           993,
@@ -226,12 +251,12 @@
         [
           993,
           1404,
-          "9983c4a9d533cdd74d788427e5076a4dbb899ea5ff6b676d00e55d0ea7a33746"
+          "dbc42006bdcb7bd2c56d3ab35efc12a3746225bf55f48876ecd74c49aa38b365"
         ],
         [
           993,
           1404,
-          "3f034a293b1a68e2f79adaaa30759ab20ddd9a6d2eb3fa04e527508f02f51b04"
+          "827a6a3ff0d6dbdbc48906b8ee4293257c0dad9fb12752233f11394cb6930fe4"
         ],
         [
           993,
@@ -506,12 +531,12 @@
         [
           993,
           1404,
-          "80f1f683dff184543c155377063be1c5f3cd982c8a18c517baac871f64ae7045"
+          "2f5847b784ee0efe13b01ee235328dbbb07d2ff08861980ca97d8f6dd5a3e637"
         ],
         [
           993,
           1404,
-          "ca958a09e29c3d5a0eecf730cd5a2e4da5f78f456d826aab69a601a723560206"
+          "a3ad131938e791c27bd7e384e442ccdc95e3b69ee088cf0aac891d1c74835928"
         ],
         [
           993,
@@ -545,14 +570,14 @@
       "PARI/GP": "2.19.1"
     },
     "groups_run_from_extracted_checks": [
-      "sample",
       "heights",
+      "catalogue",
+      "pre12",
+      "sample",
       "small",
       "seven",
       "gp",
       "pre11",
-      "catalogue",
-      "pre12",
       "blocks11",
       "even"
     ],
@@ -560,12 +585,12 @@
       "--gp",
       "/path/to/gp",
       "--data11",
-      "ATG-Fermat-20261220-blocks11.zip",
+      "ATG-Fermat-Hexagon-20261221-blocks11.zip",
       "--results",
       "/new/path"
     ],
     "manifest_and_record_check": [
-      "PASS 446 listed files",
+      "PASS 450 listed files",
       "PASS 28 Lean cost schedules, both strict cutoff tables and all rounded steps",
       "PASS 65 printed height rows, integer cutoffs and 30 first-stage counts",
       "PASS 416 leading coefficients, 10326 block indices and saved digest",
@@ -579,14 +604,15 @@
       "PASS order eleven, Legendre slope > 1.253234",
       "PASS first costs, D < 28.42826 and K_A < 6.24304",
       "PASS twelve-full, both starts, H < 179 and |N| < 2^222",
-      "PASS two cubic witnesses giving (3,-2,1)"
+      "PASS two cubic witnesses giving (3,-2,1)",
+      "PASS one form for -3^13, three index-243 lattices, 59049 residue pairs each"
     ],
-    "compared_program_runs": 65,
+    "compared_program_runs": 67,
     "omitted_groups": [
       "full11",
       "full12"
     ],
-    "scope": "Eleven and twelve use their archived full runs. Fresh tests include an eleven prefix capped at 2000, two differently ordered twelve prefixes of 100, eleven retained block verification and twelve aggregate counts through the number of lattices. The even group includes project. See checks/README.md for the exact scope of each comparison.",
+    "scope": "The 67 group outputs were obtained on an earlier signed build on the same date. All grouped programs and their arithmetic data are unchanged. The current revision repeats the manifest and record audit, the expanded examples, and the numerical Table 3 check reading the revised source. The Table 3 output is identical. Both large lattice searches still use their archived full runs. The saved tests include an eleven prefix capped at 2000, two differently ordered twelve prefixes of 100, eleven retained block verification and twelve aggregate counts through the number of lattices. The even group includes project. See checks/README.md for the exact scope of each comparison. The two twelve-full counts agree on 94863023 positive integers below 2^222. The 4043640 actual candidates use local cutoffs. The independent numerical check cells12.py integrates lower bounds on subintervals using rational enclosures for all 35 local cases of Table 3.",
     "logs_in_review_zip": "replayed/",
     "logs": {
       "affine-check.txt": {
@@ -594,7 +620,7 @@
         "bytes": 1566
       },
       "arcs-certify.txt": {
-        "sha256": "70e992c8448980b822361e45bdcd6fb8a85f8c7edc84e8f3297e5ca50d8d6ed0",
+        "sha256": "5bb142695e533a6cf46ef70d5c5d9150fea4654bcc65f2f099c38c683749c509",
         "bytes": 2886
       },
       "arcs-example.txt": {
@@ -658,7 +684,7 @@
         "bytes": 1269
       },
       "eleven-count.txt": {
-        "sha256": "0b943f3769b8046940fdf65f64891422bdf03cabea05e05268879d54221bbc31",
+        "sha256": "3f2f0ff1c94a89bc0b558f5e694ea1a5cc50bb41339db531303c10a6a3b84ef6",
         "bytes": 723
       },
       "eleven-limits.txt": {
@@ -670,7 +696,7 @@
         "bytes": 76
       },
       "eleven-shorter.txt": {
-        "sha256": "346216e6dadf5b6a0f7a90e7b8f48d07f818116982a49d576dd0c141276bf8be",
+        "sha256": "9a01884618e5ba275e540884322ac3f39d3101ead8852a5fab6c3be3d61d67ae",
         "bytes": 139
       },
       "eleven-validate.txt": {
@@ -682,7 +708,7 @@
         "bytes": 427
       },
       "eleven-verify_rows-3.txt": {
-        "sha256": "ea5630adf1a1e6e5660230b2d550dbb982c86d91110e7be6c9963f6fb4517d42",
+        "sha256": "d8f63468e744bb3423594e9dc93f6fa66564c12360cc119009e95714c8063448",
         "bytes": 457
       },
       "eleven-verify_rows.txt": {
@@ -690,7 +716,7 @@
         "bytes": 375
       },
       "even-build.txt": {
-        "sha256": "31166b35d5da51c57aa925f419a97cbd6ad3301948a99bc78a82c08fd81a0bed",
+        "sha256": "51e95da7df8f9b870b9869a5cfc7d9ab1617728342a397cfe7f809906b830e1c",
         "bytes": 1913
       },
       "even-end-2.txt": {
@@ -706,11 +732,11 @@
         "bytes": 563
       },
       "even-repeat.txt": {
-        "sha256": "fc7d02f86bb54e74f0d05b7e7e281646a29a850eac92ddfac89fa66c75cff5df",
-        "bytes": 1203
+        "sha256": "737a22c9412484fbd149eeb14641de008ef54e1e8551167e1bf5c37d54d02ce1",
+        "bytes": 1198
       },
       "even-sieve.txt": {
-        "sha256": "cd6bd91f17c7ecb518ee3caccb7c5ea3f5b66a24a7eb75266b6382a391ba43e8",
+        "sha256": "ccac16a60b7ddc54093988bacf0d120575dc90fb6d9577d42426e829ea40abbb",
         "bytes": 1257
       },
       "five-bound.txt": {
@@ -813,6 +839,10 @@
         "sha256": "eca231969913a3de98132ed309e54bb21e548fcb78eeac96b230e5d30b6d8e16",
         "bytes": 1297
       },
+      "support-cells12.txt": {
+        "sha256": "81802fd54a5efa7fe9d724f0b8ff99684d1e169e7d627ed520939316b520377a",
+        "bytes": 3536
+      },
       "twelve-alternative.txt": {
         "sha256": "1031d0972dc23dda4253dc58500ad9153843d4f7288f466a4d20c3502bc87ef8",
         "bytes": 356
@@ -822,7 +852,7 @@
         "bytes": 470
       },
       "twelve-cross.txt": {
-        "sha256": "91d35907aef91f546a695e8e9c5a32e55a6708dd70cb8c17f1fc3107244530c4",
+        "sha256": "73a35d4826b7f79d346b73a0cf1196822a47562b1c4122bc67bc9357fdc67e0a",
         "bytes": 136
       },
       "twelve-farey.txt": {
@@ -838,18 +868,28 @@
         "bytes": 37
       },
       "twelve-search.txt": {
-        "sha256": "ce9ec5b61730c0ff00ff29fa00385e7e559812c68f05c5dd593917a1579ac7a8",
+        "sha256": "1667a53fb8e087ccf9a9b99a4e01cd71b6416b131bd6647dfe60670fa4445b21",
         "bytes": 319
       },
       "twelve-shells.txt": {
-        "sha256": "f6112c8f28753e1b09a50a26d5237639606dd60b67493ee06550d3b4badfeded",
-        "bytes": 639
+        "sha256": "7e8ef3dac08003070f8d7bcabb53230c3edbc5f48b99bbf66f91952337d88cd9",
+        "bytes": 640
       },
       "twelve-sizes.txt": {
-        "sha256": "c90fccb5a88c4200fedeceed0f898e2ec5ecec5eeb2cafd0a32cd9d3b6260af3",
+        "sha256": "ffe99d26723e2b47e9fce7226a42bccc08215d41a46d15e6d9452f4040c3f261",
+        "bytes": 169
+      },
+      "twelve-sum12.txt": {
+        "sha256": "0232fc00987f5bcefc1f85da39f922f933f884d3a031a9c2ce82297707e3bd80",
         "bytes": 168
       }
-    }
+    },
+    "revision_checks": [
+      "default record audit and all examples in the extracted companion and review archive",
+      "cells12.py output compared with the archived log",
+      "source ZIP rebuild and all page rasters",
+      "archived group inputs and outputs checked against their hashes"
+    ]
   },
   "lean": {
     "version": "4.36.0",
@@ -859,21 +899,22 @@
         "count_including_diagnostics": 54,
         "index_sha256": "c0ef86ca1e3ab6f9748cc1cfc12423e560bb94e6319ddd251fe6b55db0e76497",
         "verified_earlier": true,
-        "recompiled_from_extracted_zip": true
+        "recompiled_from_extracted_zip_on_2026_12_20": true
       },
       "cubic": {
         "count_including_diagnostics": 105,
         "index_sha256": "90c6bbf71acb160890df5c644b3df24057a3b554521b95661e5eeedbad51b64c",
         "verified_earlier": true,
-        "recompiled_from_extracted_zip": true
+        "recompiled_from_extracted_zip_on_2026_12_20": true
       },
       "applications": {
         "count_including_diagnostics": 10,
         "index_sha256": "e6615bc9d85d417b0fa1d1ad54d97be04080c0c79c7e38dcd2477f23bc54e03c",
         "verified_earlier": true,
-        "recompiled_from_extracted_zip": true
+        "recompiled_from_extracted_zip_on_2026_12_20": true
       }
     },
-    "scope": "All three groups were recompiled locally in a new output directory from the extracted verification package. Build indexes and logs were compared with the prior build. The optional external Beal adapter is not included in the compilation. Costs12 and Packets12 are still hypotheses of the signed classification implication."
+    "scope": "Sources and archived reports match the three earlier builds byte for byte. Only the Lean README for this edition has changed. The optional Beal adapter was not part of the builds. Costs12 and Packets12 remain parameters of the signed implication.",
+    "fresh_build": false
   }
 }

@@ -1,8 +1,10 @@
 # Spectral heights and descent for the strong Fermat–Catalan conjecture
 
-[Read the paper](paper/ATG-Fermat-20261220.pdf) · [LaTeX](paper/ATG-Fermat-20261220.tex) · [Release and data](https://github.com/CAIZHA7716/strong-fermat-catalan/releases/tag/2026-12-20) · [Verification guide](REVIEW.md) · [中文](README.zh-CN.md)
+[Read the paper](paper/ATG-Fermat-Hexagon-20261221.pdf) · [LaTeX](paper/ATG-Fermat-Hexagon-20261221.tex) · [Release and data](https://github.com/CAIZHA7716/strong-fermat-catalan/releases/tag/2026-12-21) · [Verification guide](REVIEW.md) · [中文](README.zh-CN.md)
 
-**20 December 2026 · Conditional research manuscript · Open for independent review**
+**Hao Lu · 21 December 2026 · Conditional preprint · Open for independent review**
+
+[Changes since 20 December](CHANGELOG.md) include a correction to the uniform comparison count, an explicit local contribution at two and a basis test for the lattices in Section 6.4. The theorem statements and the search with separate cutoffs are unchanged.
 
 Do the ten known sums of powers exhaust the primitive integer solutions of
 
@@ -13,7 +15,7 @@ $$
 
 We count triples of power values up to exchange of the summands. For example, every exponent $m\ge7$ in $1^m+2^3=3^2$ gives the same triple $(1,8,9)$. Theorem A gives a conditional, computer-assisted proof of the ten triples listed on page 1. [Hotta, Theorem 1.4](https://hexagonmath.org/pdf/2612.02415v1#page=2) announces the same list. We make no priority claim.
 
-## What changes in this manuscript
+## The signed twelve-full theorem
 
 The [first public manuscript](https://github.com/CAIZHA7716/strong-fermat-catalan/releases/tag/draft-5) used seven small-exponent classification inputs and a trace sieve for large primes. Here we use descent, height estimates and finite searches for the seven signatures. A single argument covers the entire range $(2,3,n)$ for $n\ge12$, and also treats integers whose positive prime valuations have greatest common divisor one.
 
@@ -24,7 +26,9 @@ a^2+b^3=N,\qquad a>0,\quad bN\ne0,\quad \gcd(b,N)=1,
 \qquad v_p(|N|)\ge12\quad\text{for every prime }p\mid N .
 $$
 
-Under the spectral hypothesis and the indicated computations, the only solution is $(3,-2,1)$. The orders may vary from prime to prime. The height estimates give $|N|<2^{222}$. Keeping the orders at two and three separately reduces the list of positive magnitudes from 94,852,618 to 4,043,640 before the binary cubic search.
+Under Hypothesis 2.1 and the finite checks in Sections 4–6, the only solution is $(3,-2,1)$. The hypothesis on $N$ allows either sign and includes both units. For example, $-2^{12}3^{17}$ meets the multiplicity condition even though its prime orders have no common divisor greater than one.
+
+Two covers give separate bounds for $|N|$ and the largest term. The first limits the discriminants of the binary cubics in the descent. The second limits the lattice vectors to test for each form. Of the 94,863,023 positive twelve-full integers below $2^{222}$, the bounds at two and three leave 4,043,640 possible magnitudes before signs and forms are chosen.
 
 | Result | Where to read | Inputs to check |
 | --- | --- | --- |
@@ -47,6 +51,6 @@ From the repository root, using Python 3.10 or later with assertions enabled, ru
 python -B -X utf8 checks/replay.py
 ~~~
 
-This checks the manifest, internal consistency and short examples. It reads archived results for the large searches. See [verification groups](checks/README.md), [the record of the release checks](paper/ATG-Fermat-20261220-rebuild.json) and [Lean sources and remaining hypotheses](checks/lean/README.md). In particular, `SFC12.tail_of_costs` takes `Costs12` and `Packets12` as arguments. A full formal proof of the classification remains open in this project.
+This checks the manifest, internal consistency and short examples. To check the numerical inequalities of Table 3 separately, run `python -B -X utf8 checks/cells12.py`. It reads archived results for the large searches. See [verification groups](checks/README.md), [the record of the release checks](paper/ATG-Fermat-Hexagon-20261221-rebuild.json) and [Lean sources and remaining hypotheses](checks/lean/README.md). In particular, `SFC12.tail_of_costs` takes `Costs12` and `Packets12` as arguments. A full formal proof of the classification remains open in this project.
 
-Project initiated by **Caizha**. OpenAI Codex contributed extensively to the mathematics, software, formalization and writing. The manuscript has not been independently refereed. See [provenance](PROVENANCE.md) and [revision history](CHANGELOG.md). The `review/` directory preserves the first public manuscript and its original tools.
+Hao Lu initiated and directed the project. OpenAI Codex contributed extensively to the mathematics, software, formalization and writing. The manuscript has not been independently refereed. See [provenance](PROVENANCE.md) and [revision history](CHANGELOG.md). The `review/` directory preserves the first public manuscript and its original tools.

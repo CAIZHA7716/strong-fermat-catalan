@@ -58,6 +58,10 @@ def build(opts,out):
     shutil.copytree(base/'work',out/'work')
     for f in ('sixty-check.py','equal-fifths.py','thirteen-sieve-bands.py'):
         shutil.copyfile(base/f,out/f)
+    if 'heights' in opts.groups:
+        for name in ('cells12.py','paper.tex','lean/applications/TwelveCosts.lean'):
+            (out/name).parent.mkdir(exist_ok=True,parents=True)
+            shutil.copyfile(base/name,out/name)
     completed=0
     records={}
     def test(k,command,expected=None):
@@ -92,6 +96,7 @@ def build(opts,out):
         return stdout
     for group in opts.groups:
         if group=='heights':
+            test('support','cells12.py')
             test('affine','check.py','checked.txt')
             for f in ('algebra','newton','six','rows','dyadic','rational11','ranges11'):test('audit',f+'.py')
             test('orbit','orbit.py')
@@ -144,7 +149,7 @@ def build(opts,out):
             test('prefix','check.py','checked.txt')
             test('catalogue','audit.py')
         elif group=='pre12':
-            for f in ('sizes','roots','shells','cross','farey'):test('twelve',f+'.py')
+            for f in ('sum12','sizes','roots','shells','cross','farey'):test('twelve',f+'.py')
             test('audit','count12.py')
         elif group=='sample':
             # Small prefixes exercise the optional large-search code paths.

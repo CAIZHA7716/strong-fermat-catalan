@@ -1,0 +1,5 @@
+bits 12 T 1 twelve-full 1
+bits 13 T 1 twelve-full 2
+bits 57 T 238 twelve-full 476
+bits 222 T 13448025 twelve-full 94863023
+PASS Section 6.3 sum over T, including T = 1

@@ -1,6 +1,6 @@
 # Lean proofs for spectral heights and descent
 
-These sources accompany the conditional manuscript dated 20 December 2026. The three source groups build locally, without the external Beal proof. The other directories contain reports or a separate optional adapter.
+These files accompany the conditional manuscript dated 21 December 2026. The Lean sources and build records are unchanged from 20 December 2026. The three source groups build locally, without the external Beal proof. The other directories contain reports or a separate optional adapter.
 
 ## What to read
 
